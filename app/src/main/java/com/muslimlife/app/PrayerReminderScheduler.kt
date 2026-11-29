@@ -1,4 +1,3 @@
-
 package com.muslimlife.app
 
 import android.app.AlarmManager
@@ -8,6 +7,7 @@ import android.content.Intent
 import android.os.Build
 import java.text.SimpleDateFormat
 import java.util.Calendar
+import java.util.Date
 import java.util.Locale
 
 object PrayerReminderScheduler {
@@ -15,7 +15,8 @@ object PrayerReminderScheduler {
     fun schedule(
         context: Context,
         prayerName: String,
-        prayerTime: String
+        prayerTime: String,
+        targetDate: Date? = null
     ) {
         try {
             val format = SimpleDateFormat("hh:mm a", Locale.US)
@@ -24,15 +25,22 @@ object PrayerReminderScheduler {
             val calendar = Calendar.getInstance().apply {
                 time = parsed
 
-                val now = Calendar.getInstance()
-                set(Calendar.YEAR, now.get(Calendar.YEAR))
-                set(Calendar.MONTH, now.get(Calendar.MONTH))
-                set(Calendar.DAY_OF_MONTH, now.get(Calendar.DAY_OF_MONTH))
+                val selectedDate = targetDate ?: Date()
+                val dateCalendar = Calendar.getInstance().apply {
+                    time = selectedDate
+                }
+
+                set(Calendar.YEAR, dateCalendar.get(Calendar.YEAR))
+                set(Calendar.MONTH, dateCalendar.get(Calendar.MONTH))
+                set(Calendar.DAY_OF_MONTH, dateCalendar.get(Calendar.DAY_OF_MONTH))
                 set(Calendar.SECOND, 0)
                 set(Calendar.MILLISECOND, 0)
             }
 
-            if (calendar.timeInMillis <= System.currentTimeMillis()) {
+            // अगर targetDate नहीं दिया गया है, तो अगला आने वाला समय चुनें
+            if (targetDate == null &&
+                calendar.timeInMillis <= System.currentTimeMillis()
+            ) {
                 calendar.add(Calendar.DAY_OF_YEAR, 1)
             }
 
