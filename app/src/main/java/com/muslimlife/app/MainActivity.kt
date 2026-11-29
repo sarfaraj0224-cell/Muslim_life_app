@@ -287,16 +287,34 @@ var madhab by remember {
             "ईशा" to manualIsha
         )
     } else automaticTimes
-    LaunchedEffect(prayerRows, manual) {
+   LaunchedEffect(prayerRows, manual, city, latText, lonText) {
+
+    val prayerNames = listOf(
+        "फ़ज्र",
+        "ज़ुहर",
+        "अस्र",
+        "मग़रिब",
+        "ईशा"
+    )
+
+    // पुराने सभी Prayer Alarms cancel करें
+    prayerNames.forEach { name ->
+        PrayerReminderScheduler.cancel(context, name)
+    }
+
+    // नए Location के अनुसार नए Prayer Alarms लगाएँ
     if (prayerRows.isNotEmpty()) {
         prayerRows
-            .filter { it.first in listOf("फ़ज्र", "ज़ुहर", "अस्र", "मग़रिब", "ईशा") }
+            .filter { it.first in prayerNames }
             .forEach { prayer ->
-                PrayerReminderScheduler.schedule(
-                    context = context,
-                    prayerName = prayer.first,
-                    prayerTime = prayer.second
-                )
+
+                if (prayer.second.isNotBlank()) {
+                    PrayerReminderScheduler.schedule(
+                        context = context,
+                        prayerName = prayer.first,
+                        prayerTime = prayer.second
+                    )
+                }
             }
     }
 }
