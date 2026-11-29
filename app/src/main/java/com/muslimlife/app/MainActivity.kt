@@ -818,21 +818,27 @@ if (gpsMessage.isNotEmpty()) {
     )
 }
                     
-                        Button(
+                       Button(
     onClick = {
         val latitude = latText.toDoubleOrNull()
         val longitude = lonText.toDoubleOrNull()
 
-        if (city.isNotBlank() &&
+        if (
+            city.isNotBlank() &&
             latitude != null &&
             longitude != null &&
             latitude in -90.0..90.0 &&
             longitude in -180.0..180.0
         ) {
-            onSaveSettings(city, latText, lonText)
-            gpsMessage = "स्थान सफलतापूर्वक सेव हुआ: $city"
+            onSaveSettings(
+                city,
+                latText,
+                lonText
+            )
+
+            gpsMessage = "✅ स्थान सफलतापूर्वक सेव हुआ: $city"
         } else {
-            gpsMessage = "शहर और सही Latitude/Longitude दर्ज करें"
+            gpsMessage = "❌ शहर और सही Latitude/Longitude दर्ज करें"
         }
     },
     modifier = Modifier.fillMaxWidth()
