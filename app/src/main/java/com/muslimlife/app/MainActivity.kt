@@ -118,6 +118,13 @@ fun MuslimLifeApp(
     var latText by remember { mutableStateOf(savedLat) }
     var lonText by remember { mutableStateOf(savedLon) }
   var gpsMessage by remember { mutableStateOf("") }
+  fun updateLocation(newCity: String, newLat: String, newLon: String) {
+    city = newCity
+    latText = newLat
+    lonText = newLon
+
+    onSaveSettings(newCity, newLat, newLon)
+}
 
 val context = androidx.compose.ui.platform.LocalContext.current
     LaunchedEffect(Unit) {
