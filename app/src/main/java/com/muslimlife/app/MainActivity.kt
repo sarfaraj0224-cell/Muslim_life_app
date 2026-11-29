@@ -113,6 +113,7 @@ fun MuslimLifeApp(
     var goal by remember { mutableIntStateOf(33) }
 
     var city by remember { mutableStateOf(savedCity) }
+    var citySearchQuery by remember { mutableStateOf("") }
     var latText by remember { mutableStateOf(savedLat) }
     var lonText by remember { mutableStateOf(savedLon) }
   var gpsMessage by remember { mutableStateOf("") }
