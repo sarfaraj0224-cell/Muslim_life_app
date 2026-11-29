@@ -703,12 +703,25 @@ if (gpsMessage.isNotEmpty()) {
 }
 fun createPrayerNotificationChannel(context: Context) {
     if (android.os.Build.VERSION.SDK_INT >= 26) {
+
+        val soundUri = android.media.RingtoneManager.getDefaultUri(
+            android.media.RingtoneManager.TYPE_ALARM
+        )
+
+        val audioAttributes = android.media.AudioAttributes.Builder()
+            .setUsage(android.media.AudioAttributes.USAGE_ALARM)
+            .setContentType(android.media.AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+
         val channel = NotificationChannel(
-            "prayer_reminders",
-            "नमाज़ के रिमाइंडर",
+            "prayer_alarm_v2",
+            "नमाज़ के अलार्म",
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = "नमाज़ के समय की सूचना"
+            description = "नमाज़ के समय तेज़ आवाज़ वाला अलार्म"
+            setSound(soundUri, audioAttributes)
+            enableVibration(true)
+            vibrationPattern = longArrayOf(0, 1000, 500, 1000)
         }
 
         val manager = context.getSystemService(
@@ -717,11 +730,12 @@ fun createPrayerNotificationChannel(context: Context) {
 
         manager.createNotificationChannel(channel)
     }
-}fun showPrayerNotification(context: Context, prayerName: String) {
-    val notification = NotificationCompat.Builder(
-        context,
-        "prayer_reminders"
-    )
+}
+fun showPrayerNotification(context: Context, prayerName: String) {
+ val notification = NotificationCompat.Builder(
+    context,
+    "prayer_alarm_v2"
+)
         .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
         .setContentTitle("नमाज़ का समय हो गया")
         .setContentText("$prayerName की नमाज़ का समय हो गया है।")
