@@ -673,6 +673,41 @@ OutlinedTextField(
     label = { Text("चुना हुआ शहर") },
     modifier = Modifier.fillMaxWidth()
 )
+Button(
+    onClick = {
+        if (citySearchQuery.isNotBlank()) {
+            try {
+                val geocoder = Geocoder(context, Locale.getDefault())
+                val results = geocoder.getFromLocationName(
+                    citySearchQuery,
+                    1
+                )
+
+                if (!results.isNullOrEmpty()) {
+                    val result = results[0]
+                    latText = result.latitude.toString()
+                    lonText = result.longitude.toString()
+
+                    city = result.locality
+                        ?: result.subAdminArea
+                        ?: result.adminArea
+                        ?: citySearchQuery
+
+                    gpsMessage = "शहर मिल गया: $city"
+                } else {
+                    gpsMessage = "शहर नहीं मिला, नाम जाँचें"
+                }
+            } catch (e: Exception) {
+                gpsMessage = "शहर खोजने में समस्या हुई"
+            }
+        } else {
+            gpsMessage = "पहले शहर का नाम लिखें"
+        }
+    },
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text("🔍 शहर खोजें")
+}
                         OutlinedTextField(
                             latText,
                             { latText = it },
