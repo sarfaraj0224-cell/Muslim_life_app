@@ -719,9 +719,15 @@ Button(
                     }
 
                     city = address?.locality
-                        ?: address?.subAdminArea
-                        ?: address?.adminArea
-                        ?: citySearchQuery
+    ?: address?.subAdminArea
+    ?: address?.adminArea
+    ?: citySearchQuery
+
+onSaveSettings(
+    city,
+    latText,
+    lonText
+)
 
                     val country = address?.countryName ?: ""
 
