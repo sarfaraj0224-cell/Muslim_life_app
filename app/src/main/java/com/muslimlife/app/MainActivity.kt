@@ -802,7 +802,6 @@ onSaveSettings(
 
         if (fineGranted || coarseGranted) {
             getGpsLocation()
-            updateLocation(city, latText, lonText)
         } else {
             locationPermissionLauncher.launch(
                 arrayOf(
