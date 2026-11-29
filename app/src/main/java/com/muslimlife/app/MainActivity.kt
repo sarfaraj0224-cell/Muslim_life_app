@@ -680,20 +680,37 @@ Button(
                 val geocoder = Geocoder(context, Locale.getDefault())
                 val results = geocoder.getFromLocationName(
                     citySearchQuery,
-                    1
+                    5
                 )
 
                 if (!results.isNullOrEmpty()) {
                     val result = results[0]
+
                     latText = result.latitude.toString()
                     lonText = result.longitude.toString()
 
-                    city = result.locality
-                        ?: result.subAdminArea
-                        ?: result.adminArea
+                    val address = try {
+                        geocoder.getFromLocation(
+                            result.latitude,
+                            result.longitude,
+                            1
+                        )?.firstOrNull()
+                    } catch (e: Exception) {
+                        null
+                    }
+
+                    city = address?.locality
+                        ?: address?.subAdminArea
+                        ?: address?.adminArea
                         ?: citySearchQuery
 
-                    gpsMessage = "शहर मिल गया: $city"
+                    val country = address?.countryName ?: ""
+
+                    gpsMessage = if (country.isNotEmpty()) {
+                        "स्थान मिला: $city, $country"
+                    } else {
+                        "स्थान मिला: $city"
+                    }
                 } else {
                     gpsMessage = "शहर नहीं मिला, नाम जाँचें"
                 }
@@ -701,12 +718,12 @@ Button(
                 gpsMessage = "शहर खोजने में समस्या हुई"
             }
         } else {
-            gpsMessage = "पहले शहर का नाम लिखें"
+            gpsMessage = "पहले शहर और देश का नाम लिखें"
         }
     },
     modifier = Modifier.fillMaxWidth()
 ) {
-    Text("🔍 शहर खोजें")
+    Text("🌍 शहर खोजें")
 }
                         OutlinedTextField(
                             latText,
