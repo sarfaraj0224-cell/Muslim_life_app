@@ -2,6 +2,7 @@
 package com.muslimlife.app
 import android.Manifest
 import android.location.Geocoder
+import android.location.Location
 import android.location.LocationListener
 import android.os.Looper
 import android.location.LocationManager
