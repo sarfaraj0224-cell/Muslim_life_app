@@ -73,12 +73,19 @@ class MainActivity : ComponentActivity() {
                 onSaveCount = {
                     prefs.edit().putInt("tasbih_count", it).apply()
                 },
-             onSaveSettings = { city, lat, lon ->
+           onSaveSettings = { newCity, newLat, newLon ->
+
     prefs.edit()
-        .putString("city", city)
-        .putString("latitude", lat)
-        .putString("longitude", lon)
+        .putString("city", newCity)
+        .putString("latitude", newLat)
+        .putString("longitude", newLon)
         .apply()
+
+    city = newCity
+    latText = newLat
+    lonText = newLon
+
+    gpsMessage = "✅ नया स्थान सेव हुआ: $newCity"
 },
                 onSaveManual = { enabled, times ->
                     prefs.edit()
