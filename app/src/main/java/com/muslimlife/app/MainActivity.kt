@@ -72,13 +72,15 @@ class MainActivity : ComponentActivity() {
                 onSaveCount = {
                     prefs.edit().putInt("tasbih_count", it).apply()
                 },
-                onSaveSettings = { city, lat, lon ->
-                    prefs.edit()
-                        .putString("city", city)
-                        .putString("latitude", lat)
-                        .putString("longitude", lon)
-                        .apply()
-                },
+              onSaveSettings = { city, lat, lon ->
+    prefs.edit()
+        .putString("city", city)
+        .putString("latitude", lat)
+        .putString("longitude", lon)
+        .putString("calculation_method", "MUSLIM_WORLD_LEAGUE")
+        .putString("madhab", "HANAFI")
+        .apply()
+},
                 onSaveManual = { enabled, times ->
                     prefs.edit()
                         .putBoolean("manual_mode", enabled)
@@ -225,8 +227,20 @@ val locationPermissionLauncher =
         }
     }
 
-var method by remember { mutableStateOf("MUSLIM_WORLD_LEAGUE") }
-var madhab by remember { mutableStateOf("HANAFI") }
+val prefs = context.getSharedPreferences("muslim_life", Context.MODE_PRIVATE)
+
+var method by remember {
+    mutableStateOf(
+        prefs.getString("calculation_method", "MUSLIM_WORLD_LEAGUE")
+            ?: "MUSLIM_WORLD_LEAGUE"
+    )
+}
+
+var madhab by remember {
+    mutableStateOf(
+        prefs.getString("madhab", "HANAFI") ?: "HANAFI"
+    )
+}
     var manual by remember { mutableStateOf(savedManual) }
     var manualFajr by remember { mutableStateOf(savedManualTimes.getOrElse(0) { "" }) }
     var manualDhuhr by remember { mutableStateOf(savedManualTimes.getOrElse(1) { "" }) }
@@ -624,13 +638,16 @@ Button(
 
                         Text("Calculation method")
                         DropdownChoice(
-                            method,
-                            listOf(
-                                "MUSLIM_WORLD_LEAGUE", "EGYPTIAN", "KARACHI",
-                                "UMM_AL_QURA", "DUBAI", "QATAR", "KUWAIT",
-                                "SINGAPORE", "NORTH_AMERICA"
-                            )
-                        ) { method = it }
+    method,
+    listOf(
+        "MUSLIM_WORLD_LEAGUE", "EGYPTIAN", "KARACHI",
+        "UMM_AL_QURA", "DUBAI", "QATAR", "KUWAIT",
+        "SINGAPORE", "NORTH_AMERICA"
+    )
+) {
+    method = it
+    prefs.edit().putString("calculation_method", it).apply()
+}
 
                         Text("Asr method")
                         DropdownChoice(
@@ -1010,6 +1027,87 @@ fun InfoCard(
             Spacer(modifier = Modifier.height(8.dp))
 
             Text(text = description)
+        }
+    }
+}
+@Composable
+fun PrayerCountdown(
+    prayerName: String,
+    prayerTime: String,
+    manual: Boolean
+) {
+    var remaining by remember {
+        mutableStateOf("समय की गणना हो रही है...")
+    }
+
+    LaunchedEffect(prayerName, prayerTime, manual) {
+        while (true) {
+            try {
+                val format = SimpleDateFormat(
+                    "hh:mm a",
+                    Locale.getDefault()
+                )
+
+                val parsed = format.parse(prayerTime)
+
+                if (parsed != null) {
+                    val now = Calendar.getInstance()
+
+                    val target = Calendar.getInstance().apply {
+                        set(Calendar.HOUR_OF_DAY,
+                            Calendar.getInstance().apply {
+                                time = parsed
+                            }.get(Calendar.HOUR_OF_DAY)
+                        )
+                        set(Calendar.MINUTE,
+                            Calendar.getInstance().apply {
+                                time = parsed
+                            }.get(Calendar.MINUTE)
+                        )
+                        set(Calendar.SECOND, 0)
+                        set(Calendar.MILLISECOND, 0)
+                    }
+
+                    if (!target.after(now)) {
+                        target.add(Calendar.DAY_OF_YEAR, 1)
+                    }
+
+                    val diff = target.timeInMillis - now.timeInMillis
+
+                    val hours = diff / 3600000
+                    val minutes = (diff % 3600000) / 60000
+                    val seconds = (diff % 60000) / 1000
+
+                    remaining = String.format(
+                        Locale.getDefault(),
+                        "%02d घंटे %02d मिनट %02d सेकंड",
+                        hours, minutes, seconds
+                    )
+                }
+            } catch (_: Exception) {
+                remaining = "समय उपलब्ध नहीं"
+            }
+
+            kotlinx.coroutines.delay(1000)
+        }
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = Color(0xFF0B3D2E),
+            contentColor = Color.White
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp)
+        ) {
+            Text("अगली नमाज़: $prayerName")
+            Text("समय: $prayerTime")
+            Text(
+                "बाकी समय: $remaining",
+                fontWeight = FontWeight.Bold
+            )
         }
     }
 }
