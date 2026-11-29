@@ -427,17 +427,27 @@ val tahajjud = if (validLocation) {
                                     }
                                 }
 
-                                HorizontalDivider()
-                                Text(
-                                    "अगली नमाज़: $nextPrayer",
-                                    fontWeight = FontWeight.Bold
-                                )val nextPrayerRow = prayerRows
+                               HorizontalDivider()
+
+Text(
+    "अगली नमाज़: $nextPrayer",
+    fontWeight = FontWeight.Bold
+)
+
+val nextPrayerRow = prayerRows
     .filter {
         it.first in listOf(
             "फ़ज्र", "ज़ुहर", "अस्र", "मग़रिब", "ईशा"
         )
     }
     .firstOrNull { it.first == nextPrayer }
+
+if (nextPrayerRow != null) {
+    PrayerCountdown(
+        prayerName = nextPrayerRow.first,
+        prayerTime = nextPrayerRow.second
+    )
+}
 
 if (nextPrayerRow != null) {
     PrayerCountdown(
