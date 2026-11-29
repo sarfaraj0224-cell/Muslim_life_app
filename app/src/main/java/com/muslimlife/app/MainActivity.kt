@@ -138,71 +138,90 @@ fun getGpsLocation(): Boolean {
         context.getSystemService(Context.LOCATION_SERVICE) as LocationManager
 
     try {
-        val location =
-            locationManager.getLastKnownLocation(LocationManager.GPS_PROVIDER)
-                ?: locationManager.getLastKnownLocation(LocationManager.NETWORK_PROVIDER)
-
-        if (location != null) {
-           latText = location.latitude.toString()
-lonText = location.longitude.toString()
-
-val geocoder = Geocoder(context, Locale.getDefault())
-val address = geocoder.getFromLocation(
-    location.latitude,
-    location.longitude,
-    1
-)?.firstOrNull()
-
-city = address?.locality
-    ?: address?.subAdminArea
-    ?: address?.adminArea
-    ?: "GPS Location"
-
-onSaveSettings(
-    city,
-    latText,
-    lonText
+        val location = locationManager.getLastKnownLocation(
+    LocationManager.GPS_PROVIDER
+) ?: locationManager.getLastKnownLocation(
+    LocationManager.NETWORK_PROVIDER
 )
 
-            gpsMessage = "आपकी लोकेशन सफलतापूर्वक मिल गई"
-            return true
-       } else {
+if (location != null) {
+
+    latText = location.latitude.toString()
+    lonText = location.longitude.toString()
+
+    val geocoder = Geocoder(context, Locale.getDefault())
+
+    val address = try {
+        geocoder.getFromLocation(
+            location.latitude,
+            location.longitude,
+            1
+        )?.firstOrNull()
+    } catch (e: Exception) {
+        null
+    }
+
+    city = address?.locality
+        ?: address?.subAdminArea
+        ?: address?.adminArea
+        ?: "GPS Location"
+
+    onSaveSettings(
+        city,
+        latText,
+        lonText
+    )
+
+    gpsMessage = "आपकी लोकेशन सफलतापूर्वक मिल गई"
+
+    return true
+
+} else {
+
     gpsMessage = "Live location खोज रहे हैं..."
 
     val listener = object : LocationListener {
-        override fun onLocationChanged(location: android.location.Location) {
+
+        override fun onLocationChanged(location: Location) {
+
             latText = location.latitude.toString()
             lonText = location.longitude.toString()
 
-            val geocoder = Geocoder(context, Locale.getDefault())
-            val address = geocoder.getFromLocation(
-                location.latitude,
-                location.longitude,
-                1
-            )?.firstOrNull()
+            val address = try {
+                Geocoder(context, Locale.getDefault())
+                    .getFromLocation(
+                        location.latitude,
+                        location.longitude,
+                        1
+                    )?.firstOrNull()
+            } catch (e: Exception) {
+                null
+            }
 
             city = address?.locality
                 ?: address?.subAdminArea
                 ?: address?.adminArea
                 ?: "GPS Location"
 
-            onSaveSettings(city, latText, lonText)
+            onSaveSettings(
+                city,
+                latText,
+                lonText
+            )
+
             gpsMessage = "Live location सफलतापूर्वक मिली"
 
             locationManager.removeUpdates(this)
         }
     }
 
-    try {
-        locationManager.requestSingleUpdate(
-            LocationManager.GPS_PROVIDER,
-            listener,
-            Looper.getMainLooper()
-        )
-    } catch (e: SecurityException) {
-        gpsMessage = "Location Permission जरूरी है"
-    }
+    locationManager.requestSingleUpdate(
+        LocationManager.NETWORK_PROVIDER,
+        listener,
+        Looper.getMainLooper()
+    )
 }
+       
     } catch (e: SecurityException) {
         gpsMessage = "Location Permission जरूरी है"
     }
