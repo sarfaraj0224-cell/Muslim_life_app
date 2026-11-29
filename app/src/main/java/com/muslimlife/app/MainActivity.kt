@@ -174,11 +174,11 @@ if (location != null) {
         ?: address?.adminArea
         ?: "GPS Location"
 
-    onSaveSettings(
-        city,
-        latText,
-        lonText
-    )
+   updateLocation(
+    city,
+    latText,
+    lonText
+)
 
     gpsMessage = "आपकी लोकेशन सफलतापूर्वक मिल गई"
 
