@@ -4,7 +4,6 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import java.util.Calendar
-import java.util.Date
 
 class PrayerNotificationReceiver : BroadcastReceiver() {
 
@@ -13,10 +12,7 @@ class PrayerNotificationReceiver : BroadcastReceiver() {
         val prayerName =
             intent.getStringExtra("prayer_name") ?: "नमाज़"
 
-        val prayerTime =
-            intent.getStringExtra("prayer_time")
-
-        // वर्तमान नमाज़ का notification दिखाएँ
+        // नमाज़ का अलार्म Notification दिखाएँ
         showPrayerNotification(context, prayerName)
 
         val prefs = context.getSharedPreferences(
@@ -26,9 +22,14 @@ class PrayerNotificationReceiver : BroadcastReceiver() {
 
         val manualMode = prefs.getBoolean("manual_mode", false)
 
+        // अगले दिन की तारीख़
+        val tomorrow = Calendar.getInstance().apply {
+            add(Calendar.DAY_OF_YEAR, 1)
+        }.time
+
         if (manualMode) {
 
-            // Manual Mode: वही saved समय अगले दिन schedule करें
+            // Manual Mode: saved time
             val manualTimes = mapOf(
                 "फ़ज्र" to (prefs.getString("manual_fajr", "") ?: ""),
                 "ज़ुहर" to (prefs.getString("manual_dhuhr", "") ?: ""),
@@ -41,19 +42,16 @@ class PrayerNotificationReceiver : BroadcastReceiver() {
 
             if (!nextTime.isNullOrBlank()) {
                 PrayerReminderScheduler.schedule(
-                    context,
-                    prayerName,
-                    nextTime
+                    context = context,
+                    prayerName = prayerName,
+                    prayerTime = nextTime,
+                    targetDate = tomorrow
                 )
             }
 
         } else {
 
-            // Automatic Mode: अगले दिन की तारीख़ निकालें
-            val tomorrow = Calendar.getInstance().apply {
-                add(Calendar.DAY_OF_YEAR, 1)
-            }.time
-
+            // Automatic Mode: अगले दिन के prayer times
             val lat = prefs.getString("latitude", "25.86")
                 ?.toDoubleOrNull() ?: 25.86
 
@@ -84,9 +82,10 @@ class PrayerNotificationReceiver : BroadcastReceiver() {
 
             if (!nextTime.isNullOrBlank() && nextTime != "जाँच आवश्यक") {
                 PrayerReminderScheduler.schedule(
-                    context,
-                    prayerName,
-                    nextTime
+                    context = context,
+                    prayerName = prayerName,
+                    prayerTime = nextTime,
+                    targetDate = tomorrow
                 )
             }
         }
