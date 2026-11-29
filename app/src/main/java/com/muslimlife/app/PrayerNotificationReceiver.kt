@@ -12,7 +12,7 @@ class PrayerNotificationReceiver : BroadcastReceiver() {
         val prayerName =
             intent.getStringExtra("prayer_name") ?: "नमाज़"
 
-        // नमाज़ का अलार्म Notification दिखाएँ
+        // नमाज़ का Notification दिखाएँ
         showPrayerNotification(context, prayerName)
 
         val prefs = context.getSharedPreferences(
@@ -22,14 +22,14 @@ class PrayerNotificationReceiver : BroadcastReceiver() {
 
         val manualMode = prefs.getBoolean("manual_mode", false)
 
-        // अगले दिन की तारीख़
+        // अगले दिन की तारीख
         val tomorrow = Calendar.getInstance().apply {
             add(Calendar.DAY_OF_YEAR, 1)
         }.time
 
         if (manualMode) {
 
-            // Manual Mode: saved time
+            // Manual Mode में सेव किया गया समय
             val manualTimes = mapOf(
                 "फ़ज्र" to (prefs.getString("manual_fajr", "") ?: ""),
                 "ज़ुहर" to (prefs.getString("manual_dhuhr", "") ?: ""),
@@ -51,23 +51,26 @@ class PrayerNotificationReceiver : BroadcastReceiver() {
 
         } else {
 
-            // Automatic Mode: अगले दिन के prayer times
+            // Automatic Mode: सेव की गई Location
             val lat = prefs.getString("latitude", "25.86")
                 ?.toDoubleOrNull() ?: 25.86
 
-            val lon = prefs.getString("longitude", "85.78")
-                ?.toDoubleOrNull() ?: 85.78
+            val lon = prefs.getString("longitude", "85.85")
+                ?.toDoubleOrNull() ?: 85.85
 
+            // सेव किया गया Calculation Method
             val method = prefs.getString(
-                "method",
+                "calculation_method",
                 "MUSLIM_WORLD_LEAGUE"
             ) ?: "MUSLIM_WORLD_LEAGUE"
 
+            // सेव किया गया Madhab
             val madhab = prefs.getString(
                 "madhab",
-                "SHAFI"
-            ) ?: "SHAFI"
+                "HANAFI"
+            ) ?: "HANAFI"
 
+            // अगले दिन के नमाज़ समय निकालें
             val tomorrowRows = calculatePrayerRows(
                 lat = lat,
                 lon = lon,
@@ -80,7 +83,10 @@ class PrayerNotificationReceiver : BroadcastReceiver() {
                 .find { it.first == prayerName }
                 ?.second
 
-            if (!nextTime.isNullOrBlank() && nextTime != "जाँच आवश्यक") {
+            if (!nextTime.isNullOrBlank() &&
+                nextTime != "जाँच आवश्यक" &&
+                nextTime != "—"
+            ) {
                 PrayerReminderScheduler.schedule(
                     context = context,
                     prayerName = prayerName,
