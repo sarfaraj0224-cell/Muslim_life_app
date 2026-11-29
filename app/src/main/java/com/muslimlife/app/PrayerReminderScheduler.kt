@@ -18,7 +18,7 @@ object PrayerReminderScheduler {
         prayerTime: String
     ) {
         try {
-            val format = SimpleDateFormat("hh:mm a", Locale.getDefault())
+            val format = SimpleDateFormat("hh:mm a", Locale.US)
             val parsed = format.parse(prayerTime) ?: return
 
             val calendar = Calendar.getInstance().apply {
