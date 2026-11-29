@@ -11,7 +11,7 @@ class BootReceiver : BroadcastReceiver() {
         if (intent.action != Intent.ACTION_BOOT_COMPLETED) return
 
         val prefs = context.getSharedPreferences(
-            "prayer_settings",
+            "muslim_life",
             Context.MODE_PRIVATE
         )
 
