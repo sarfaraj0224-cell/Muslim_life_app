@@ -276,14 +276,18 @@ var madhab by remember { mutableStateOf("HANAFI") }
     color = if (manual) Color.Red else Color.Green
 )
 
-    val ishraq = if (!manual && validLocation) {
-        automaticTimes.find { it.first == "सूर्योदय" }?.second
-            ?.let { addMinutes(it, 15) } ?: "—"
-    } else "ऑटो समय उपलब्ध होने पर"
+   val ishraq = if (validLocation) {
+    automaticTimes.find { it.first == "सूर्योदय" }?.second
+        ?.let { addMinutes(it, 15) } ?: "—"
+} else {
+    "Location उपलब्ध नहीं"
+}
 
-    val tahajjud = if (!manual && validLocation) {
-        calculateTahajjud(lat!!, lon!!, method, madhab)
-    } else "—"
+val tahajjud = if (validLocation) {
+    calculateTahajjud(lat!!, lon!!, method, madhab)
+} else {
+    "Location उपलब्ध नहीं"
+}
 
     val nextPrayer = if (manual) {
         nextPrayerFromManual(prayerRows)
