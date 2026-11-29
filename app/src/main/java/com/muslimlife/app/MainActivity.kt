@@ -73,13 +73,11 @@ class MainActivity : ComponentActivity() {
                 onSaveCount = {
                     prefs.edit().putInt("tasbih_count", it).apply()
                 },
-              onSaveSettings = { city, lat, lon ->
+             onSaveSettings = { city, lat, lon ->
     prefs.edit()
         .putString("city", city)
         .putString("latitude", lat)
         .putString("longitude", lon)
-        .putString("calculation_method", "MUSLIM_WORLD_LEAGUE")
-        .putString("madhab", "HANAFI")
         .apply()
 },
                 onSaveManual = { enabled, times ->
