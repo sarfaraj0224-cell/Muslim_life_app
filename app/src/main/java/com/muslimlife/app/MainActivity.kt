@@ -659,12 +659,20 @@ Button(
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold
                         )
-                        OutlinedTextField(
-                            city,
-                            { city = it },
-                            label = { Text("शहर का नाम") },
-                            modifier = Modifier.fillMaxWidth()
-                        )
+                     OutlinedTextField(
+    citySearchQuery,
+    { citySearchQuery = it },
+    label = { Text("शहर खोजें — Search worldwide") },
+    placeholder = { Text("Dubai, London, Makkah, Delhi...") },
+    modifier = Modifier.fillMaxWidth()
+)
+
+OutlinedTextField(
+    city,
+    { city = it },
+    label = { Text("चुना हुआ शहर") },
+    modifier = Modifier.fillMaxWidth()
+)
                         OutlinedTextField(
                             latText,
                             { latText = it },
