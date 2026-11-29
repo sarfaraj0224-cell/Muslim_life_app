@@ -752,11 +752,12 @@ fun calculatePrayerRows(
     lat: Double,
     lon: Double,
     method: String,
-    madhab: String
+    madhab: String,
+    targetDate: Date = Date()
 ): List<Pair<String, String>> {
     return try {
         val coordinates = Coordinates(lat, lon)
-        val date = DateComponents.from(Date())
+        val date = DateComponents.from(targetDate)
 
         val params = when (method) {
             "EGYPTIAN" -> CalculationMethod.EGYPTIAN.parameters
