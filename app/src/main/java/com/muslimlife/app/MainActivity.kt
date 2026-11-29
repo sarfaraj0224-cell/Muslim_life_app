@@ -1110,4 +1110,87 @@ fun PrayerCountdown(
             )
         }
     }
+}@Composable
+fun PrayerCountdown(
+    prayerName: String,
+    prayerTime: String
+) {
+    var countdown by remember {
+        mutableStateOf("गणना हो रही है...")
+    }
+
+    LaunchedEffect(prayerName, prayerTime) {
+        while (true) {
+            try {
+                val format = SimpleDateFormat(
+                    "hh:mm a",
+                    Locale.getDefault()
+                )
+
+                val parsed = format.parse(prayerTime)
+
+                if (parsed != null) {
+                    val now = Calendar.getInstance()
+
+                    val target = Calendar.getInstance().apply {
+                        set(Calendar.HOUR_OF_DAY, parsed.hours)
+                        set(Calendar.MINUTE, parsed.minutes)
+                        set(Calendar.SECOND, 0)
+                        set(Calendar.MILLISECOND, 0)
+                    }
+
+                    if (!target.after(now)) {
+                        target.add(Calendar.DAY_OF_YEAR, 1)
+                    }
+
+                    val diff =
+                        target.timeInMillis - now.timeInMillis
+
+                    val hours = diff / 3600000
+                    val minutes = (diff % 3600000) / 60000
+                    val seconds = (diff % 60000) / 1000
+
+                    countdown = String.format(
+                        Locale.getDefault(),
+                        "%02d:%02d:%02d",
+                        hours,
+                        minutes,
+                        seconds
+                    )
+                }
+            } catch (e: Exception) {
+                countdown = "--:--:--"
+            }
+
+            kotlinx.coroutines.delay(1000)
+        }
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(
+            containerColor = Color(0xFF0B3D2E),
+            contentColor = Color.White
+        )
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text(
+                "अगली नमाज़: $prayerName",
+                fontWeight = FontWeight.Bold
+            )
+
+            Text("नमाज़ का समय: $prayerTime")
+
+            Text(
+                countdown,
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold
+            )
+
+            Text("अगली नमाज़ तक बाकी समय")
+        }
+    }
 }
