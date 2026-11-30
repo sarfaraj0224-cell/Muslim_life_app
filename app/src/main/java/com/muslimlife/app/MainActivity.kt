@@ -473,14 +473,7 @@ var madhab by remember {
             }
     }
 }
-    Text(
-    text = if (manual) {
-        "नमाज़ का समय: Manual"
-    } else {
-        "नमाज़ का समय: Automatic"
-    },
-    color = if (manual) Color.Red else Color.Green
-)
+   
 
    val ishraq = if (validLocation) {
     automaticTimes.find { it.first == "सूर्योदय" }?.second
@@ -639,6 +632,10 @@ val tahajjud = if (validLocation) {
                                     fontWeight = FontWeight.Bold
                                 )
                                 Text("स्थान: $city")
+                                Text(
+    text = if (manual) "नमाज़ का समय: Manual" else "नमाज़ का समय: Automatic",
+    color = if (manual) Color.Red else Color.Green
+)
 
                                 if (prayerRows.isEmpty()) {
                                     Text("समय निकालने के लिए More में स्थान जाँचें।")
@@ -1456,8 +1453,9 @@ fun PrayerCountdown(
                     val now = Calendar.getInstance()
 
                     val target = Calendar.getInstance().apply {
-                        set(Calendar.HOUR_OF_DAY, parsed.hours)
-                        set(Calendar.MINUTE, parsed.minutes)
+                        val parsedCal = Calendar.getInstance().apply { time = parsed }
+set(Calendar.HOUR_OF_DAY, parsedCal.get(Calendar.HOUR_OF_DAY))
+set(Calendar.MINUTE, parsedCal.get(Calendar.MINUTE))
                         set(Calendar.SECOND, 0)
                         set(Calendar.MILLISECOND, 0)
                     }
