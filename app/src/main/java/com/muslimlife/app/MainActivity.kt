@@ -171,6 +171,13 @@ fun MuslimLifeApp(
     var manualAsr by remember { mutableStateOf(savedManualTimes.getOrElse(2) { "" }) }
     var manualMaghrib by remember { mutableStateOf(savedManualTimes.getOrElse(3) { "" }) }
     var manualIsha by remember { mutableStateOf(savedManualTimes.getOrElse(4) { "" }) }
+    // Jamaat - Auto / Manual
+var jamaatManual by remember { mutableStateOf(prefs.getBoolean("jamaat_manual", false)) }
+var jamaatFajr by remember { mutableStateOf(prefs.getString("jamaat_fajr", "") ?: "") }
+var jamaatDhuhr by remember { mutableStateOf(prefs.getString("jamaat_dhuhr", "") ?: "") }
+var jamaatAsr by remember { mutableStateOf(prefs.getString("jamaat_asr", "") ?: "") }
+var jamaatMaghrib by remember { mutableStateOf(prefs.getString("jamaat_maghrib", "") ?: "") }
+var jamaatIsha by remember { mutableStateOf(prefs.getString("jamaat_isha", "") ?: "") }
     val lat = latText.toDoubleOrNull()
     val lon = lonText.toDoubleOrNull()
     val validLocation = lat != null && lon != null && lat in -90.0..90.0 && lon in -180.0..180.0
@@ -363,8 +370,6 @@ cityResults.forEach { result ->
         Text(fullName)
     }
 }
-                            OutlinedTextField(value = latText, onValueChange = { latText = it }, label = { Text("Latitude / अक्षांश", color = Color.White) }, modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedLabelColor = Color.White, unfocusedLabelColor = Color.White, focusedBorderColor = Color.White, unfocusedBorderColor = Color.LightGray, cursorColor = Color.White))
-                            OutlinedTextField(value = lonText, onValueChange = { lonText = it }, label = { Text("Longitude / देशांतर", color = Color.White) }, modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedLabelColor = Color.White, unfocusedLabelColor = Color.White, focusedBorderColor = Color.White, unfocusedBorderColor = Color.LightGray, cursorColor = Color.White))
                             Text("Calculation method", color = Color.White, fontWeight = FontWeight.Bold)
                             DropdownChoice(method, listOf("MUSLIM_WORLD_LEAGUE", "EGYPTIAN", "KARACHI", "UMM_AL_QURA", "DUBAI", "QATAR", "KUWAIT", "SINGAPORE", "NORTH_AMERICA")) { method = it; prefs.edit().putString("calculation_method", it).apply() }
                             Text("Asr method", color = Color.White, fontWeight = FontWeight.Bold)
