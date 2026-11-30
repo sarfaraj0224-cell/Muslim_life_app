@@ -531,7 +531,7 @@ val tahajjud = if (validLocation) {
                 )
             },
             bottomBar = {
-             NavigationBar(
+           NavigationBar(
     containerColor = Color(0xFF0B3D2E),
     contentColor = Color.White
 ) {
@@ -541,28 +541,26 @@ val tahajjud = if (validLocation) {
             "Home" -> translateText("Home", selectedLanguage)
             "Quran" -> translateText("Quran", selectedLanguage)
             "Tasbih" -> translateText("Tasbih", selectedLanguage)
+
             "Ramadan" -> when (selectedLanguage) {
                 "Hindi" -> "रमज़ान"
                 "Urdu" -> "رمضان"
                 "Arabic" -> "رمضان"
                 "Bengali" -> "রমজান"
-                "Indonesian" -> "Ramadan"
                 "Turkish" -> "Ramazan"
-                "Malay" -> "Ramadan"
-                "French" -> "Ramadan"
                 else -> "Ramadan"
             }
+
             "More" -> when (selectedLanguage) {
                 "Hindi" -> "और"
                 "Urdu" -> "مزید"
                 "Arabic" -> "المزيد"
                 "Bengali" -> "আরও"
-                "Indonesian" -> "Lainnya"
                 "Turkish" -> "Daha Fazla"
-                "Malay" -> "Lain-lain"
                 "French" -> "Plus"
                 else -> "More"
             }
+
             else -> item
         }
 
@@ -594,34 +592,6 @@ val tahajjud = if (validLocation) {
         )
     }
 }
-                    listOf("Home", "Quran", "Tasbih", "Ramadan", "More").forEach { item ->
-                        NavigationBarItem(
-                            selected = page == item,
-                            colors = NavigationBarItemDefaults.colors(
-    selectedIconColor = Color(0xFFD4AF37),
-    selectedTextColor = Color(0xFFD4AF37),
-    unselectedIconColor = Color.White,
-    unselectedTextColor = Color.White,
-    indicatorColor = Color(0xFF176B50)
-),
-                            onClick = { page = item },
-                            icon = {
-                                Icon(
-                                    when (item) {
-                                        "Home" -> Icons.Default.Home
-                                        "Quran" -> Icons.Default.MenuBook
-                                        "Tasbih" -> Icons.Default.Fingerprint
-                                        "Ramadan" -> Icons.Default.NightsStay
-                                        else -> Icons.Default.Explore
-                                    },
-                                    contentDescription = item
-                                )
-                            },
-                            label = { Text(item) }
-                        )
-                    }
-                }
-            }
         ) { padding ->
             Box(Modifier.fillMaxSize()) {
    Image(
