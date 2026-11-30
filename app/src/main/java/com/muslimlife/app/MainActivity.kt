@@ -135,8 +135,8 @@ LaunchedEffect(Unit) {
     var goal by remember { mutableIntStateOf(33) }
 
     var city by remember { mutableStateOf(savedCity) }
-    val savedLanguage = context
-    .getSharedPreferences("MuslimLifePrefs", Context.MODE_PRIVATE)
+   val savedLanguage = androidx.compose.ui.platform.LocalContext.current
+    .getSharedPreferences("MuslimLifePrefs", android.content.Context.MODE_PRIVATE)
     .getString("app_language", "English") ?: "English"
 
 var selectedLanguage by remember {
