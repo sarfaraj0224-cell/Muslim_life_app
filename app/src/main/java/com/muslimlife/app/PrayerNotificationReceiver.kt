@@ -60,7 +60,7 @@ class PrayerNotificationReceiver : BroadcastReceiver() {
 
             // सेव किया गया Calculation Method
             val method = prefs.getString(
-                "calculation_method",
+                "method",
                 "MUSLIM_WORLD_LEAGUE"
             ) ?: "MUSLIM_WORLD_LEAGUE"
 
