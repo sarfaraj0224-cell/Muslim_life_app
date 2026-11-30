@@ -180,8 +180,6 @@ fun MuslimLifeApp(
     val prayerNames = listOf("फ़ज्र","ज़ुहर","अस्र","मग़रिब","ईशा")
     prayerNames.forEach { name -> PrayerReminderScheduler.cancel(context, name) }
     if (!notificationsEnabled) return@LaunchedEffect
-        val prayerNames = listOf("फ़ज्र","ज़ुहर","अस्र","मग़रिब","ईशा")
-        prayerNames.forEach { name -> PrayerReminderScheduler.cancel(context, name) }
         if (prayerRows.isNotEmpty()) {
             prayerRows.filter { it.first in prayerNames }.forEach { prayer ->
                 if (prayer.second.isNotBlank()) { PrayerReminderScheduler.schedule(context = context, prayerName = prayer.first, prayerTime = prayer.second) }
