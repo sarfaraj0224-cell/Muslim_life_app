@@ -243,7 +243,7 @@ LaunchedEffect(Unit) {
 
     var city by remember { mutableStateOf(savedCity) }
    val savedLanguage = androidx.compose.ui.platform.LocalContext.current
-    .getSharedPreferences("MuslimLifePrefs", android.content.Context.MODE_PRIVATE)
+    .getSharedPreferences("muslim_life", android.content.Context.MODE_PRIVATE)
     .getString("app_language", "English") ?: "English"
 
 var selectedLanguage by remember {
@@ -662,13 +662,6 @@ val nextPrayerRow = prayerRows
         )
     }
     .firstOrNull { it.first == nextPrayer }
-
-if (nextPrayerRow != null) {
-    PrayerCountdown(
-        prayerName = nextPrayerRow.first,
-        prayerTime = nextPrayerRow.second
-    )
-}
 
 if (nextPrayerRow != null) {
     PrayerCountdown(
@@ -1441,86 +1434,6 @@ fun InfoCard(
     }
 }
 @Composable
-fun PrayerCountdown(
-    prayerName: String,
-    prayerTime: String,
-    manual: Boolean
-) {
-    var remaining by remember {
-        mutableStateOf("समय की गणना हो रही है...")
-    }
-
-    LaunchedEffect(prayerName, prayerTime, manual) {
-        while (true) {
-            try {
-                val format = SimpleDateFormat(
-                    "hh:mm a",
-                    Locale.getDefault()
-                )
-
-                val parsed = format.parse(prayerTime)
-
-                if (parsed != null) {
-                    val now = Calendar.getInstance()
-
-                    val target = Calendar.getInstance().apply {
-                        set(Calendar.HOUR_OF_DAY,
-                            Calendar.getInstance().apply {
-                                time = parsed
-                            }.get(Calendar.HOUR_OF_DAY)
-                        )
-                        set(Calendar.MINUTE,
-                            Calendar.getInstance().apply {
-                                time = parsed
-                            }.get(Calendar.MINUTE)
-                        )
-                        set(Calendar.SECOND, 0)
-                        set(Calendar.MILLISECOND, 0)
-                    }
-
-                    if (!target.after(now)) {
-                        target.add(Calendar.DAY_OF_YEAR, 1)
-                    }
-
-                    val diff = target.timeInMillis - now.timeInMillis
-
-                    val hours = diff / 3600000
-                    val minutes = (diff % 3600000) / 60000
-                    val seconds = (diff % 60000) / 1000
-
-                    remaining = String.format(
-                        Locale.getDefault(),
-                        "%02d घंटे %02d मिनट %02d सेकंड",
-                        hours, minutes, seconds
-                    )
-                }
-            } catch (_: Exception) {
-                remaining = "समय उपलब्ध नहीं"
-            }
-
-            kotlinx.coroutines.delay(1000)
-        }
-    }
-
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(
-            containerColor = Color(0xFF0B3D2E),
-            contentColor = Color.White
-        )
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
-            Text("अगली नमाज़: $prayerName")
-            Text("समय: $prayerTime")
-            Text(
-                "बाकी समय: $remaining",
-                fontWeight = FontWeight.Bold
-            )
-        }
-    }
-}@Composable
 fun PrayerCountdown(
     prayerName: String,
     prayerTime: String
