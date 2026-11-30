@@ -1124,17 +1124,32 @@ fun DropdownChoice(
     onChange: (String) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
+
     Box {
-        OutlinedButton(onClick = { expanded = true }) {
-            Text(value.replace('_', ' '))
+        OutlinedButton(
+            onClick = { expanded = true },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(
+                value.replace('_', ' '),
+                color = Color.White,
+                fontWeight = FontWeight.Bold
+            )
         }
+
         DropdownMenu(
             expanded = expanded,
-            onDismissRequest = { expanded = false }
+            onDismissRequest = { expanded = false },
+            modifier = Modifier.background(Color(0xFF123B32))
         ) {
             choices.forEach { choice ->
                 DropdownMenuItem(
-                    text = { Text(choice.replace('_', ' ')) },
+                    text = {
+                        Text(
+                            choice.replace('_', ' '),
+                            color = Color.White
+                        )
+                    },
                     onClick = {
                         onChange(choice)
                         expanded = false
