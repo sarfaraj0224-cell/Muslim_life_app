@@ -51,6 +51,113 @@ import android.content.Context
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
+// Noor-e-Zindagi Translation System
+
+fun translateText(key: String, language: String): String {
+    val translations = mapOf(
+        "Home" to mapOf(
+            "English" to "Home",
+            "Hindi" to "होम",
+            "Urdu" to "صفحہ اول",
+            "Arabic" to "الرئيسية",
+            "Bengali" to "হোম",
+            "Indonesian" to "Beranda",
+            "Turkish" to "Ana Sayfa",
+            "Malay" to "Laman Utama",
+            "French" to "Accueil"
+        ),
+        "Quran" to mapOf(
+            "English" to "Quran",
+            "Hindi" to "कुरआन",
+            "Urdu" to "قرآن",
+            "Arabic" to "القرآن",
+            "Bengali" to "কুরআন",
+            "Indonesian" to "Al-Qur'an",
+            "Turkish" to "Kur'an",
+            "Malay" to "Al-Quran",
+            "French" to "Coran"
+        ),
+        "Tasbih" to mapOf(
+            "English" to "Tasbih",
+            "Hindi" to "तस्बीह",
+            "Urdu" to "تسبیح",
+            "Arabic" to "التسبيح",
+            "Bengali" to "তাসবিহ",
+            "Indonesian" to "Tasbih",
+            "Turkish" to "Tesbih",
+            "Malay" to "Tasbih",
+            "French" to "Tasbih"
+        ),
+        "Settings" to mapOf(
+            "English" to "Settings",
+            "Hindi" to "सेटिंग्स",
+            "Urdu" to "ترتیبات",
+            "Arabic" to "الإعدادات",
+            "Bengali" to "সেটিংস",
+            "Indonesian" to "Pengaturan",
+            "Turkish" to "Ayarlar",
+            "Malay" to "Tetapan",
+            "French" to "Paramètres"
+        ),
+        "Prayer Times" to mapOf(
+            "English" to "Prayer Times",
+            "Hindi" to "नमाज़ का समय",
+            "Urdu" to "نماز کے اوقات",
+            "Arabic" to "مواقيت الصلاة",
+            "Bengali" to "নামাজের সময়",
+            "Indonesian" to "Waktu Salat",
+            "Turkish" to "Namaz Vakitleri",
+            "Malay" to "Waktu Solat",
+            "French" to "Heures de prière"
+        ),
+        "Language" to mapOf(
+            "English" to "Language",
+            "Hindi" to "भाषा",
+            "Urdu" to "زبان",
+            "Arabic" to "اللغة",
+            "Bengali" to "ভাষা",
+            "Indonesian" to "Bahasa",
+            "Turkish" to "Dil",
+            "Malay" to "Bahasa",
+            "French" to "Langue"
+        ),
+        "Calculation method" to mapOf(
+            "English" to "Calculation method",
+            "Hindi" to "समय गणना विधि",
+            "Urdu" to "حساب کا طریقہ",
+            "Arabic" to "طريقة الحساب",
+            "Bengali" to "গণনার পদ্ধতি",
+            "Indonesian" to "Metode perhitungan",
+            "Turkish" to "Hesaplama yöntemi",
+            "Malay" to "Kaedah pengiraan",
+            "French" to "Méthode de calcul"
+        ),
+        "Asr method" to mapOf(
+            "English" to "Asr method",
+            "Hindi" to "असर विधि",
+            "Urdu" to "عصر کا طریقہ",
+            "Arabic" to "طريقة العصر",
+            "Bengali" to "আসরের পদ্ধতি",
+            "Indonesian" to "Metode Asar",
+            "Turkish" to "İkindi yöntemi",
+            "Malay" to "Kaedah Asar",
+            "French" to "Méthode Asr"
+        ),
+        "Save" to mapOf(
+            "English" to "Save",
+            "Hindi" to "सेव करें",
+            "Urdu" to "محفوظ کریں",
+            "Arabic" to "حفظ",
+            "Bengali" to "সংরক্ষণ",
+            "Indonesian" to "Simpan",
+            "Turkish" to "Kaydet",
+            "Malay" to "Simpan",
+            "French" to "Enregistrer"
+        )
+    )
+
+    return translations[key]?.get(language) ?: key
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
