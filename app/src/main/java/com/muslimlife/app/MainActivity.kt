@@ -67,6 +67,15 @@ fun translateText(key: String, language: String): String {
 }
 
 class MainActivity : ComponentActivity() {
+    // 6 Language ka poora translation
+val translations = mapOf(
+    "English" to mapOf("title" to "Prayer Times", "fajr" to "Fajr", "dhuhr" to "Dhuhr", "asr" to "Asr", "maghrib" to "Maghrib", "isha" to "Isha", "next" to "Next Prayer", "changeCity" to "Change City", "manual" to "Manual Time"),
+    "हिन्दी" to mapOf("title" to "नमाज़ टाइम", "fajr" to "फ़ज्र", "dhuhr" to "ज़ुहर", "asr" to "अस्र", "maghrib" to "मग़रिब", "isha" to "ईशा", "next" to "अगली नमाज़", "changeCity" to "शहर बदलें", "manual" to "मैनुअल समय"),
+    "اردو" to mapOf("title" to "نماز ٹائم", "fajr" to "فجر", "dhuhr" to "ظہر", "asr" to "عصر", "maghrib" to "مغرب", "isha" to "عشاء", "next" to "اگلی نماز", "changeCity" to "شہر بدلیں", "manual" to "دستی وقت"),
+    "العربية" to mapOf("title" to "أوقات الصلاة", "fajr" to "الفجر", "dhuhr" to "الظهر", "asr" to "العصر", "maghrib" to "المغرب", "isha" to "العشاء", "next" to "الصلاة القادمة", "changeCity" to "تغيير المدينة", "manual" to "وقت يدوي"),
+    "বাংলা" to mapOf("title" to "নামাজের সময়", "fajr" to "ফজর", "dhuhr" to "যোহর", "asr" to "আসর", "maghrib" to "মাগরিব", "isha" to "ইশা", "next" to "পরবর্তী নামাজ", "changeCity" to "শহর বদলান", "manual" to "ম্যানুয়াল সময়"),
+    "मराठी" to mapOf("title" to "नमाज वेळ", "fajr" to "फज्र", "dhuhr" to "झुहर", "asr" to "अस्र", "maghrib" to "मगरिब", "isha" to "ईशा", "next" to "पुढील नमाज", "changeCity" to "शहर बदला", "manual" to "मॅन्युअल वेळ")
+)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val prefs = getSharedPreferences("muslim_life", MODE_PRIVATE)
