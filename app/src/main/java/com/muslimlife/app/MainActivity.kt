@@ -426,12 +426,12 @@ val tahajjud = if (validLocation) {
             }
         ) { padding ->
             Box(Modifier.fillMaxSize()) {
-    Image(
-        painter = painterResource(R.drawable.bg_islamic),
-        contentDescription = "Islamic mosque background",
-        modifier = Modifier.fillMaxSize(),
-        contentScale = ContentScale.Crop
-    )
+   Image(
+    painter = painterResource(currentBackground),
+    contentDescription = "Islamic background",
+    modifier = Modifier.fillMaxSize(),
+    contentScale = ContentScale.Crop
+)
             Column(
                 Modifier
                     .fillMaxSize()
