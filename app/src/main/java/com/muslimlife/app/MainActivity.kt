@@ -276,15 +276,15 @@ var jamaatIsha by remember { mutableStateOf(prefs.getString("jamaat_isha", "") ?
         border = BorderStroke(1.dp, Color(0xFFD4AF37)),
         modifier = Modifier.fillMaxWidth()
     ) {
-        Column(Modifier.fillMaxWidth().padding(16.dp)) {
-            Text(
-                translateText("Assalamu Alaikum", selectedLanguage),
-                style = MaterialTheme.typography.headlineSmall,
-                fontWeight = FontWeight.Bold,
-                color = Color.White
-            )
-            Spacer(modifier = Modifier.height(4.dp))
-            Text(
+       Column(Modifier.fillMaxWidth().padding(16.dp)) {
+    Text(
+        translateText("Assalamu Alaikum", selectedLanguage),
+        style = MaterialTheme.typography.headlineSmall,
+        fontWeight = FontWeight.Bold,
+        color = Color.White
+    )
+    Spacer(modifier = Modifier.height(4.dp))
+    Text(
                 "📍 $city",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
