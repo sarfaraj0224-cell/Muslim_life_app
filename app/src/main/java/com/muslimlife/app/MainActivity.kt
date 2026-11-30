@@ -165,6 +165,7 @@ fun MuslimLifeApp(
     var method by remember { mutableStateOf(prefs.getString("calculation_method", "MUSLIM_WORLD_LEAGUE") ?: "MUSLIM_WORLD_LEAGUE") }
     var madhab by remember { mutableStateOf(prefs.getString("madhab", "HANAFI") ?: "HANAFI") }
     var manual by remember { mutableStateOf(savedManual) }
+    var notificationsEnabled by remember { mutableStateOf(prefs.getBoolean("notifications_enabled", true)) }
     var manualFajr by remember { mutableStateOf(savedManualTimes.getOrElse(0) { "" }) }
     var manualDhuhr by remember { mutableStateOf(savedManualTimes.getOrElse(1) { "" }) }
     var manualAsr by remember { mutableStateOf(savedManualTimes.getOrElse(2) { "" }) }
@@ -175,7 +176,10 @@ fun MuslimLifeApp(
     val validLocation = lat != null && lon != null && lat in -90.0..90.0 && lon in -180.0..180.0
     val automaticTimes = remember(lat, lon, method, madhab) { if (validLocation) calculatePrayerRows(lat!!, lon!!, method, madhab) else emptyList() }
     val prayerRows = if (manual) listOf("फ़ज्र" to manualFajr, "ज़ुहर" to manualDhuhr, "अस्र" to manualAsr, "मग़रिब" to manualMaghrib, "ईशा" to manualIsha) else automaticTimes
-    LaunchedEffect(prayerRows, manual, city, latText, lonText) {
+    LaunchedEffect(prayerRows, manual, city, latText, lonText, notificationsEnabled) {
+    val prayerNames = listOf("फ़ज्र","ज़ुहर","अस्र","मग़रिब","ईशा")
+    prayerNames.forEach { name -> PrayerReminderScheduler.cancel(context, name) }
+    if (!notificationsEnabled) return@LaunchedEffect
         val prayerNames = listOf("फ़ज्र","ज़ुहर","अस्र","मग़रिब","ईशा")
         prayerNames.forEach { name -> PrayerReminderScheduler.cancel(context, name) }
         if (prayerRows.isNotEmpty()) {
@@ -251,6 +255,29 @@ if (nextRowForCountdown != null && nextRowForCountdown.second.isNotBlank()) {
 Text(if (manual) "मैनुअल समय चालू है।" else "ऑटोमैटिक समय • स्थानीय मस्जिद के कैलेंडर से मिलान करें।", style = MaterialTheme.typography.bodySmall)
                                 }
                             }
+                            Card(modifier = Modifier.fillMaxWidth()) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(16.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column {
+            Text("🔔 नमाज़ Notification", fontWeight = FontWeight.Bold)
+            Text(if (notificationsEnabled) "ON hai - Time pe bajega" else "OFF hai - Nahi bajega", style = MaterialTheme.typography.bodySmall)
+        }
+        Switch(
+            checked = notificationsEnabled,
+            onCheckedChange = {
+                notificationsEnabled = it
+                prefs.edit().putBoolean("notifications_enabled", it).apply()
+                gpsMessage = if (it) "✅ Notification ON ho gaya" else "🔕 Notification OFF ho gaya"
+                if (!it) {
+                    listOf("फ़ज्र","ज़ुहर","अस्र","मग़रिब","ईशा").forEach { name -> PrayerReminderScheduler.cancel(context, name) }
+                }
+            }
+        )
+    }
+}
                             Button(onClick = { if (android.os.Build.VERSION.SDK_INT >= 33) { notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) } else { gpsMessage = "Notification अनुमति की जरूरत नहीं" } }, modifier = Modifier.fillMaxWidth()) { Text("नमाज़ Notification चालू करें") }
                             Button(onClick = { try { showPrayerNotification(context, "टेस्ट"); gpsMessage = "Test Notification भेज दिया गया ✅" } catch (e: SecurityException) { gpsMessage = "पहले Notification अनुमति चालू करें" } }, modifier = Modifier.fillMaxWidth()) { Text("Test Notification भेजें") }
                             InfoCard("इशराक", "अनुमानित समय: $ishraq\nसूर्योदय के बाद मकरूह समय समाप्त होने पर पढ़ें। स्थानीय समय की पुष्टि करें।")
