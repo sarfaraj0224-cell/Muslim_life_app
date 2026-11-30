@@ -770,7 +770,11 @@ onSaveSettings(
                             modifier = Modifier.fillMaxWidth()
                         )
 
-                        Text("Calculation method")
+                       Text(
+    "Calculation method",
+    color = Color.White,
+    fontWeight = FontWeight.Bold
+)
                         DropdownChoice(
     method,
     listOf(
@@ -783,7 +787,11 @@ onSaveSettings(
     prefs.edit().putString("calculation_method", it).apply()
 }
 
-                        Text("Asr method")
+                        Text(
+    "Asr method",
+    color = Color.White,
+    fontWeight = FontWeight.Bold
+)
                         DropdownChoice(
                             madhab,
                             listOf("HANAFI", "SHAFI")
