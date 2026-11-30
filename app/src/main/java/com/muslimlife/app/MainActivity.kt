@@ -124,6 +124,7 @@ fun MuslimLifeApp(
     var selectedLanguage by remember { mutableStateOf(savedLanguage) }
     val supportedLanguages = listOf("English","Hindi","Urdu","Arabic","Bengali","Indonesian","Turkish","Malay","French")
     var citySearchQuery by remember { mutableStateOf("") }
+    var cityResults by remember { mutableStateOf<List<android.location.Address>>(emptyList()) }
     var latText by remember { mutableStateOf(savedLat) }
     var lonText by remember { mutableStateOf(savedLon) }
     var gpsMessage by remember { mutableStateOf("") }
@@ -284,19 +285,36 @@ Text(if (manual) "मैनुअल समय चालू है।" else "ऑ
                         else -> {
                             Text("सेटिंग और अन्य सुविधाएँ", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                             OutlinedTextField(value = citySearchQuery, onValueChange = { citySearchQuery = it }, label = { Text("शहर खोजें — Search worldwide", color = Color.White) }, placeholder = { Text("Dubai, London, Makkah, Delhi...", color = Color.LightGray) }, modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedLabelColor = Color.White, unfocusedLabelColor = Color.White, focusedPlaceholderColor = Color.LightGray, unfocusedPlaceholderColor = Color.LightGray, focusedBorderColor = Color.White, unfocusedBorderColor = Color.LightGray, cursorColor = Color.White))
-                            Button(onClick = {
-                                if (citySearchQuery.isNotBlank()) {
-                                    try {
-                                        val geocoder = Geocoder(context, Locale.getDefault()); val results = geocoder.getFromLocationName(citySearchQuery, 5)
-                                        if (!results.isNullOrEmpty()) {
-                                            val result = results[0]; latText = result.latitude.toString(); lonText = result.longitude.toString()
-                                            val address = try { geocoder.getFromLocation(result.latitude, result.longitude, 1)?.firstOrNull() } catch (e: Exception) { null }
-                                            city = address?.locality ?: address?.subAdminArea ?: address?.adminArea ?: citySearchQuery
-                                            onSaveSettings(city, latText, lonText); val country = address?.countryName ?: ""; gpsMessage = if (country.isNotEmpty()) "स्थान मिला: $city, $country" else "स्थान मिला: $city"
-                                        } else { gpsMessage = "शहर नहीं मिला, नाम जाँचें" }
-                                    } catch (e: Exception) { gpsMessage = "शहर खोजने में समस्या हुई" }
-                                } else { gpsMessage = "पहले शहर और देश का नाम लिखें" }
-                            }, modifier = Modifier.fillMaxWidth()) { Text("🌍 शहर खोजें") }
+                           Button(onClick = {
+    if (citySearchQuery.isNotBlank()) {
+        try {
+            val geocoder = Geocoder(context, Locale.getDefault())
+            val results = geocoder.getFromLocationName(citySearchQuery, 5)
+            if (!results.isNullOrEmpty()) {
+                cityResults = results
+                gpsMessage = "Neeche se sahi shehar chuno 👇"
+            } else { gpsMessage = "शहर नहीं मिला, नाम जाँचें" }
+        } catch (e: Exception) { gpsMessage = "शहर खोजने में समस्या हुई" }
+    } else { gpsMessage = "पहले शहर और देश का नाम लिखें" }
+}, modifier = Modifier.fillMaxWidth()) { Text("🌍 शहर खोजें") }
+
+// Neeche list aayegi - sahi wala chuno
+cityResults.forEach { result ->
+    val name = result.locality ?: result.subAdminArea ?: result.featureName ?: citySearchQuery
+    val state = result.adminArea ?: ""
+    val country = result.countryName ?: ""
+    val fullName = "$name, $state, $country"
+    Button(onClick = {
+        latText = result.latitude.toString()
+        lonText = result.longitude.toString()
+        city = fullName
+        onSaveSettings(city, latText, lonText)
+        gpsMessage = "✅ स्थान मिला: $fullName"
+        cityResults = emptyList()
+    }, modifier = Modifier.fillMaxWidth()) {
+        Text(fullName)
+    }
+}
                             OutlinedTextField(value = latText, onValueChange = { latText = it }, label = { Text("Latitude / अक्षांश", color = Color.White) }, modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedLabelColor = Color.White, unfocusedLabelColor = Color.White, focusedBorderColor = Color.White, unfocusedBorderColor = Color.LightGray, cursorColor = Color.White))
                             OutlinedTextField(value = lonText, onValueChange = { lonText = it }, label = { Text("Longitude / देशांतर", color = Color.White) }, modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedLabelColor = Color.White, unfocusedLabelColor = Color.White, focusedBorderColor = Color.White, unfocusedBorderColor = Color.LightGray, cursorColor = Color.White))
                             Text("Calculation method", color = Color.White, fontWeight = FontWeight.Bold)
