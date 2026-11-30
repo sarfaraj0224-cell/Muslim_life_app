@@ -875,6 +875,18 @@ onSaveSettings(
                             madhab,
                             listOf("HANAFI", "SHAFI")
                         ) { madhab = it }
+                        Text(
+    "Language / भाषा",
+    color = Color.White,
+    fontWeight = FontWeight.Bold
+)
+
+DropdownChoice(
+    selectedLanguage,
+    supportedLanguages
+) {
+    selectedLanguage = it
+}
                         Button(
     onClick = {
         val fineGranted = ContextCompat.checkSelfPermission(
