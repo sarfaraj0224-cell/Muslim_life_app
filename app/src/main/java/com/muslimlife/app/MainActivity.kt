@@ -489,7 +489,48 @@ fun DropdownChoice(value: String, choices: List<String>, onChange: (String) -> U
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, modifier = Modifier.background(Color(0xFF123B32))) { choices.forEach { choice -> DropdownMenuItem(text = { Text(choice.replace('_', ' '), color = Color.White) }, onClick = { onChange(choice); expanded = false }) } } }
 }
 @Composable
-fun PrayerRow(name: String, time: String) { Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) { Text(name); Text(time, fontWeight = FontWeight.SemiBold) } }
+fun PrayerRow(name: String, time: String, isUpcoming: Boolean = false) {
+    // Har Namaz ka TIME ka alag colour
+    val (icon, timeColor, grad1, grad2) = when (name) {
+        "फ़ज्र", "Fajr" -> Quad("🌙", Color(0xFF00E5FF), Color(0xFF1A2340), Color(0xFF4A5A9A)) // Fajr Time = Halka Neela
+        "ज़ुहर", "Zuhar" -> Quad("☀️", Color(0xFFFFEB3B), Color(0xFF8A6D00), Color(0xFFFFC107)) // Zuhar Time = Peela
+        "अस्र", "Asr" -> Quad("🌇", Color(0xFFFF9800), Color(0xFF5A2A00), Color(0xFFFF7043)) // Asr Time = Orange
+        "मग़रिब", "Maghrib" -> Quad("🌆", Color(0xFFFF5252), Color(0xFF3A0A2A), Color(0xFFE91E63)) // Maghrib Time = Laal
+        "ईशा", "Isha" -> Quad("✨", Color(0xFFB388FF), Color(0xFF0A0A1A), Color(0xFF2A1A5A)) // Isha Time = Baingani
+        else -> Quad("🕌", Color.White, Color.DarkGray, Color.Black)
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        shape = RoundedCornerShape(18.dp),
+    ) {
+        Box(
+            modifier = Modifier.fillMaxWidth()
+                .background(Brush.horizontalGradient(listOf(grad1, grad2)))
+                .padding(16.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(icon, fontSize = 36.sp)
+                    Spacer(modifier = Modifier.width(12.dp))
+                    Text(name, color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+                }
+                // TIME ka text - har baar alag colour
+                Text(
+                    text = time,
+                    color = timeColor,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
+            }
+        }
+    }
+}
+data class Quad(val icon: String, val timeColor: Color, val g1: Color, val g2: Color)
 @Composable
 fun TimeField(label: String, value: String, onChange: (String) -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current; val format = java.text.SimpleDateFormat("hh:mm a", java.util.Locale.getDefault()); val calendar = java.util.Calendar.getInstance()
