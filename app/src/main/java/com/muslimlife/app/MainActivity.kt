@@ -772,12 +772,26 @@ onSaveSettings(
 ) {
     Text("🌍 शहर खोजें")
 }
-                        OutlinedTextField(
-                            latText,
-                            { latText = it },
-                            label = { Text("Latitude / अक्षांश") },
-                            modifier = Modifier.fillMaxWidth()
-                        )
+                       OutlinedTextField(
+    value = latText,
+    onValueChange = { latText = it },
+    label = {
+        Text(
+            "Latitude / अक्षांश",
+            color = Color.White
+        )
+    },
+    modifier = Modifier.fillMaxWidth(),
+    colors = OutlinedTextFieldDefaults.colors(
+        focusedTextColor = Color.White,
+        unfocusedTextColor = Color.White,
+        focusedLabelColor = Color.White,
+        unfocusedLabelColor = Color.White,
+        focusedBorderColor = Color.White,
+        unfocusedBorderColor = Color.LightGray,
+        cursorColor = Color.White
+    )
+)
                         OutlinedTextField(
                             lonText,
                             { lonText = it },
