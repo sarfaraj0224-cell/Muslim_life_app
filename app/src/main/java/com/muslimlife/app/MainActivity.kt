@@ -464,7 +464,11 @@ Text(
         "${translateText("Automatic", selectedLanguage)} समय",
     color = Color.Gray
 )
-) • स्थानीय मस्जिद के कैलेंडर से मिलान करें।", style = MaterialTheme.typography.bodySmall)
+
+Text(
+    "• स्थानीय मस्जिद के कैलेंडर से मिलान करें।",
+    style = MaterialTheme.typography.bodySmall
+)
                                 }
                             }
                             Card(modifier = Modifier.fillMaxWidth()) {
