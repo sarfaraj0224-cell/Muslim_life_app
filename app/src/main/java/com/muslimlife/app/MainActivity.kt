@@ -111,6 +111,11 @@ fun translateText(key: String, language: String): String {
             "Bengali" to "আসসালামু আলাইকুম", "Indonesian" to "Assalamu Alaikum",
             "Turkish" to "Selamün Aleyküm", "Malay" to "Assalamualaikum",
             "French" to "Assalamu Alaikum"
+        ),
+        "Location" to mapOf(
+            "English" to "Location", "Hindi" to "स्थान", "Urdu" to "مقام",
+            "Arabic" to "الموقع", "Bengali" to "অবস্থান", "Indonesian" to "Lokasi",
+            "Turkish" to "Konum", "Malay" to "Lokasi", "French" to "Lieu"
         )
     )
     return translations[key]?.get(language) ?: key
