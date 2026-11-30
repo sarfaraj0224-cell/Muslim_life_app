@@ -222,10 +222,23 @@ fun MuslimLifeApp(
                                     Text(text = if (manual) "नमाज़ का समय: Manual" else "नमाज़ का समय: Automatic", color = if (manual) Color.Red else Color.Green)
                                     if (prayerRows.isEmpty()) { Text("समय निकालने के लिए More में स्थान जाँचें।") } else { prayerRows.forEach { PrayerRow(it.first, it.second.ifBlank { "सेट करें" }) } }
                                     HorizontalDivider()
-                                    Text("अगली नमाज़: $nextPrayer", fontWeight = FontWeight.Bold)
-                                    val nextPrayerRow = prayerRows.filter { it.first in listOf("फ़ज्र", "ज़ुहर", "अस्र", "मग़रिब", "ईशा") }.firstOrNull { it.first == nextPrayer }
-                                    if (nextPrayerRow != null) { PrayerCountdown(prayerName = nextPrayerRow.first, prayerTime = nextPrayerRow.second) }
-                                    Text(if (manual) "मैनुअल समय चालू है।" else "ऑटोमैटिक समय • स्थानीय मस्जिद के कैलेंडर से मिलान करें।", style = MaterialTheme.typography.bodySmall)
+                                    Text("अगली नमाज़: $nextPrayer", fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
+
+// FIX: Kal ki Fajr ke liye bhi countdown dikhega
+val nextRowForCountdown = when {
+    nextPrayer.contains("फ़ज्र") -> prayerRows.firstOrNull { it.first == "फ़ज्र" }
+    nextPrayer.contains("ज़ुहर") -> prayerRows.firstOrNull { it.first == "ज़ुहर" }
+    nextPrayer.contains("अस्र") -> prayerRows.firstOrNull { it.first == "अस्र" }
+    nextPrayer.contains("मग़रिब") -> prayerRows.firstOrNull { it.first == "मग़रिब" }
+    nextPrayer.contains("ईशा") -> prayerRows.firstOrNull { it.first == "ईशा" }
+    else -> prayerRows.firstOrNull { it.first == "फ़ज्र" }
+}
+
+if (nextRowForCountdown != null && nextRowForCountdown.second.isNotBlank()) {
+    Spacer(modifier = Modifier.height(8.dp))
+    PrayerCountdown(prayerName = nextRowForCountdown.first, prayerTime = nextRowForCountdown.second)
+}
+Text(if (manual) "मैनुअल समय चालू है।" else "ऑटोमैटिक समय • स्थानीय मस्जिद के कैलेंडर से मिलान करें।", style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                             Button(onClick = { if (android.os.Build.VERSION.SDK_INT >= 33) { notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) } else { gpsMessage = "Notification अनुमति की जरूरत नहीं" } }, modifier = Modifier.fillMaxWidth()) { Text("नमाज़ Notification चालू करें") }
@@ -369,23 +382,37 @@ fun TimeField(label: String, value: String, onChange: (String) -> Unit) {
 fun InfoCard(title: String, description: String) { Card(modifier = Modifier.fillMaxWidth()) { Column(modifier = Modifier.padding(16.dp)) { Text(text = title, style = MaterialTheme.typography.titleMedium); Spacer(modifier = Modifier.height(8.dp)); Text(text = description) } } }
 @Composable
 fun PrayerCountdown(prayerName: String, prayerTime: String) {
-    var countdown by remember { mutableStateOf("गणना हो रही है...") }
+    var countdown by remember(prayerName, prayerTime) { mutableStateOf("00:00:00") }
     LaunchedEffect(prayerName, prayerTime) {
         while (true) {
-            try {
-                val format = SimpleDateFormat("hh:mm a", Locale.getDefault()); val parsed = format.parse(prayerTime)
-                if (parsed != null) {
-                    val now = Calendar.getInstance()
-                    // FIX 3: parsed.hours ki jagah parsedCal use kiya
-                    val parsedCal = Calendar.getInstance().apply { time = parsed }
-                    val target = Calendar.getInstance().apply { set(Calendar.HOUR_OF_DAY, parsedCal.get(Calendar.HOUR_OF_DAY)); set(Calendar.MINUTE, parsedCal.get(Calendar.MINUTE)); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0) }
-                    if (!target.after(now)) { target.add(Calendar.DAY_OF_YEAR, 1) }
-                    val diff = target.timeInMillis - now.timeInMillis; val hours = diff / 3600000; val minutes = (diff % 3600000) / 60000; val seconds = (diff % 60000) / 1000
-                    countdown = String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds)
+            val mins = parseTimeMinutes(prayerTime)
+            if (mins != null) {
+                val now = Calendar.getInstance()
+                var target = Calendar.getInstance().apply {
+                    set(Calendar.HOUR_OF_DAY, mins / 60)
+                    set(Calendar.MINUTE, mins % 60)
+                    set(Calendar.SECOND, 0)
                 }
-            } catch (e: Exception) { countdown = "--:--:--" }
+                if (!target.after(now)) {
+                    target.add(Calendar.DAY_OF_YEAR, 1)
+                }
+                val diff = (target.timeInMillis - now.timeInMillis) / 1000
+                val h = diff / 3600
+                val m = (diff % 3600) / 60
+                val s = diff % 60
+                countdown = String.format(Locale.getDefault(), "%02d:%02d:%02d", h, m, s)
+            }
             kotlinx.coroutines.delay(1000)
         }
     }
-    Card(modifier = Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color(0xFF0B3D2E), contentColor = Color.White)) { Column(modifier = Modifier.padding(16.dp), horizontalAlignment = Alignment.CenterHorizontally) { Text("अगली नमाज़: $prayerName", fontWeight = FontWeight.Bold); Text("नमाज़ का समय: $prayerTime"); Text(countdown, style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold); Text("अगली नमाज़ तक बाकी समय") } }
+    Card(
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF123B32), contentColor = Color.White),
+        border = BorderStroke(1.dp, Color(0xFFD4AF37))
+    ) {
+        Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("⏳ ${prayerName} तक बाकी समय", fontWeight = FontWeight.Bold)
+            Text(countdown, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
+        }
+    }
 }
