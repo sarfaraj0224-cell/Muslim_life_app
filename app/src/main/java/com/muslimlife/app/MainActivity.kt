@@ -222,10 +222,33 @@ fun MuslimLifeApp(
                 Image(painter = painterResource(currentBackground), contentDescription = "Islamic background", modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                 Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     when (page) {
-                        "Home" -> {
-                            Text("अस्सलामु अलैकुम", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                            Text(city)
-                            Text(SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.getDefault()).format(Date()))
+                       "Home" -> {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = Color(0xCC0B3D2E), contentColor = Color.White),
+        border = BorderStroke(1.dp, Color(0xFFD4AF37)),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+            Text(
+                "अस्सलामु अलैकुम",
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                "📍 $city",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = Color(0xFFD4AF37)
+            )
+            Text(
+                SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.getDefault()).format(Date()),
+                style = MaterialTheme.typography.bodyMedium,
+                color = Color.White
+            )
+        }
+    }
                             Card(colors = CardDefaults.cardColors(containerColor = Color(0xCC0B3D2E), contentColor = Color.White), border = BorderStroke(1.dp, Color(0xFFD4AF37))) {
                                 Column(Modifier.fillMaxWidth().padding(16.dp)) {
                                     Text("नमाज़ के समय", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
