@@ -417,24 +417,54 @@ if (jamaatManual) {
         gpsMessage = "✅ Jamaat Time Save ho gaya"
     }, modifier = Modifier.fillMaxWidth()) { Text("💾 Jamaat Time Save Karo") }
 }
-                                    HorizontalDivider()
-                                    Text("अगली नमाज़: $nextPrayer", fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
+                               HorizontalDivider()
+
+Text(
+    "${translateText("Next Prayer", selectedLanguage)}: $nextPrayer",
+    fontWeight = FontWeight.Bold,
+    color = Color(0xFFD4AF37)
+)
 
 // FIX: Kal ki Fajr ke liye bhi countdown dikhega
 val nextRowForCountdown = when {
-    nextPrayer.contains("फ़ज्र") -> prayerRows.firstOrNull { it.first == "फ़ज्र" }
-    nextPrayer.contains("ज़ुहर") -> prayerRows.firstOrNull { it.first == "ज़ुहर" }
-    nextPrayer.contains("अस्र") -> prayerRows.firstOrNull { it.first == "अस्र" }
-    nextPrayer.contains("मग़रिब") -> prayerRows.firstOrNull { it.first == "मग़रिब" }
-    nextPrayer.contains("ईशा") -> prayerRows.firstOrNull { it.first == "ईशा" }
-    else -> prayerRows.firstOrNull { it.first == "फ़ज्र" }
+    nextPrayer.contains("फ़ज्र") ->
+        prayerRows.firstOrNull { it.first == "फ़ज्र" }
+
+    nextPrayer.contains("ज़ुहर") ->
+        prayerRows.firstOrNull { it.first == "ज़ुहर" }
+
+    nextPrayer.contains("अस्र") ->
+        prayerRows.firstOrNull { it.first == "अस्र" }
+
+    nextPrayer.contains("मग़रिब") ->
+        prayerRows.firstOrNull { it.first == "मग़रिब" }
+
+    nextPrayer.contains("ईशा") ->
+        prayerRows.firstOrNull { it.first == "ईशा" }
+
+    else ->
+        prayerRows.firstOrNull { it.first == "फ़ज्र" }
 }
 
-if (nextRowForCountdown != null && nextRowForCountdown.second.isNotBlank()) {
+if (nextRowForCountdown != null &&
+    nextRowForCountdown.second.isNotBlank()
+) {
     Spacer(modifier = Modifier.height(8.dp))
-    PrayerCountdown(prayerName = nextRowForCountdown.first, prayerTime = nextRowForCountdown.second)
+
+    PrayerCountdown(
+        prayerName = nextRowForCountdown.first,
+        prayerTime = nextRowForCountdown.second
+    )
 }
-Text(if (manual) "मैनुअल समय चालू है।" else "ऑटोमैटिक समय • स्थानीय मस्जिद के कैलेंडर से मिलान करें।", style = MaterialTheme.typography.bodySmall)
+
+Text(
+    if (manual)
+        "${translateText("Manual", selectedLanguage)} समय चालू है।"
+    else
+        "${translateText("Automatic", selectedLanguage)} समय",
+    color = Color.Gray
+)
+) • स्थानीय मस्जिद के कैलेंडर से मिलान करें।", style = MaterialTheme.typography.bodySmall)
                                 }
                             }
                             Card(modifier = Modifier.fillMaxWidth()) {
