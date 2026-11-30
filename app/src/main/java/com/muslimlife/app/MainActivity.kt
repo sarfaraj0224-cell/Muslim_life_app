@@ -836,11 +836,11 @@ if (gpsMessage.isNotEmpty()) {
             latitude in -90.0..90.0 &&
             longitude in -180.0..180.0
         ) {
-            onSaveSettings(
-                city,
-                latText,
-                lonText
-            )
+           updateLocation(
+    city,
+    latText,
+    lonText
+) 
 
             gpsMessage = "✅ स्थान सफलतापूर्वक सेव हुआ: $city"
         } else {
