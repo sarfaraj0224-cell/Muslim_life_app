@@ -688,16 +688,33 @@ Button(
                      OutlinedTextField(
     citySearchQuery,
     { citySearchQuery = it },
-    label = { Text("शहर खोजें — Search worldwide") },
-    placeholder = { Text("Dubai, London, Makkah, Delhi...") },
-    modifier = Modifier.fillMaxWidth()
-)
-
-OutlinedTextField(
-    city,
-    { city = it },
-    label = { Text("चुना हुआ शहर") },
-    modifier = Modifier.fillMaxWidth()
+   OutlinedTextField(
+    value = citySearchQuery,
+    onValueChange = { citySearchQuery = it },
+    label = {
+        Text(
+            "शहर खोजें — Search worldwide",
+            color = Color.White
+        )
+    },
+    placeholder = {
+        Text(
+            "Dubai, London, Makkah, Delhi...",
+            color = Color.LightGray
+        )
+    },
+    modifier = Modifier.fillMaxWidth(),
+    colors = OutlinedTextFieldDefaults.colors(
+        focusedTextColor = Color.White,
+        unfocusedTextColor = Color.White,
+        focusedLabelColor = Color.White,
+        unfocusedLabelColor = Color.White,
+        focusedPlaceholderColor = Color.LightGray,
+        unfocusedPlaceholderColor = Color.LightGray,
+        focusedBorderColor = Color.White,
+        unfocusedBorderColor = Color.LightGray,
+        cursorColor = Color.White
+    )
 )
 Button(
     onClick = {
