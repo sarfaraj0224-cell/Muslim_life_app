@@ -793,11 +793,25 @@ onSaveSettings(
     )
 )
                         OutlinedTextField(
-                            lonText,
-                            { lonText = it },
-                            label = { Text("Longitude / देशांतर") },
-                            modifier = Modifier.fillMaxWidth()
-                        )
+    value = lonText,
+    onValueChange = { lonText = it },
+    label = {
+        Text(
+            "Longitude / देशांतर",
+            color = Color.White
+        )
+    },
+    modifier = Modifier.fillMaxWidth(),
+    colors = OutlinedTextFieldDefaults.colors(
+        focusedTextColor = Color.White,
+        unfocusedTextColor = Color.White,
+        focusedLabelColor = Color.White,
+        unfocusedLabelColor = Color.White,
+        focusedBorderColor = Color.White,
+        unfocusedBorderColor = Color.LightGray,
+        cursorColor = Color.White
+    )
+)
 
                        Text(
     "Calculation method",
