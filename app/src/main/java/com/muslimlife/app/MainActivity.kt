@@ -111,6 +111,13 @@ fun MuslimLifeApp(
     onSaveManual: (Boolean, List<String>) -> Unit
 ) {
     var page by remember { mutableStateOf("Home") }
+    val backgroundImages = listOf(
+    R.drawable.bg_islamic
+)
+
+var currentBackground by remember {
+    mutableIntStateOf(backgroundImages.random())
+}
     var count by remember { mutableIntStateOf(savedCount) }
     var goal by remember { mutableIntStateOf(33) }
 
