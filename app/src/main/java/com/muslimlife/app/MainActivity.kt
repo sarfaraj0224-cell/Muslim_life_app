@@ -685,9 +685,7 @@ Button(
                             style = MaterialTheme.typography.headlineSmall,
                             fontWeight = FontWeight.Bold
                         )
-                     OutlinedTextField(
-    citySearchQuery,
-    { citySearchQuery = it },
+                    
    OutlinedTextField(
     value = citySearchQuery,
     onValueChange = { citySearchQuery = it },
