@@ -263,6 +263,44 @@ var jamaatIsha by remember { mutableStateOf(prefs.getString("jamaat_isha", "") ?
                                     // FIX 2: Yahan daal diya - ab sahi jagah hai
                                     Text(text = if (manual) "नमाज़ का समय: Manual" else "नमाज़ का समय: Automatic", color = if (manual) Color.Red else Color.Green)
                                     if (prayerRows.isEmpty()) { Text("समय निकालने के लिए More में स्थान जाँचें।") } else { prayerRows.forEach { PrayerRow(it.first, it.second.ifBlank { "सेट करें" }) } }
+                                    Spacer(modifier = Modifier.height(8.dp))
+Text("🕌 Jamaat ka Time", fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
+if (jamaatManual) {
+    listOf("फ़ज्र" to jamaatFajr, "ज़ुहर" to jamaatDhuhr, "अस्र" to jamaatAsr, "मग़रिब" to jamaatMaghrib, "ईशा" to jamaatIsha).forEach { row ->
+        Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text("${row.first} Jamaat", color = Color.White)
+            Text(row.second.ifBlank { "सेट करें" }, fontWeight = FontWeight.Bold, color = Color.White)
+        }
+    }
+} else {
+    prayerRows.forEach { row ->
+        val gap = when(row.first) { "फ़ज्र" -> 20; "ज़ुहर" -> 15; "अस्र" -> 15; "मग़रिब" -> 5; "ईशा" -> 15; else -> 0 }
+        if (gap > 0 && row.second.isNotBlank()) {
+            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("${row.first} Jamaat", color = Color.White)
+                Text(addMinutes(row.second, gap), fontWeight = FontWeight.Bold, color = Color.White)
+            }
+        }
+    }
+}
+
+Button(onClick = {
+    jamaatManual = !jamaatManual
+    prefs.edit().putBoolean("jamaat_manual", jamaatManual).apply()
+}, modifier = Modifier.fillMaxWidth()) {
+    Text(if (jamaatManual) "Jamaat: Manual se Auto pe jao" else "Jamaat: Manual Time Likho")
+}
+if (jamaatManual) {
+    TimeField("Fajr Jamaat", jamaatFajr) { jamaatFajr = it }
+    TimeField("Zuhar Jamaat", jamaatDhuhr) { jamaatDhuhr = it }
+    TimeField("Asr Jamaat", jamaatAsr) { jamaatAsr = it }
+    TimeField("Maghrib Jamaat", jamaatMaghrib) { jamaatMaghrib = it }
+    TimeField("Isha Jamaat", jamaatIsha) { jamaatIsha = it }
+    Button(onClick = {
+        prefs.edit().putString("jamaat_fajr", jamaatFajr).putString("jamaat_dhuhr", jamaatDhuhr).putString("jamaat_asr", jamaatAsr).putString("jamaat_maghrib", jamaatMaghrib).putString("jamaat_isha", jamaatIsha).apply()
+        gpsMessage = "✅ Jamaat Time Save ho gaya"
+    }, modifier = Modifier.fillMaxWidth()) { Text("💾 Jamaat Time Save Karo") }
+}
                                     HorizontalDivider()
                                     Text("अगली नमाज़: $nextPrayer", fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
 
