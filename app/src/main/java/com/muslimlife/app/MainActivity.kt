@@ -57,34 +57,71 @@ import kotlin.math.sin
 
 fun translateText(key: String, language: String): String {
     val translations = mapOf(
-        "Home" to mapOf("English" to "Home","Hindi" to "होम","Urdu" to "صفحہ اول","Arabic" to "الرئيسية","Bengali" to "হোম","Indonesian" to "Beranda","Turkish" to "Ana Sayfa","Malay" to "Laman Utama","French" to "Accueil"),
-        "Quran" to mapOf("English" to "Quran","Hindi" to "कुरआन","Urdu" to "قرآن","Arabic" to "القرآن","Bengali" to "কুরআন","Indonesian" to "Al-Qur'an","Turkish" to "Kur'an","Malay" to "Al-Quran","French" to "Coran"),
-        "Tasbih" to mapOf("English" to "Tasbih","Hindi" to "तस्बीह","Urdu" to "تسبیح","Arabic" to "التسبيح","Bengali" to "তাসবিহ","Indonesian" to "Tasbih","Turkish" to "Tesbih","Malay" to "Tasbih","French" to "Tasbih"),
-        "Settings" to mapOf("English" to "Settings","Hindi" to "सेटिंग्स","Urdu" to "ترتیبات","Arabic" to "الإعدادات","Bengali" to "সেটিংস","Indonesian" to "Pengaturan","Turkish" to "Ayarlar","Malay" to "Tetapan","French" to "Paramètres"),
-        "Prayer Times" to mapOf("English" to "Prayer Times","Hindi" to "नमाज़ का समय","Urdu" to "نماز کے اوقات","Arabic" to "مواقيت الصلاة","Bengali" to "নামাজের সময়","Indonesian" to "Waktu Salat","Turkish" to "Namaz Vakitleri","Malay" to "Waktu Solat","French" to "Heures de prière"),
-        "Language" to mapOf("English" to "Language","Hindi" to "भाषा","Urdu" to "زبان","Arabic" to "اللغة","Bengali" to "ভাষা","Indonesian" to "Bahasa","Turkish" to "Dil","Malay" to "Bahasa","French" to "Langue"),
-        "Calculation method" to mapOf("English" to "Calculation method","Hindi" to "समय गणना विधि","Urdu" to "حساب کا طریقہ","Arabic" to "طريقة الحساب","Bengali" to "গণনার পদ্ধতি","Indonesian" to "Metode perhitungan","Turkish" to "Hesaplama yöntemi","Malay" to "Kaedah pengiraan","French" to "Méthode de calcul"),
-        "Asr method" to mapOf("English" to "Asr method","Hindi" to "असर विधि","Urdu" to "عصر کا طریقہ","Arabic" to "طريقة العصر","Bengali" to "আসরের পদ্ধতি","Indonesian" to "Metode Asar","Turkish" to "İkindi yöntemi","Malay" to "Kaedah Asar","French" to "Méthode Asr"),
-        "Save" to mapOf("English" to "Save","Hindi" to "सेव करें","Urdu" to "محفوظ کریں","Arabic" to "حفظ","Bengali" to "সংরক্ষণ","Indonesian" to "Simpan","Turkish" to "Kaydet","Malay" to "Simpan","French" to "Enregistrer")
+        "Home" to mapOf(
+            "English" to "Home", "Hindi" to "होम", "Urdu" to "صفحہ اول",
+            "Arabic" to "الرئيسية", "Bengali" to "হোম", "Indonesian" to "Beranda",
+            "Turkish" to "Ana Sayfa", "Malay" to "Laman Utama", "French" to "Accueil"
+        ),
+        "Quran" to mapOf(
+            "English" to "Quran", "Hindi" to "कुरआन", "Urdu" to "قرآن",
+            "Arabic" to "القرآن", "Bengali" to "কুরআন", "Indonesian" to "Al-Qur'an",
+            "Turkish" to "Kur'an", "Malay" to "Al-Quran", "French" to "Coran"
+        ),
+        "Tasbih" to mapOf(
+            "English" to "Tasbih", "Hindi" to "तस्बीह", "Urdu" to "تسبیح",
+            "Arabic" to "التسبيح", "Bengali" to "তাসবিহ", "Indonesian" to "Tasbih",
+            "Turkish" to "Tesbih", "Malay" to "Tasbih", "French" to "Tasbih"
+        ),
+        "Settings" to mapOf(
+            "English" to "Settings", "Hindi" to "सेटिंग्स", "Urdu" to "ترتیبات",
+            "Arabic" to "الإعدادات", "Bengali" to "সেটিংস", "Indonesian" to "Pengaturan",
+            "Turkish" to "Ayarlar", "Malay" to "Tetapan", "French" to "Paramètres"
+        ),
+        "Prayer Times" to mapOf(
+            "English" to "Prayer Times", "Hindi" to "नमाज़ का समय", "Urdu" to "نماز کے اوقات",
+            "Arabic" to "مواقيت الصلاة", "Bengali" to "নামাজের সময়", "Indonesian" to "Waktu Salat",
+            "Turkish" to "Namaz Vakitleri", "Malay" to "Waktu Solat", "French" to "Heures de prière"
+        ),
+        "Language" to mapOf(
+            "English" to "Language", "Hindi" to "भाषा", "Urdu" to "زبان",
+            "Arabic" to "اللغة", "Bengali" to "ভাষা", "Indonesian" to "Bahasa",
+            "Turkish" to "Dil", "Malay" to "Bahasa", "French" to "Langue"
+        ),
+        "Calculation method" to mapOf(
+            "English" to "Calculation method", "Hindi" to "समय गणना विधि",
+            "Urdu" to "حساب کا طریقہ", "Arabic" to "طريقة الحساب",
+            "Bengali" to "গণনার পদ্ধতি", "Indonesian" to "Metode perhitungan",
+            "Turkish" to "Hesaplama yöntemi", "Malay" to "Kaedah pengiraan",
+            "French" to "Méthode de calcul"
+        ),
+        "Asr method" to mapOf(
+            "English" to "Asr method", "Hindi" to "असर विधि", "Urdu" to "عصر کا طریقہ",
+            "Arabic" to "طريقة العصر", "Bengali" to "আসরের পদ্ধতি",
+            "Indonesian" to "Metode Asar", "Turkish" to "İkindi yöntemi",
+            "Malay" to "Kaedah Asar", "French" to "Méthode Asr"
+        ),
+        "Save" to mapOf(
+            "English" to "Save", "Hindi" to "सेव करें", "Urdu" to "محفوظ کریں",
+            "Arabic" to "حفظ", "Bengali" to "সংরক্ষণ", "Indonesian" to "Simpan",
+            "Turkish" to "Kaydet", "Malay" to "Simpan", "French" to "Enregistrer"
+        ),
+        "Assalamu Alaikum" to mapOf(
+            "English" to "Assalamu Alaikum", "Hindi" to "अस्सलामु अलैकुम",
+            "Urdu" to "السلام علیکم", "Arabic" to "السلام عليكم",
+            "Bengali" to "আসসালামু আলাইকুম", "Indonesian" to "Assalamu Alaikum",
+            "Turkish" to "Selamün Aleyküm", "Malay" to "Assalamualaikum",
+            "French" to "Assalamu Alaikum"
+        )
     )
     return translations[key]?.get(language) ?: key
 }
 
 class MainActivity : ComponentActivity() {
-   // 6 Language ka poora translation
-val translations = mapOf(
-    "English" to mapOf("title" to "Prayer Times", "fajr" to "Fajr", "dhuhr" to "Dhuhr", "asr" to "Asr", "maghrib" to "Maghrib", "isha" to "Isha", "next" to "Next Prayer", "changeCity" to "Change City", "manual" to "Manual Time"),
-    "Hindi" to mapOf("title" to "नमाज़ टाइम", "fajr" to "फ़ज्र", "dhuhr" to "ज़ुहर", "asr" to "अस्र", "maghrib" to "मग़रिब", "isha" to "ईशा", "next" to "अगली नमाज़", "changeCity" to "शहर बदलें", "manual" to "मैनुअल समय"),
-    "Urdu" to mapOf("title" to "نماز ٹائم", "fajr" to "فجر", "dhuhr" to "ظہر", "asr" to "عصر", "maghrib" to "مغرب", "isha" to "عشاء", "next" to "اگلی نماز", "changeCity" to "شہر بدلیں", "manual" to "دستی وقت"),
-    "Arabic" to mapOf("title" to "أوقات الصلاة", "fajr" to "الفجر", "dhuhr" to "الظهر", "asr" to "العصر", "maghrib" to "المغرب", "isha" to "العشاء", "next" to "الصلاة القادمة", "changeCity" to "تغيير المدينة", "manual" to "وقت يدوي"),
-    "Bengali" to mapOf("title" to "নামাজের সময়", "fajr" to "ফজর", "dhuhr" to "যোহর", "asr" to "আসর", "maghrib" to "মাগরিব", "isha" to "ইশা", "next" to "পরবর্তী নামাজ", "changeCity" to "শহর বদলান", "manual" to "ম্যানুয়াল সময়"),
-    "Marathi" to mapOf("title" to "नमाज वेळ", "fajr" to "फज्र", "dhuhr" to "झुहर", "asr" to "अस्र", "maghrib" to "मगरिब", "isha" to "ईशा", "next" to "पुढील नमाज", "changeCity" to "शहर बदला", "manual" to "मॅन्युअल वेळ")
-)
-    override fun onCreate(savedInstanceState: Bundle?) {
+     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val prefs = getSharedPreferences("muslim_life", MODE_PRIVATE)
         setContent {
-            MuslimLifeApp(
+        MuslimLifeApp(
                 savedCount = prefs.getInt("tasbih_count", 0),
                 savedLat = prefs.getString("latitude", "25.86") ?: "25.86",
                 savedLon = prefs.getString("longitude", "85.78") ?: "85.78",
@@ -241,7 +278,7 @@ var jamaatIsha by remember { mutableStateOf(prefs.getString("jamaat_isha", "") ?
     ) {
         Column(Modifier.fillMaxWidth().padding(16.dp)) {
             Text(
-                "अस्सलामु अलैकुम",
+                translateText("Assalamu Alaikum", selectedLanguage),
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = Color.White
