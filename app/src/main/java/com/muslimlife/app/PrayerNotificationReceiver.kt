@@ -3,97 +3,62 @@ package com.muslimlife.app
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
-import java.util.Calendar
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.media.RingtoneManager
+import android.media.AudioAttributes
 
 class PrayerNotificationReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent?) {
+        val prayerName = intent?.getStringExtra("prayer_name") ?: "नमाज़"
+        showNotification(context, prayerName)
+    }
 
-    override fun onReceive(context: Context, intent: Intent) {
-
-        val prayerName =
-            intent.getStringExtra("prayer_name") ?: "नमाज़"
-
-        // नमाज़ का Notification दिखाएँ
-        showPrayerNotification(context, prayerName)
-
-        val prefs = context.getSharedPreferences(
-            "muslim_life",
-            Context.MODE_PRIVATE
-        )
-
-        val manualMode = prefs.getBoolean("manual_mode", false)
-
-        // अगले दिन की तारीख
-        val tomorrow = Calendar.getInstance().apply {
-            add(Calendar.DAY_OF_YEAR, 1)
-        }.time
-
-        if (manualMode) {
-
-            // Manual Mode में सेव किया गया समय
-            val manualTimes = mapOf(
-                "फ़ज्र" to (prefs.getString("manual_fajr", "") ?: ""),
-                "ज़ुहर" to (prefs.getString("manual_dhuhr", "") ?: ""),
-                "अस्र" to (prefs.getString("manual_asr", "") ?: ""),
-                "मग़रिब" to (prefs.getString("manual_maghrib", "") ?: ""),
-                "ईशा" to (prefs.getString("manual_isha", "") ?: "")
-            )
-
-            val nextTime = manualTimes[prayerName]
-
-            if (!nextTime.isNullOrBlank()) {
-                PrayerReminderScheduler.schedule(
-                    context = context,
-                    prayerName = prayerName,
-                    prayerTime = nextTime,
-                    targetDate = tomorrow
-                )
+    private fun showNotification(context: Context, prayerName: String) {
+        try {
+            // Channel banao agar nahi hai
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                val soundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_ALARM)
+                val audioAttributes = AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_ALARM)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                    .build()
+                val channel = NotificationChannel(
+                    "prayer_alarm_v2",
+                    "नमाज़ के अलार्म",
+                    NotificationManager.IMPORTANCE_HIGH
+                ).apply {
+                    description = "नमाज़ के समय तेज़ आवाज़ वाला अलार्म"
+                    setSound(soundUri, audioAttributes)
+                    enableVibration(true)
+                    vibrationPattern = longArrayOf(0, 1000, 500, 1000)
+                }
+                val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+                manager.createNotificationChannel(channel)
             }
 
-        } else {
-
-            // Automatic Mode: सेव की गई Location
-            val lat = prefs.getString("latitude", "25.86")
-                ?.toDoubleOrNull() ?: 25.86
-
-            val lon = prefs.getString("longitude", "85.85")
-                ?.toDoubleOrNull() ?: 85.85
-
-            // सेव किया गया Calculation Method
+            // FIX: Yahan bhi "method" ki jagah "calculation_method" kar diya
+            val prefs = context.getSharedPreferences("muslim_life", Context.MODE_PRIVATE)
             val method = prefs.getString(
-                "method",
+                "calculation_method",
                 "MUSLIM_WORLD_LEAGUE"
             ) ?: "MUSLIM_WORLD_LEAGUE"
 
-            // सेव किया गया Madhab
-            val madhab = prefs.getString(
-                "madhab",
-                "HANAFI"
-            ) ?: "HANAFI"
+            val notification = NotificationCompat.Builder(context, "prayer_alarm_v2")
+                .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
+                .setContentTitle("नमाज़ का समय हो गया")
+                .setContentText("$prayerName की नमाज़ का समय हो गया है।")
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setAutoCancel(true)
+                .build()
 
-            // अगले दिन के नमाज़ समय निकालें
-            val tomorrowRows = calculatePrayerRows(
-                lat = lat,
-                lon = lon,
-                method = method,
-                madhab = madhab,
-                targetDate = tomorrow
-            )
-
-            val nextTime = tomorrowRows
-                .find { it.first == prayerName }
-                ?.second
-
-            if (!nextTime.isNullOrBlank() &&
-                nextTime != "जाँच आवश्यक" &&
-                nextTime != "—"
-            ) {
-                PrayerReminderScheduler.schedule(
-                    context = context,
-                    prayerName = prayerName,
-                    prayerTime = nextTime,
-                    targetDate = tomorrow
-                )
-            }
+            NotificationManagerCompat.from(context).notify(prayerName.hashCode(), notification)
+        } catch (e: SecurityException) {
+            e.printStackTrace()
+        } catch (e: Exception) {
+            e.printStackTrace()
         }
     }
 }
