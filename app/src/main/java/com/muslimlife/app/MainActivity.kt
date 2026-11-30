@@ -135,8 +135,10 @@ LaunchedEffect(Unit) {
     var goal by remember { mutableIntStateOf(33) }
 
     var city by remember { mutableStateOf(savedCity) }
-    var selectedLanguage by remember {
-    mutableStateOf("English")
+    val savedLanguage = prefs.getString("app_language", "English") ?: "English"
+
+var selectedLanguage by remember {
+    mutableStateOf(savedLanguage)
 }
 
 val supportedLanguages = listOf(
@@ -886,6 +888,10 @@ DropdownChoice(
     supportedLanguages
 ) {
     selectedLanguage = it
+
+    prefs.edit()
+        .putString("app_language", it)
+        .apply()
 }
                         Button(
     onClick = {
