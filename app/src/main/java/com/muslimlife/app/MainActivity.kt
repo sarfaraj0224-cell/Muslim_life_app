@@ -116,7 +116,11 @@ fun MuslimLifeApp(
 )
 
 var currentBackground by remember {
-    mutableIntStateOf(backgroundImages.random())
+    mutableIntStateOf(backgroundImages.first())
+}
+
+LaunchedEffect(Unit) {
+    currentBackground = backgroundImages.random()
 }
     var count by remember { mutableIntStateOf(savedCount) }
     var goal by remember { mutableIntStateOf(33) }
