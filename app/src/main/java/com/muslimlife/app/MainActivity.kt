@@ -55,6 +55,7 @@ import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 
+
 fun translateText(key: String, language: String): String {
     val translations = mapOf(
         "Home" to mapOf(
@@ -117,27 +118,76 @@ fun translateText(key: String, language: String): String {
             "Arabic" to "الموقع", "Bengali" to "অবস্থান", "Indonesian" to "Lokasi",
             "Turkish" to "Konum", "Malay" to "Lokasi", "French" to "Lieu"
         ),
+        "Next Prayer" to mapOf(
+            "English" to "Next Prayer", "Hindi" to "अगली नमाज़",
+            "Urdu" to "اگلی نماز", "Arabic" to "الصلاة القادمة",
+            "Bengali" to "পরবর্তী নামাজ", "Indonesian" to "Salat berikutnya",
+            "Turkish" to "Sonraki Namaz", "Malay" to "Solat Seterusnya",
+            "French" to "Prochaine prière"
+        ),
+        "Automatic" to mapOf(
+            "English" to "Automatic", "Hindi" to "ऑटोमैटिक",
+            "Urdu" to "خودکار", "Arabic" to "تلقائي",
+            "Bengali" to "স্বয়ংক্রিয়", "Indonesian" to "Otomatis",
+            "Turkish" to "Otomatik", "Malay" to "Automatik",
+            "French" to "Automatique"
+        ),
+        "Manual" to mapOf(
+            "English" to "Manual", "Hindi" to "मैनुअल",
+            "Urdu" to "دستی", "Arabic" to "يدوي",
+            "Bengali" to "ম্যানুয়াল", "Indonesian" to "Manual",
+            "Turkish" to "Manuel", "Malay" to "Manual",
+            "French" to "Manuel"
+        ),
+        "Save Location" to mapOf(
+            "English" to "Save Location", "Hindi" to "स्थान सेव करें",
+            "Urdu" to "مقام محفوظ کریں", "Arabic" to "حفظ الموقع",
+            "Bengali" to "অবস্থান সংরক্ষণ করুন", "Indonesian" to "Simpan lokasi",
+            "Turkish" to "Konumu kaydet", "Malay" to "Simpan lokasi",
+            "French" to "Enregistrer la position"
+        ),
+        "Notifications" to mapOf(
+            "English" to "Notifications", "Hindi" to "सूचनाएँ",
+            "Urdu" to "اطلاعات", "Arabic" to "الإشعارات",
+            "Bengali" to "বিজ্ঞপ্তি", "Indonesian" to "Notifikasi",
+            "Turkish" to "Bildirimler", "Malay" to "Notifikasi",
+            "French" to "Notifications"
+        ),
         "फ़ज्र" to mapOf(
-"English" to "Fajr", "Hindi" to "फ़ज्र", "Urdu" to "فجر", "Arabic" to "الفجر", "Bengali" to "ফজর", "Indonesian" to "Subuh", "Turkish" to "İmsak", "Malay" to "Subuh", "French" to "Fajr"
+            "English" to "Fajr", "Hindi" to "फ़ज्र", "Urdu" to "فجر",
+            "Arabic" to "الفجر", "Bengali" to "ফজর", "Indonesian" to "Subuh",
+            "Turkish" to "İmsak", "Malay" to "Subuh", "French" to "Fajr"
         ),
         "ज़ुहर" to mapOf(
-"English" to "Dhuhr", "Hindi" to "ज़ुहर", "Urdu" to "ظہر", "Arabic" to "الظهر", "Bengali" to "যোহর", "Indonesian" to "Zuhur", "Turkish" to "Öğle", "Malay" to "Zohor", "French" to "Dhuhr"
+            "English" to "Dhuhr", "Hindi" to "ज़ुहर", "Urdu" to "ظہر",
+            "Arabic" to "الظهر", "Bengali" to "যোহর", "Indonesian" to "Zuhur",
+            "Turkish" to "Öğle", "Malay" to "Zohor", "French" to "Dhuhr"
         ),
         "अस्र" to mapOf(
-"English" to "Asr", "Hindi" to "अस्र", "Urdu" to "عصر", "Arabic" to "العصر", "Bengali" to "আসর", "Indonesian" to "Asar", "Turkish" to "İkindi", "Malay" to "Asar", "French" to "Asr"
+            "English" to "Asr", "Hindi" to "अस्र", "Urdu" to "عصر",
+            "Arabic" to "العصر", "Bengali" to "আসর", "Indonesian" to "Asar",
+            "Turkish" to "İkindi", "Malay" to "Asar", "French" to "Asr"
         ),
         "मग़रिब" to mapOf(
-"English" to "Maghrib", "Hindi" to "मग़रिब", "Urdu" to "مغرب", "Arabic" to "المغرب", "Bengali" to "মাগরিব", "Indonesian" to "Maghrib", "Turkish" to "Akşam", "Malay" to "Maghrib", "French" to "Maghrib"
+            "English" to "Maghrib", "Hindi" to "मग़रिब", "Urdu" to "مغرب",
+            "Arabic" to "المغرب", "Bengali" to "মাগরিব", "Indonesian" to "Maghrib",
+            "Turkish" to "Akşam", "Malay" to "Maghrib", "French" to "Maghrib"
         ),
         "ईशा" to mapOf(
-"English" to "Isha", "Hindi" to "ईशा", "Urdu" to "عشاء", "Arabic" to "العشاء", "Bengali" to "ইশা", "Indonesian" to "Isya", "Turkish" to "Yatsı", "Malay" to "Isyak", "French" to "Isha"
+            "English" to "Isha", "Hindi" to "ईशा", "Urdu" to "عشاء",
+            "Arabic" to "العشاء", "Bengali" to "ইশা", "Indonesian" to "Isya",
+            "Turkish" to "Yatsı", "Malay" to "Isyak", "French" to "Isha"
         ),
         "सूर्योदय" to mapOf(
-"English" to "Sunrise", "Hindi" to "सूर्योदय", "Urdu" to "طلوع آفتاب", "Arabic" to "الشروق", "Bengali" to "সূর্যোদয়", "Indonesian" to "Matahari terbit", "Turkish" to "Güneş doğuşu", "Malay" to "Matahari terbit", "French" to "Lever du soleil"
+            "English" to "Sunrise", "Hindi" to "सूर्योदय", "Urdu" to "طلوع آفتاب",
+            "Arabic" to "الشروق", "Bengali" to "সূর্যোদয়",
+            "Indonesian" to "Matahari terbit", "Turkish" to "Güneş doğuşu",
+            "Malay" to "Matahari terbit", "French" to "Lever du soleil"
         )
     )
     return translations[key]?.get(language) ?: key
 }
+
 
 class MainActivity : ComponentActivity() {
      override fun onCreate(savedInstanceState: Bundle?) {
