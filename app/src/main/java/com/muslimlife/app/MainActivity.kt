@@ -135,6 +135,21 @@ LaunchedEffect(Unit) {
     var goal by remember { mutableIntStateOf(33) }
 
     var city by remember { mutableStateOf(savedCity) }
+    var selectedLanguage by remember {
+    mutableStateOf("English")
+}
+
+val supportedLanguages = listOf(
+    "English",
+    "Hindi",
+    "Urdu",
+    "Arabic",
+    "Bengali",
+    "Indonesian",
+    "Turkish",
+    "Malay",
+    "French"
+)
     var citySearchQuery by remember { mutableStateOf("") }
     var latText by remember { mutableStateOf(savedLat) }
     var lonText by remember { mutableStateOf(savedLon) }
