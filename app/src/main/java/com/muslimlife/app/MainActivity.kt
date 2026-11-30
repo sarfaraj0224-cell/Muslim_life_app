@@ -478,8 +478,18 @@ Text(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column {
-            Text("🔔 नमाज़ Notification", fontWeight = FontWeight.Bold)
-            Text(if (notificationsEnabled) "ON hai - Time pe bajega" else "OFF hai - Nahi bajega", style = MaterialTheme.typography.bodySmall)
+           Text(
+    "🔔 ${translateText("Notifications", selectedLanguage)}",
+    fontWeight = FontWeight.Bold
+)
+
+Text(
+    if (notificationsEnabled)
+        translateText("Notification ON", selectedLanguage)
+    else
+        translateText("Notification OFF", selectedLanguage),
+    style = MaterialTheme.typography.bodySmall
+)
         }
         Switch(
             checked = notificationsEnabled,
