@@ -112,7 +112,16 @@ fun MuslimLifeApp(
 ) {
     var page by remember { mutableStateOf("Home") }
     val backgroundImages = listOf(
-    R.drawable.bg_islamic
+    R.drawable.bg_makkah,
+    R.drawable.bg_madinah,
+    R.drawable.bg_crescent,
+    R.drawable.bg_sunset_mosque,
+    R.drawable.bg_moonlit_mosque,
+    R.drawable.bg_green_mountains,
+    R.drawable.bg_golden_mosque,
+    R.drawable.bg_mountain_mosque,
+    R.drawable.bg_lantern_pattern,
+    R.drawable.bg_rainy_mosque
 )
 
 var currentBackground by remember {
