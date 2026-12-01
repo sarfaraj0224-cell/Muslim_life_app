@@ -559,7 +559,7 @@ InfoCard(translateText("Tahajjud", selectedLanguage), localizeNumbers(tahajjud, 
         Text(if (tahajjudManual) "${translateText("Tahajjud", selectedLanguage)}: ${translateText("Automatic", selectedLanguage)}" else "${translateText("Tahajjud", selectedLanguage)}: ${translateText("Manual", selectedLanguage)}")
     }
     if (tahajjudManual) {
-        TimeField("${translateText("Tahajjud", selectedLanguage)}", manualTahajjud) { manualTahajjud = it }
+       TimeField("${translateText("Tahajjud", selectedLanguage)}", manualTahajjud, selectedLanguage) { manualTahajjud = it }
         Button(onClick = { prefs.edit().putString("manual_tahajjud", manualTahajjud).putBoolean("tahajjud_manual", true).apply() }, modifier = Modifier.fillMaxWidth()) { Text("${translateText("Tahajjud", selectedLanguage)} ${translateText("Save", selectedLanguage)}") }
     }
 
@@ -757,8 +757,7 @@ data class Quad(val icon: String, val timeColor: Color, val g1: Color, val g2: C
 fun TimeField(label: String, value: String, language: String = "Hindi", onChange: (String) -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current; val format = java.text.SimpleDateFormat("hh:mm a", java.util.Locale.getDefault()); val calendar = java.util.Calendar.getInstance()
     if (value.isNotBlank()) { try { val parsed = format.parse(value); if (parsed != null) { calendar.time = parsed } } catch (_: Exception) { } }
-    OutlinedButton(onClick = { android.app.TimePickerDialog(context, { _, hourOfDay, minute -> val selected = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, hourOfDay); set(java.util.Calendar.MINUTE, minute); set(java.util.Calendar.SECOND, 0) }; onChange(format.format(selected.time)) }, calendar.get(java.util.Calendar.HOUR_OF_DAY), calendar.get(java.util.Calendar.MINUTE), false).show() }, modifier = Modifier.fillMaxWidth()) { Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) { Text(label); Text(localizeNumbers(value.ifBlank { translateText("Choose Time", language) }, language))
-}
+   OutlinedButton(onClick = { android.app.TimePickerDialog(context, { _, hourOfDay, minute -> val selected = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, hourOfDay); set(java.util.Calendar.MINUTE, minute); set(java.util.Calendar.SECOND, 0) }; onChange(format.format(selected.time)) }, calendar.get(java.util.Calendar.HOUR_OF_DAY), calendar.get(java.util.Calendar.MINUTE), false).show() }, modifier = Modifier.fillMaxWidth()) { Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) { Text(label); Text(localizeNumbers(value.ifBlank { translateText("Choose Time", language) }, language)) } } }
 @Composable
 fun InfoCard(title: String, description: String) { Card(modifier = Modifier.fillMaxWidth()) { Column(modifier = Modifier.padding(16.dp)) { Text(text = title, style = MaterialTheme.typography.titleMedium); Spacer(modifier = Modifier.height(8.dp)); Text(text = description) } } }
 @Composable
