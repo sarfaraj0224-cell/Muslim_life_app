@@ -341,23 +341,115 @@ var jamaatIsha by remember { mutableStateOf(prefs.getString("jamaat_isha", "") ?
     val lat = latText.toDoubleOrNull()
     val lon = lonText.toDoubleOrNull()
     val validLocation = lat != null && lon != null && lat in -90.0..90.0 && lon in -180.0..180.0
-    val automaticTimes = remember(lat, lon, method, madhab) { if (validLocation) calculatePrayerRows(lat!!, lon!!, method, madhab) else emptyList() }
-    val prayerRows = if (manual) listOf("फ़ज्र" to manualFajr, "ज़ुहर" to manualDhuhr, "अस्र" to manualAsr, "मग़रिब" to manualMaghrib, "ईशा" to manualIsha) else automaticTimes
-    LaunchedEffect(prayerRows, manual, city, latText, lonText, notificationsEnabled) {
-    val prayerNames = listOf("फ़ज्र","ज़ुहर","अस्र","मग़रिब","ईशा")
-    prayerNames.forEach { name -> PrayerReminderScheduler.cancel(context, name) }
+   val automaticTimes = remember(lat, lon, method, madhab) {
+    if (validLocation)
+        calculatePrayerRows(lat!!, lon!!, method, madhab)
+    else
+        emptyList()
+}
+
+val prayerRows = if (manual) {
+    listOf(
+        "फ़ज्र" to manualFajr,
+        "ज़ुहर" to manualDhuhr,
+        "अस्र" to manualAsr,
+        "मग़रिब" to manualMaghrib,
+        "ईशा" to manualIsha
+    )
+} else {
+    automaticTimes
+}
+
+// Ishraq time
+val ishraq = if (validLocation) {
+    automaticTimes.find { it.first == "सूर्योदय" }
+        ?.second?.let { addMinutes(it, 15) } ?: "—"
+} else {
+    "Location उपलब्ध नहीं"
+}
+
+// Tahajjud time
+val tahajjud = if (validLocation) {
+    calculateTahajjud(lat!!, lon!!, method, madhab)
+} else {
+    "Location उपलब्ध नहीं"
+}
+
+// Ishraq, Tahajjud and 5 Prayer Reminders
+LaunchedEffect(
+    prayerRows,
+    manual,
+    city,
+    latText,
+    lonText,
+    notificationsEnabled,
+    ishraq,
+    tahajjud
+) {
+    val prayerNames = listOf(
+        "फ़ज्र", "ज़ुहर", "अस्र", "मग़रिब", "ईशा",
+        "Ishraq", "Tahajjud"
+    )
+
+    prayerNames.forEach { name ->
+        PrayerReminderScheduler.cancel(context, name)
+    }
+
     if (!notificationsEnabled) return@LaunchedEffect
-        if (prayerRows.isNotEmpty()) {
-            prayerRows.filter { it.first in prayerNames }.forEach { prayer ->
-                if (prayer.second.isNotBlank()) { PrayerReminderScheduler.schedule(context = context, prayerName = prayer.first, prayerTime = prayer.second) }
+
+    // 5 Farz Namaz Reminders
+    prayerRows
+        .filter {
+            it.first in listOf(
+                "फ़ज्र", "ज़ुहर", "अस्र", "मग़रिब", "ईशा"
+            )
+        }
+        .forEach { prayer ->
+            if (prayer.second.isNotBlank()) {
+                PrayerReminderScheduler.schedule(
+                    context = context,
+                    prayerName = prayer.first,
+                    prayerTime = prayer.second
+                )
             }
         }
+
+    // Ishraq Reminder
+    if (ishraq.isNotBlank() &&
+        ishraq != "—" &&
+        !ishraq.contains("Location")
+    ) {
+        PrayerReminderScheduler.schedule(
+            context = context,
+            prayerName = "Ishraq",
+            prayerTime = ishraq
+        )
     }
-    // FIX: Bahar wala Text DELETE kar diya, ab ye neeche Home Card me hai
-    val ishraq = if (validLocation) { automaticTimes.find { it.first == "सूर्योदय" }?.second?.let { addMinutes(it, 15) } ?: "—" } else { "Location उपलब्ध नहीं" }
-    val tahajjud = if (validLocation) { calculateTahajjud(lat!!, lon!!, method, madhab) } else { "Location उपलब्ध नहीं" }
-    val nextPrayer = if (manual) { nextPrayerFromManual(prayerRows) } else { nextPrayerFromRows(prayerRows) }
-    val qibla = if (validLocation) qiblaBearing(lat!!, lon!!) else null
+
+    // Tahajjud Reminder
+    if (tahajjud.isNotBlank() &&
+        tahajjud != "—" &&
+        !tahajjud.contains("Location")
+    ) {
+        PrayerReminderScheduler.schedule(
+            context = context,
+            prayerName = "Tahajjud",
+            prayerTime = tahajjud
+        )
+    }
+}
+
+val nextPrayer = if (manual) {
+    nextPrayerFromManual(prayerRows)
+} else {
+    nextPrayerFromRows(prayerRows)
+}
+
+val qibla = if (validLocation) {
+    qiblaBearing(lat!!, lon!!)
+} else {
+    null
+}
     MaterialTheme(colorScheme = lightColorScheme(primary = Color(0xFF176B50))) {
         Scaffold(
             containerColor = Color.Transparent,
