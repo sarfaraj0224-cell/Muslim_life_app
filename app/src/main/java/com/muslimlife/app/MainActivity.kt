@@ -832,6 +832,7 @@ if (qibla != null) {
         qiblaBearing = qibla.toFloat()
     )
 }
+        HijriCalendarCard()
                             InfoCard("भाषा", "हिंदी • اردو • العربية • English — अन्य भाषाओं का पूरा अनुवाद अभी जोड़ना बाकी है।")
                         }
                     }
