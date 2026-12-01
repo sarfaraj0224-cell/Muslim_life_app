@@ -445,6 +445,37 @@ if (jamaatManual) {
         }
     }
 }
+// Ishraq Time
+Row(
+    Modifier.fillMaxWidth().padding(vertical = 4.dp),
+    horizontalArrangement = Arrangement.SpaceBetween
+) {
+    Text(
+        "🌅 ${translateText("Ishraq", selectedLanguage)}",
+        color = Color.White
+    )
+    Text(
+        ishraq,
+        fontWeight = FontWeight.Bold,
+        color = Color(0xFFD4AF37)
+    )
+}
+
+// Tahajjud Time
+Row(
+    Modifier.fillMaxWidth().padding(vertical = 4.dp),
+    horizontalArrangement = Arrangement.SpaceBetween
+) {
+    Text(
+        "🌙 ${translateText("Tahajjud", selectedLanguage)}",
+        color = Color.White
+    )
+    Text(
+        tahajjud,
+        fontWeight = FontWeight.Bold,
+        color = Color(0xFFD4AF37)
+    )
+}
 
 Button(onClick = {
     jamaatManual = !jamaatManual
