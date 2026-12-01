@@ -1124,3 +1124,45 @@ fun QiblaCompass(
         )
     }
 }
+@Composable
+fun HijriCalendarCard() {
+
+    val hijriDate = remember {
+        val calendar = IslamicCalendar()
+        calendar.time = Calendar.getInstance().time
+
+        val day = calendar.get(
+            IslamicCalendar.DAY_OF_MONTH
+        )
+
+        val month = calendar.get(
+            IslamicCalendar.MONTH
+        )
+
+        val year = calendar.get(
+            IslamicCalendar.YEAR
+        )
+
+        val months = listOf(
+            "मुहर्रम",
+            "सफ़र",
+            "रबी उल अव्वल",
+            "रबी उल आखिर",
+            "जुमादा अल अव्वल",
+            "जुमादा अल आखिर",
+            "रजब",
+            "शाबान",
+            "रमज़ान",
+            "शव्वाल",
+            "ज़ुल-क़ादा",
+            "ज़ुल-हिज्जा"
+        )
+
+        "$day ${months[month]} $year हिजरी"
+    }
+
+    InfoCard(
+        "इस्लामी कैलेंडर",
+        "आज की हिजरी तारीख़:\n$hijriDate"
+    )
+}
