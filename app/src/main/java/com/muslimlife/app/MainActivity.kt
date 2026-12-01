@@ -139,6 +139,27 @@ fun translateText(key: String, language: String): String {
     )
     return translations[key]?.get(language) ?: key
 }
+fun localizeNumbers(text: String, language: String): String {
+    // Hindi - देवनागरी नंबर
+    if (language == "Hindi") {
+        return text.replace("0","०").replace("1","१").replace("2","२").replace("3","३").replace("4","४").replace("5","५").replace("6","६").replace("7","७").replace("8","८").replace("9","९").replace("AM","सुबह").replace("PM","शाम")
+    }
+    // Urdu - اردو نمبر
+    if (language == "Urdu") {
+        return text.replace("0","۰").replace("1","۱").replace("2","۲").replace("3","۳").replace("4","۴").replace("5","۵").replace("6","۶").replace("7","۷").replace("8","۸").replace("9","۹").replace("AM","صبح").replace("PM","شام")
+    }
+    // Arabic - أرقام عربية
+    if (language == "Arabic") {
+        return text.replace("0","٠").replace("1","١").replace("2","٢").replace("3","٣").replace("4","٤").replace("5","٥").replace("6","٦").replace("7","٧").replace("8","٨").replace("9","٩").replace("AM","صباحا").replace("PM","مساء")
+    }
+    // Bengali - বাংলা নম্বর
+    if (language == "Bengali") {
+        return text.replace("0","০").replace("1","১").replace("2","২").replace("3","৩").replace("4","৪").replace("5","৫").replace("6","৬").replace("7","৭").replace("8","৮").replace("9","৯").replace("AM","সকাল").replace("PM","বিকাল")
+    }
+    // Baaki 5 bhasha me English number hi rehta hai
+    // English, Indonesian, Turkish, Malay, French -> 0 1 2 3 same rahega
+    return text
+}
 
 class MainActivity : ComponentActivity() {
      override fun onCreate(savedInstanceState: Bundle?) {
