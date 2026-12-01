@@ -113,6 +113,29 @@ fun translateText(key: String, language: String): String {
             "Turkish" to "Selamün Aleyküm", "Malay" to "Assalamualaikum",
             "French" to "Assalamu Alaikum"
         ),
+        "Ishraq" to mapOf(
+    "English" to "Ishraq",
+    "Hindi" to "इशराक",
+    "Urdu" to "اشراق",
+    "Arabic" to "الإشراق",
+    "Bengali" to "ইশরাক",
+    "Indonesian" to "Isyraq",
+    "Turkish" to "İşrak",
+    "Malay" to "Isyraq",
+    "French" to "Ishraq"
+),
+
+"Tahajjud" to mapOf(
+    "English" to "Tahajjud",
+    "Hindi" to "तहज्जुद",
+    "Urdu" to "تہجد",
+    "Arabic" to "تهجد",
+    "Bengali" to "তাহাজ্জুদ",
+    "Indonesian" to "Tahajud",
+    "Turkish" to "Teheccüd",
+    "Malay" to "Tahajjud",
+    "French" to "Tahajjud"
+),
         "Location" to mapOf(
             "English" to "Location", "Hindi" to "स्थान", "Urdu" to "مقام",
             "Arabic" to "الموقع", "Bengali" to "অবস্থান", "Indonesian" to "Lokasi",
