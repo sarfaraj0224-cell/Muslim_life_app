@@ -45,6 +45,15 @@ import com.batoulapps.adhan.data.DateComponents
 import com.batoulapps.adhan.Madhab
 import com.batoulapps.adhan.PrayerTimes
 import java.text.SimpleDateFormat
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import androidx.compose.runtime.*
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.style.TextAlign
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
@@ -959,5 +968,147 @@ fun PrayerCountdown(prayerName: String, prayerTime: String) {
             Text("⏳ ${prayerName} तक बाकी समय", fontWeight = FontWeight.Bold)
             Text(countdown, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
         }
+    }
+}
+@Composable
+fun QiblaCompass(
+    qiblaBearing: Float
+) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+
+    var heading by remember {
+        mutableFloatStateOf(0f)
+    }
+
+    DisposableEffect(context) {
+        val sensorManager =
+            context.getSystemService(Context.SENSOR_SERVICE)
+                as SensorManager
+
+        val sensor =
+            sensorManager.getDefaultSensor(
+                Sensor.TYPE_ROTATION_VECTOR
+            )
+
+        val listener = object : SensorEventListener {
+
+            override fun onSensorChanged(event: SensorEvent) {
+                val rotationMatrix = FloatArray(9)
+                val orientation = FloatArray(3)
+
+                SensorManager.getRotationMatrixFromVector(
+                    rotationMatrix,
+                    event.values
+                )
+
+                SensorManager.getOrientation(
+                    rotationMatrix,
+                    orientation
+                )
+
+                heading = Math.toDegrees(
+                    orientation[0].toDouble()
+                ).toFloat()
+
+                heading = (heading + 360f) % 360f
+            }
+
+            override fun onAccuracyChanged(
+                sensor: Sensor?,
+                accuracy: Int
+            ) {}
+        }
+
+        if (sensor != null) {
+            sensorManager.registerListener(
+                listener,
+                sensor,
+                SensorManager.SENSOR_DELAY_UI
+            )
+        }
+
+        onDispose {
+            sensorManager.unregisterListener(listener)
+        }
+    }
+
+    val arrowRotation =
+        (qiblaBearing - heading + 360f) % 360f
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+
+        Text(
+            "🕋 क़िबला कम्पास",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Box(
+            modifier = Modifier
+                .size(220.dp)
+                .border(
+                    3.dp,
+                    Color(0xFF176B50),
+                    CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+
+            Text(
+                "N",
+                modifier = Modifier.align(
+                    Alignment.TopCenter
+                ).padding(top = 12.dp),
+                fontWeight = FontWeight.Bold
+            )
+
+            Text(
+                "S",
+                modifier = Modifier.align(
+                    Alignment.BottomCenter
+                ).padding(bottom = 12.dp)
+            )
+
+            Text(
+                "E",
+                modifier = Modifier.align(
+                    Alignment.CenterEnd
+                ).padding(end = 12.dp)
+            )
+
+            Text(
+                "W",
+                modifier = Modifier.align(
+                    Alignment.CenterStart
+                ).padding(start = 12.dp)
+            )
+
+            Text(
+                "🕋",
+                fontSize = 50.sp,
+                modifier = Modifier.rotate(
+                    arrowRotation
+                )
+            )
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Text(
+            "क़िबला दिशा: ${qiblaBearing.toInt()}°",
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Text(
+            "फोन को धीरे-धीरे घुमाकर क़िबला दिशा मिलाएं"
+        )
     }
 }
