@@ -530,8 +530,7 @@ val qibla = if (validLocation) {
             }
             if (nextRowForCountdown != null && nextRowForCountdown.second.isNotBlank()) {
                 Spacer(modifier = Modifier.height(8.dp))
-                PrayerCountdown(prayerName = translateText(nextRowForCountdown.first, selectedLanguage), prayerTime = nextRowForCountdown.second)
-            }
+               PrayerCountdown(prayerName = translateText(nextRowForCountdown.first, selectedLanguage), prayerTime = nextRowForCountdown.second, selectedLanguage = selectedLanguage)
             Text(if (manual) translateText("Manual", selectedLanguage) else translateText("Automatic", selectedLanguage), color = Color.Gray)
         }
     }
@@ -553,8 +552,8 @@ val qibla = if (validLocation) {
     Button(onClick = { if (android.os.Build.VERSION.SDK_INT >= 33) { notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) } }, modifier = Modifier.fillMaxWidth()) { Text(translateText("Turn On Prayer Notification", selectedLanguage)) }
     Button(onClick = { try { showPrayerNotification(context, "Test"); gpsMessage = "✅" } catch (e: SecurityException) { } }, modifier = Modifier.fillMaxWidth()) { Text(translateText("Send Test Notification", selectedLanguage)) }
 
-    InfoCard(translateText("Ishraq", selectedLanguage), ishraq)
-    InfoCard(translateText("Tahajjud", selectedLanguage), tahajjud)
+   InfoCard(translateText("Ishraq", selectedLanguage), localizeNumbers(ishraq, selectedLanguage))
+InfoCard(translateText("Tahajjud", selectedLanguage), localizeNumbers(tahajjud, selectedLanguage))
 
     Button(onClick = { tahajjudManual = !tahajjudManual; prefs.edit().putBoolean("tahajjud_manual", tahajjudManual).apply() }, modifier = Modifier.fillMaxWidth()) {
         Text(if (tahajjudManual) "${translateText("Tahajjud", selectedLanguage)}: ${translateText("Automatic", selectedLanguage)}" else "${translateText("Tahajjud", selectedLanguage)}: ${translateText("Manual", selectedLanguage)}")
@@ -567,12 +566,12 @@ val qibla = if (validLocation) {
     Button(onClick = { manual = !manual; onSaveManual(manual, listOf(manualFajr, manualDhuhr, manualAsr, manualMaghrib, manualIsha)) }, modifier = Modifier.fillMaxWidth()) {
         Text(if (manual) "${translateText("Prayer Times", selectedLanguage)}: ${translateText("Automatic", selectedLanguage)}" else "${translateText("Prayer Times", selectedLanguage)}: ${translateText("Manual", selectedLanguage)}")
     }
-    if (manual) {
-        TimeField(translateText("Fajr", selectedLanguage), manualFajr) { manualFajr = it }
-        TimeField(translateText("Dhuhr", selectedLanguage), manualDhuhr) { manualDhuhr = it }
-        TimeField(translateText("Asr", selectedLanguage), manualAsr) { manualAsr = it }
-        TimeField(translateText("Maghrib", selectedLanguage), manualMaghrib) { manualMaghrib = it }
-        TimeField(translateText("Isha", selectedLanguage), manualIsha) { manualIsha = it }
+   if (manual) {
+        TimeField(translateText("Fajr", selectedLanguage), manualFajr, selectedLanguage) { manualFajr = it }
+        TimeField(translateText("Dhuhr", selectedLanguage), manualDhuhr, selectedLanguage) { manualDhuhr = it }
+        TimeField(translateText("Asr", selectedLanguage), manualAsr, selectedLanguage) { manualAsr = it }
+        TimeField(translateText("Maghrib", selectedLanguage), manualMaghrib, selectedLanguage) { manualMaghrib = it }
+        TimeField(translateText("Isha", selectedLanguage), manualIsha, selectedLanguage) { manualIsha = it }
         Button(onClick = { onSaveManual(true, listOf(manualFajr, manualDhuhr, manualAsr, manualMaghrib, manualIsha)) }, modifier = Modifier.fillMaxWidth()) { Text("${translateText("Prayer Times", selectedLanguage)} ${translateText("Save", selectedLanguage)}") }
     }
 }
@@ -743,27 +742,27 @@ fun PrayerRow(name: String, time: String, language: String = "Hindi", isUpcoming
                     Text(translateText(name, language), color = Color.White, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
                 }
                 // TIME ka text - har baar alag colour
-                Text(
-                    text = time,
-                    color = timeColor,
-                    fontSize = 22.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
+              Text(
+    text = localizeNumbers(time, language),
+    color = timeColor,
+    fontSize = 22.sp,
+    fontWeight = FontWeight.ExtraBold
+)
             }
         }
     }
 }
 data class Quad(val icon: String, val timeColor: Color, val g1: Color, val g2: Color)
 @Composable
-fun TimeField(label: String, value: String, onChange: (String) -> Unit) {
+fun TimeField(label: String, value: String, language: String = "Hindi", onChange: (String) -> Unit) {
     val context = androidx.compose.ui.platform.LocalContext.current; val format = java.text.SimpleDateFormat("hh:mm a", java.util.Locale.getDefault()); val calendar = java.util.Calendar.getInstance()
     if (value.isNotBlank()) { try { val parsed = format.parse(value); if (parsed != null) { calendar.time = parsed } } catch (_: Exception) { } }
-    OutlinedButton(onClick = { android.app.TimePickerDialog(context, { _, hourOfDay, minute -> val selected = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, hourOfDay); set(java.util.Calendar.MINUTE, minute); set(java.util.Calendar.SECOND, 0) }; onChange(format.format(selected.time)) }, calendar.get(java.util.Calendar.HOUR_OF_DAY), calendar.get(java.util.Calendar.MINUTE), false).show() }, modifier = Modifier.fillMaxWidth()) { Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) { Text(label); Text(value.ifBlank { "समय चुनें" }) } }
+    OutlinedButton(onClick = { android.app.TimePickerDialog(context, { _, hourOfDay, minute -> val selected = java.util.Calendar.getInstance().apply { set(java.util.Calendar.HOUR_OF_DAY, hourOfDay); set(java.util.Calendar.MINUTE, minute); set(java.util.Calendar.SECOND, 0) }; onChange(format.format(selected.time)) }, calendar.get(java.util.Calendar.HOUR_OF_DAY), calendar.get(java.util.Calendar.MINUTE), false).show() }, modifier = Modifier.fillMaxWidth()) { Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) { Text(label); Text(localizeNumbers(value.ifBlank { translateText("Choose Time", language) }, language))
 }
 @Composable
 fun InfoCard(title: String, description: String) { Card(modifier = Modifier.fillMaxWidth()) { Column(modifier = Modifier.padding(16.dp)) { Text(text = title, style = MaterialTheme.typography.titleMedium); Spacer(modifier = Modifier.height(8.dp)); Text(text = description) } } }
 @Composable
-fun PrayerCountdown(prayerName: String, prayerTime: String) {
+fun PrayerCountdown(prayerName: String, prayerTime: String, selectedLanguage: String) {
     var countdown by remember(prayerName, prayerTime) { mutableStateOf("00:00:00") }
     LaunchedEffect(prayerName, prayerTime) {
         while (true) {
@@ -793,8 +792,8 @@ fun PrayerCountdown(prayerName: String, prayerTime: String) {
         border = BorderStroke(1.dp, Color(0xFFD4AF37))
     ) {
         Column(Modifier.fillMaxWidth().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text("⏳ ${prayerName} तक बाकी समय", fontWeight = FontWeight.Bold)
-            Text(countdown, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
+            Text("⏳ ${translateText(prayerName, selectedLanguage)} ${translateText("Remaining Time", selectedLanguage)}", fontWeight = FontWeight.Bold)
+            Text(localizeNumbers(countdown, selectedLanguage), style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
         }
     }
 }
