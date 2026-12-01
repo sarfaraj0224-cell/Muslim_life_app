@@ -768,6 +768,7 @@ if (tahajjudManual) {
                         "Ramadan" -> {
                             Text("रमज़ान मुबारक", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                             RamadanTimeSettings()
+                            RamadanCountdown()
                             InfoCard("सेहरी और इफ्तार", "सेहरी का आख़िरी समय फ़ज्र से पहले और इफ्तार का समय मग़रिब पर होता है। स्थानीय मस्जिद के समय से पुष्टि करें।")
                             InfoCard("रोज़े की नीयत", "नीयत दिल के इरादे का नाम है। अलग अरबी वाक्य पढ़ना अनिवार्य नहीं।")
                             InfoCard("इफ्तार की दुआ", "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ")
@@ -1267,5 +1268,119 @@ fun RamadanTimeSettings() {
 
         Text("सेहरी: $sehriTime")
         Text("इफ्तार: $iftarTime")
+    }
+}
+@Composable
+fun RamadanCountdown() {
+
+    val context = androidx.compose.ui.platform.LocalContext.current
+
+    val prefs = remember {
+        context.getSharedPreferences(
+            "muslim_life",
+            Context.MODE_PRIVATE
+        )
+    }
+
+    var currentTime by remember {
+        mutableStateOf(System.currentTimeMillis())
+    }
+
+    LaunchedEffect(Unit) {
+        while (true) {
+            currentTime = System.currentTimeMillis()
+            kotlinx.coroutines.delay(1000)
+        }
+    }
+
+    val sehriText = prefs.getString("sehri_time", "04:30 AM") ?: "04:30 AM"
+    val iftarText = prefs.getString("iftar_time", "06:30 PM") ?: "06:30 PM"
+
+    val now = java.util.Calendar.getInstance().apply {
+        timeInMillis = currentTime
+    }
+
+    fun parseTime(timeText: String): java.util.Calendar {
+        val formatter = java.text.SimpleDateFormat(
+            "hh:mm a",
+            java.util.Locale.US
+        )
+
+        val parsed = formatter.parse(timeText)
+
+        return java.util.Calendar.getInstance().apply {
+            time = now.time
+            if (parsed != null) {
+                val parsedCalendar = java.util.Calendar.getInstance()
+                parsedCalendar.time = parsed
+
+                set(
+                    java.util.Calendar.HOUR_OF_DAY,
+                    parsedCalendar.get(java.util.Calendar.HOUR_OF_DAY)
+                )
+                set(
+                    java.util.Calendar.MINUTE,
+                    parsedCalendar.get(java.util.Calendar.MINUTE)
+                )
+                set(java.util.Calendar.SECOND, 0)
+                set(java.util.Calendar.MILLISECOND, 0)
+            }
+        }
+    }
+
+    val sehriToday = parseTime(sehriText)
+    val iftarToday = parseTime(iftarText)
+
+    val target: java.util.Calendar
+    val targetName: String
+
+    if (now.before(sehriToday)) {
+        target = sehriToday
+        targetName = "सेहरी"
+    } else if (now.before(iftarToday)) {
+        target = iftarToday
+        targetName = "इफ्तार"
+    } else {
+        target = sehriToday.clone() as java.util.Calendar
+        target.add(java.util.Calendar.DAY_OF_MONTH, 1)
+        targetName = "सेहरी"
+    }
+
+    val remainingMillis = (target.timeInMillis - now.timeInMillis)
+        .coerceAtLeast(0L)
+
+    val totalSeconds = remainingMillis / 1000
+    val hours = totalSeconds / 3600
+    val minutes = (totalSeconds % 3600) / 60
+    val seconds = totalSeconds % 60
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            "⏳ अगला समय: $targetName",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text(
+            String.format(
+                java.util.Locale.US,
+                "%02d:%02d:%02d",
+                hours,
+                minutes,
+                seconds
+            ),
+            fontSize = 32.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xFF176B50)
+        )
+
+        Text("सेहरी: $sehriText     इफ्तार: $iftarText")
     }
 }
