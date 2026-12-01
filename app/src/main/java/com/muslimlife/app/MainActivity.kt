@@ -550,6 +550,10 @@ val qibla = if (validLocation) {
         Button(onClick = { onSaveManual(true, listOf(manualFajr, manualDhuhr, manualAsr, manualMaghrib, manualIsha)) }, modifier = Modifier.fillMaxWidth()) { Text("${translateText("Prayer Times", selectedLanguage)} ${translateText("Save", selectedLanguage)}") }
     }
 }
+            "Quran" -> {
+    Text(translateText("Quran", selectedLanguage), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+    QuranPageViewer()
+}
 
 "Tasbih" -> {
     Text(translateText("Digital Tasbih", selectedLanguage), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -569,9 +573,9 @@ val qibla = if (validLocation) {
                        
                         "Ramadan" -> {
     Text("${translateText("Ramadan", selectedLanguage)} Mubarak", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    RamadanTimeSettings(selectedLanguage)
-    RamadanCountdown(selectedLanguage)
-    RamadanTimetable(selectedLanguage)
+    RamadanTimeSettings()
+    RamadanCountdown()
+    RamadanTimetable()
     InfoCard("${translateText("Sehri", selectedLanguage)} & ${translateText("Iftar", selectedLanguage)}", translateText("Sehri Iftar Info", selectedLanguage))
     InfoCard(translateText("Niyyat", selectedLanguage), translateText("Niyyat Info", selectedLanguage))
     InfoCard(translateText("Iftar Dua", selectedLanguage), "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ")
@@ -618,7 +622,7 @@ val qibla = if (validLocation) {
 
     InfoCard(translateText("Qibla Direction", selectedLanguage), qibla?.let { "${"%.1f".format(it)}°" } ?: translateText("Enter Valid Lat Lon", selectedLanguage))
     if (qibla != null) { QiblaCompass(qiblaBearing = qibla.toFloat(), selectedLanguage = selectedLanguage) }
-    HijriCalendarCard(selectedLanguage)
+    HijriCalendarCard()
 } 
                     Text("Muslim Life • प्रारंभिक संस्करण", style = MaterialTheme.typography.labelSmall)
                 }
