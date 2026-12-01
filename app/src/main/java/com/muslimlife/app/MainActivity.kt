@@ -130,6 +130,12 @@ fun translateText(key: String, language: String): String {
 "Enter City Name" to mapOf("English" to "Enter city name first", "Hindi" to "पहले शहर का नाम लिखें", "Urdu" to "پہلے شہر کا نام لکھیں", "Arabic" to "أدخل اسم المدينة أولا", "Bengali" to "আগে শহরের নাম লিখুন", "Indonesian" to "Masukkan nama kota dulu", "Turkish" to "Önce şehir adını yaz", "Malay" to "Masukkan nama bandar dulu", "French" to "Entrez le nom de la ville"),
 "Enter Valid Lat Lon" to mapOf("English" to "Enter valid Latitude/Longitude", "Hindi" to "सही Latitude/Longitude दर्ज करें", "Urdu" to "درست عرض و طول درج کریں", "Arabic" to "أدخل خطوطا صحيحة", "Bengali" to "সঠিক অক্ষাংশ/দ্রাঘিমা দিন", "Indonesian" to "Masukkan Lat/Lon yang valid", "Turkish" to "Geçerli Enlem/Boylam gir", "Malay" to "Masukkan Lat/Lon yang sah", "French" to "Entrez Lat/Lon valide"),
 "City Search Error" to mapOf("English" to "Error in searching city", "Hindi" to "शहर खोजने में समस्या हुई", "Urdu" to "شہر تلاش میں مسئلہ ہوا", "Arabic" to "خطأ في البحث", "Bengali" to "শহর খুঁজতে সমস্যা হয়েছে", "Indonesian" to "Error mencari kota", "Turkish" to "Şehir aramada hata", "Malay" to "Ralat mencari bandar", "French" to "Erreur de recherche"),
+"फ़ज्र" to mapOf("English" to "Fajr", "Hindi" to "फ़ज्र", "Urdu" to "فجر", "Arabic" to "الفجر", "Bengali" to "ফজর", "Indonesian" to "Subuh", "Turkish" to "İmsak", "Malay" to "Subuh", "French" to "Fajr"),
+"ज़ुहर" to mapOf("English" to "Dhuhr", "Hindi" to "ज़ुहर", "Urdu" to "ظہر", "Arabic" to "الظهر", "Bengali" to "যোহর", "Indonesian" to "Zuhur", "Turkish" to "Öğle", "Malay" to "Zohor", "French" to "Dhuhr"),
+"अस्र" to mapOf("English" to "Asr", "Hindi" to "अस्र", "Urdu" to "عصر", "Arabic" to "العصر", "Bengali" to "আসর", "Indonesian" to "Asar", "Turkish" to "İkindi", "Malay" to "Asar", "French" to "Asr"),
+"मग़रिब" to mapOf("English" to "Maghrib", "Hindi" to "मग़रिब", "Urdu" to "مغرب", "Arabic" to "المغرب", "Bengali" to "মাগরিব", "Indonesian" to "Maghrib", "Turkish" to "Akşam", "Malay" to "Maghrib", "French" to "Maghrib"),
+"ईशा" to mapOf("English" to "Isha", "Hindi" to "ईशा", "Urdu" to "عشاء", "Arabic" to "العشاء", "Bengali" to "ইশা", "Indonesian" to "Isya", "Turkish" to "Yatsı", "Malay" to "Isyak", "French" to "Isha"),
+"सूर्योदय" to mapOf("English" to "Sunrise", "Hindi" to "सूर्योदय", "Urdu" to "طلوع آفتاب", "Arabic" to "الشروق", "Bengali" to "সূর্যোদয়", "Indonesian" to "Matahari Terbit", "Turkish" to "Güneş Doğuşu", "Malay" to "Matahari Terbit", "French" to "Lever du Soleil") 
     )
     return translations[key]?.get(language) ?: key
 }
