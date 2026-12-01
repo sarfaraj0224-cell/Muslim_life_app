@@ -820,7 +820,18 @@ cityResults.forEach { result ->
                                 val latitude = latText.toDoubleOrNull(); val longitude = lonText.toDoubleOrNull()
                                 if (city.isNotBlank() && latitude != null && longitude != null && latitude in -90.0..90.0 && longitude in -180.0..180.0) { updateLocation(city, latText, lonText); gpsMessage = "✅ स्थान सफलतापूर्वक सेव हुआ: $city" } else { gpsMessage = "❌ शहर और सही Latitude/Longitude दर्ज करें" }
                             }, modifier = Modifier.fillMaxWidth()) { Text("💾 स्थान सेव करें") }
-                            InfoCard("क़िबला दिशा", qibla?.let { "काबा की दिशा: ${"%.1f".format(it)}° उत्तर से clockwise" } ?: "सही coordinates दर्ज करें।")
+                           InfoCard(
+    "क़िबला दिशा",
+    qibla?.let {
+        "काबा की दिशा: ${"%.1f".format(it)}° उत्तर से clockwise"
+    } ?: "सही coordinates दर्ज करें।"
+)
+
+if (qibla != null) {
+    QiblaCompass(
+        qiblaBearing = qibla.toFloat()
+    )
+}
                             InfoCard("भाषा", "हिंदी • اردو • العربية • English — अन्य भाषाओं का पूरा अनुवाद अभी जोड़ना बाकी है।")
                         }
                     }
