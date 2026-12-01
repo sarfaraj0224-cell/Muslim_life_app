@@ -519,8 +519,7 @@ val qibla = if (validLocation) {
             }
 
             HorizontalDivider()
-            Text("${translateText("Next Prayer", selectedLanguage)}: ${translateText(nextPrayer, selectedLanguage)}", fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
-
+           Text(localizeNumbers("${translateText("Next Prayer", selectedLanguage)}: ${translateText(nextPrayer, selectedLanguage)}", selectedLanguage), fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
             val nextRowForCountdown = when {
                 nextPrayer.contains("फ़ज्र") -> prayerRows.firstOrNull { it.first == "फ़ज्र" }
                 nextPrayer.contains("ज़ुहर") -> prayerRows.firstOrNull { it.first == "ज़ुहर" }
