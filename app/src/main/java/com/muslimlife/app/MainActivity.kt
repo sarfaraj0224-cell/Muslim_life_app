@@ -1128,20 +1128,47 @@ fun QiblaCompass(
 fun HijriCalendarCard() {
 
     val hijriDate = remember {
-        val calendar = IslamicCalendar()
-        calendar.time = Calendar.getInstance().time
+        val today = java.util.Calendar.getInstance()
 
-        val day = calendar.get(
-            IslamicCalendar.DAY_OF_MONTH
+        val day = today.get(java.util.Calendar.DAY_OF_MONTH)
+        val month = today.get(java.util.Calendar.MONTH) + 1
+        val year = today.get(java.util.Calendar.YEAR)
+
+        val gregorianCalendar = java.util.GregorianCalendar(
+            year,
+            month - 1,
+            day
         )
 
-        val month = calendar.get(
-            IslamicCalendar.MONTH
-        )
+        val julianDay =
+            (gregorianCalendar.timeInMillis / 86400000L + 2440588L).toInt()
 
-        val year = calendar.get(
-            IslamicCalendar.YEAR
-        )
+        val islamicEpoch = 1948440
+
+        val hijriYear =
+            ((julianDay - islamicEpoch) / 354.367).toInt() + 1
+
+        fun islamicToJulianDay(
+            hYear: Int,
+            hMonth: Int
+        ): Int {
+            return islamicEpoch +
+                ((29.5 * (hMonth - 1)).toInt()) +
+                (hYear - 1) * 354 +
+                ((3 + 11 * hYear) / 30)
+        }
+
+        var hijriMonth = 1
+
+        while (
+            hijriMonth < 12 &&
+            islamicToJulianDay(hijriYear, hijriMonth + 1) <= julianDay
+        ) {
+            hijriMonth++
+        }
+
+        val hijriDay =
+            julianDay - islamicToJulianDay(hijriYear, hijriMonth) + 1
 
         val months = listOf(
             "मुहर्रम",
@@ -1158,7 +1185,7 @@ fun HijriCalendarCard() {
             "ज़ुल-हिज्जा"
         )
 
-        "$day ${months[month]} $year हिजरी"
+        "$hijriDay ${months[hijriMonth - 1]} $hijriYear हिजरी"
     }
 
     InfoCard(
