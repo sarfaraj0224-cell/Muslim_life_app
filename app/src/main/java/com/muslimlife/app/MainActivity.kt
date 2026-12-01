@@ -621,7 +621,7 @@ val qibla = if (validLocation) {
     }, modifier = Modifier.fillMaxWidth()) { Text("💾 ${translateText("Save Location", selectedLanguage)}") }
 
     InfoCard(translateText("Qibla Direction", selectedLanguage), qibla?.let { "${"%.1f".format(it)}°" } ?: translateText("Enter Valid Lat Lon", selectedLanguage))
-    if (qibla != null) { QiblaCompass(qiblaBearing = qibla.toFloat(), selectedLanguage = selectedLanguage) }
+    if (qibla != null) { QiblaCompass(qiblaBearing = qibla.toFloat()) }
     HijriCalendarCard()
 }
 }
