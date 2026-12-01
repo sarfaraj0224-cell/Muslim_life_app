@@ -331,6 +331,13 @@ fun MuslimLifeApp(
     var manualAsr by remember { mutableStateOf(savedManualTimes.getOrElse(2) { "" }) }
     var manualMaghrib by remember { mutableStateOf(savedManualTimes.getOrElse(3) { "" }) }
     var manualIsha by remember { mutableStateOf(savedManualTimes.getOrElse(4) { "" }) }
+    // Tahajjud - Auto / Manual
+var tahajjudManual by remember {
+    mutableStateOf(prefs.getBoolean("tahajjud_manual", false))
+}
+var manualTahajjud by remember {
+    mutableStateOf(prefs.getString("manual_tahajjud", "") ?: "")
+}
     // Jamaat - Auto / Manual
 var jamaatManual by remember { mutableStateOf(prefs.getBoolean("jamaat_manual", false)) }
 var jamaatFajr by remember { mutableStateOf(prefs.getString("jamaat_fajr", "") ?: "") }
@@ -368,11 +375,18 @@ val ishraq = if (validLocation) {
     "Location उपलब्ध नहीं"
 }
 
-// Tahajjud time
-val tahajjud = if (validLocation) {
+// Tahajjud Automatic Time
+val automaticTahajjud = if (validLocation) {
     calculateTahajjud(lat!!, lon!!, method, madhab)
 } else {
     "Location उपलब्ध नहीं"
+}
+
+// Tahajjud Auto / Manual
+val tahajjud = if (tahajjudManual && manualTahajjud.isNotBlank()) {
+    manualTahajjud
+} else {
+    automaticTahajjud
 }
 
 // Ishraq, Tahajjud and 5 Prayer Reminders
@@ -676,7 +690,50 @@ Text(
                             Button(onClick = { if (android.os.Build.VERSION.SDK_INT >= 33) { notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) } else { gpsMessage = "Notification अनुमति की जरूरत नहीं" } }, modifier = Modifier.fillMaxWidth()) { Text("नमाज़ Notification चालू करें") }
                             Button(onClick = { try { showPrayerNotification(context, "टेस्ट"); gpsMessage = "Test Notification भेज दिया गया ✅" } catch (e: SecurityException) { gpsMessage = "पहले Notification अनुमति चालू करें" } }, modifier = Modifier.fillMaxWidth()) { Text("Test Notification भेजें") }
                             InfoCard("इशराक", "अनुमानित समय: $ishraq\nसूर्योदय के बाद मकरूह समय समाप्त होने पर पढ़ें। स्थानीय समय की पुष्टि करें।")
-                            InfoCard("तहज्जुद", "आख़िरी एक-तिहाई रात की शुरुआत का अनुमान: $tahajjud\nतहज्जुद ईशा के बाद से फ़ज्र से पहले तक पढ़ी जा सकती है।")
+                           InfoCard(
+    "तहज्जुद",
+    "तहज्जुद का समय: $tahajjud\nतहज्जुद ईशा के बाद से फ़ज्र से पहले तक पढ़ी जा सकती है।"
+)
+
+Button(
+    onClick = {
+        tahajjudManual = !tahajjudManual
+        prefs.edit()
+            .putBoolean("tahajjud_manual", tahajjudManual)
+            .apply()
+    },
+    modifier = Modifier.fillMaxWidth()
+) {
+    Text(
+        if (tahajjudManual)
+            "Automatic समय पर लौटें"
+        else
+            "Manual Tahajjud समय सेट करें"
+    )
+}
+
+if (tahajjudManual) {
+    TimeField(
+        "Manual Tahajjud समय",
+        manualTahajjud
+    ) {
+        manualTahajjud = it
+    }
+
+    Button(
+        onClick = {
+            prefs.edit()
+                .putString("manual_tahajjud", manualTahajjud)
+                .putBoolean("tahajjud_manual", true)
+                .apply()
+
+            gpsMessage = "Tahajjud समय सेव हो गया ✅"
+        },
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Text("Tahajjud समय सेव करें")
+    }
+}
                             Button(onClick = { manual = !manual; onSaveManual(manual, listOf(manualFajr, manualDhuhr, manualAsr, manualMaghrib, manualIsha)) }, modifier = Modifier.fillMaxWidth()) { Text(if (manual) "ऑटोमैटिक गणना पर लौटें" else "मैनुअल नमाज़ समय दर्ज करें") }
                             if (manual) {
                                 TimeField("फ़ज्र", manualFajr) { manualFajr = it }; TimeField("ज़ुहर", manualDhuhr) { manualDhuhr = it }; TimeField("अस्र", manualAsr) { manualAsr = it }; TimeField("मग़रिब", manualMaghrib) { manualMaghrib = it }; TimeField("ईशा", manualIsha) { manualIsha = it }
