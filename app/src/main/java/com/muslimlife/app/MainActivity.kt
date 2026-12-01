@@ -623,7 +623,8 @@ val qibla = if (validLocation) {
     InfoCard(translateText("Qibla Direction", selectedLanguage), qibla?.let { "${"%.1f".format(it)}°" } ?: translateText("Enter Valid Lat Lon", selectedLanguage))
     if (qibla != null) { QiblaCompass(qiblaBearing = qibla.toFloat(), selectedLanguage = selectedLanguage) }
     HijriCalendarCard()
-} 
+}
+}
                     Text("Muslim Life • प्रारंभिक संस्करण", style = MaterialTheme.typography.labelSmall)
                 }
             }
@@ -1403,8 +1404,8 @@ fun QuranTwoModes(selectedLanguage: String = "Hindi") {
                 Spacer(modifier = Modifier.height(16.dp))
                 InfoCard(translateText("Read Quran", selectedLanguage), translateText("Read Quran Info", selectedLanguage))
             }
-            "page" -> { QuranPageViewer(selectedLanguage) }
-            "text" -> { QuranTextMode(selectedLanguage) }
+            "page" -> { QuranPageViewer() }
+            "text" -> { QuranTextMode() }
         }
     }
 }
