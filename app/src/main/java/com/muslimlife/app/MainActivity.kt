@@ -68,182 +68,71 @@ import kotlin.math.sin
 
 fun translateText(key: String, language: String): String {
     val translations = mapOf(
-        "Home" to mapOf(
-            "English" to "Home", "Hindi" to "होम", "Urdu" to "صفحہ اول",
-            "Arabic" to "الرئيسية", "Bengali" to "হোম", "Indonesian" to "Beranda",
-            "Turkish" to "Ana Sayfa", "Malay" to "Laman Utama", "French" to "Accueil"
-        ),
-        "Quran" to mapOf(
-            "English" to "Quran", "Hindi" to "कुरआन", "Urdu" to "قرآن",
-            "Arabic" to "القرآن", "Bengali" to "কুরআন", "Indonesian" to "Al-Qur'an",
-            "Turkish" to "Kur'an", "Malay" to "Al-Quran", "French" to "Coran"
-        ),
-        "Tasbih" to mapOf(
-            "English" to "Tasbih", "Hindi" to "तस्बीह", "Urdu" to "تسبیح",
-            "Arabic" to "التسبيح", "Bengali" to "তাসবিহ", "Indonesian" to "Tasbih",
-            "Turkish" to "Tesbih", "Malay" to "Tasbih", "French" to "Tasbih"
-        ),
-        "Settings" to mapOf(
-            "English" to "Settings", "Hindi" to "सेटिंग्स", "Urdu" to "ترتیبات",
-            "Arabic" to "الإعدادات", "Bengali" to "সেটিংস", "Indonesian" to "Pengaturan",
-            "Turkish" to "Ayarlar", "Malay" to "Tetapan", "French" to "Paramètres"
-        ),
-        "Prayer Times" to mapOf(
-            "English" to "Prayer Times", "Hindi" to "नमाज़ का समय", "Urdu" to "نماز کے اوقات",
-            "Arabic" to "مواقيت الصلاة", "Bengali" to "নামাজের সময়", "Indonesian" to "Waktu Salat",
-            "Turkish" to "Namaz Vakitleri", "Malay" to "Waktu Solat", "French" to "Heures de prière"
-        ),
-        "Language" to mapOf(
-            "English" to "Language", "Hindi" to "भाषा", "Urdu" to "زبان",
-            "Arabic" to "اللغة", "Bengali" to "ভাষা", "Indonesian" to "Bahasa",
-            "Turkish" to "Dil", "Malay" to "Bahasa", "French" to "Langue"
-        ),
-        "Calculation method" to mapOf(
-            "English" to "Calculation method", "Hindi" to "समय गणना विधि",
-            "Urdu" to "حساب کا طریقہ", "Arabic" to "طريقة الحساب",
-            "Bengali" to "গণনার পদ্ধতি", "Indonesian" to "Metode perhitungan",
-            "Turkish" to "Hesaplama yöntemi", "Malay" to "Kaedah pengiraan",
-            "French" to "Méthode de calcul"
-        ),
-        "Asr method" to mapOf(
-            "English" to "Asr method", "Hindi" to "असर विधि", "Urdu" to "عصر کا طریقہ",
-            "Arabic" to "طريقة العصر", "Bengali" to "আসরের পদ্ধতি",
-            "Indonesian" to "Metode Asar", "Turkish" to "İkindi yöntemi",
-            "Malay" to "Kaedah Asar", "French" to "Méthode Asr"
-        ),
-        "Save" to mapOf(
-            "English" to "Save", "Hindi" to "सेव करें", "Urdu" to "محفوظ کریں",
-            "Arabic" to "حفظ", "Bengali" to "সংরক্ষণ", "Indonesian" to "Simpan",
-            "Turkish" to "Kaydet", "Malay" to "Simpan", "French" to "Enregistrer"
-        ),
-        "Assalamu Alaikum" to mapOf(
-            "English" to "Assalamu Alaikum", "Hindi" to "अस्सलामु अलैकुम",
-            "Urdu" to "السلام علیکم", "Arabic" to "السلام عليكم",
-            "Bengali" to "আসসালামু আলাইকুম", "Indonesian" to "Assalamu Alaikum",
-            "Turkish" to "Selamün Aleyküm", "Malay" to "Assalamualaikum",
-            "French" to "Assalamu Alaikum"
-        ),
-        "Ishraq" to mapOf(
-    "English" to "Ishraq",
-    "Hindi" to "इशराक",
-    "Urdu" to "اشراق",
-    "Arabic" to "الإشراق",
-    "Bengali" to "ইশরাক",
-    "Indonesian" to "Isyraq",
-    "Turkish" to "İşrak",
-    "Malay" to "Isyraq",
-    "French" to "Ishraq"
-),
+        // --- Pehle wale sab same rahenge ---
+        "Home" to mapOf("English" to "Home", "Hindi" to "होम", "Urdu" to "صفحہ اول", "Arabic" to "الرئيسية", "Bengali" to "হোম", "Indonesian" to "Beranda", "Turkish" to "Ana Sayfa", "Malay" to "Laman Utama", "French" to "Accueil"),
+        "Quran" to mapOf("English" to "Quran", "Hindi" to "कुरआन", "Urdu" to "قرآن", "Arabic" to "القرآن", "Bengali" to "কুরআন", "Indonesian" to "Al-Qur'an", "Turkish" to "Kur'an", "Malay" to "Al-Quran", "French" to "Coran"),
+        "Tasbih" to mapOf("English" to "Tasbih", "Hindi" to "तस्बीह", "Urdu" to "تسبیح", "Arabic" to "التسبيح", "Bengali" to "তাসবিহ", "Indonesian" to "Tasbih", "Turkish" to "Tesbih", "Malay" to "Tasbih", "French" to "Tasbih"),
+        "Settings" to mapOf("English" to "Settings", "Hindi" to "सेटिंग्स", "Urdu" to "ترتیبات", "Arabic" to "الإعدادات", "Bengali" to "সেটিংস", "Indonesian" to "Pengaturan", "Turkish" to "Ayarlar", "Malay" to "Tetapan", "French" to "Paramètres"),
+        "Prayer Times" to mapOf("English" to "Prayer Times", "Hindi" to "नमाज़ का समय", "Urdu" to "نماز کے اوقات", "Arabic" to "مواقيت الصلاة", "Bengali" to "নামাজের সময়", "Indonesian" to "Waktu Salat", "Turkish" to "Namaz Vakitleri", "Malay" to "Waktu Solat", "French" to "Heures de prière"),
+        "Location" to mapOf("English" to "Location", "Hindi" to "स्थान", "Urdu" to "مقام", "Arabic" to "الموقع", "Bengali" to "অবস্থান", "Indonesian" to "Lokasi", "Turkish" to "Konum", "Malay" to "Lokasi", "French" to "Lieu"),
+        "Next Prayer" to mapOf("English" to "Next Prayer", "Hindi" to "अगली नमाज़", "Urdu" to "اگلی نماز", "Arabic" to "الصلاة القادمة", "Bengali" to "পরবর্তী নামাজ", "Indonesian" to "Salat berikutnya", "Turkish" to "Sonraki Namaz", "Malay" to "Solat Seterusnya", "French" to "Prochaine prière"),
+        "Automatic" to mapOf("English" to "Automatic", "Hindi" to "ऑटोमैटिक", "Urdu" to "خودکار", "Arabic" to "تلقائي", "Bengali" to "স্বয়ংক্রিয়", "Indonesian" to "Otomatis", "Turkish" to "Otomatik", "Malay" to "Automatik", "French" to "Automatique"),
+        "Manual" to mapOf("English" to "Manual", "Hindi" to "मैनुअल", "Urdu" to "دستی", "Arabic" to "يدوي", "Bengali" to "ম্যানুয়াল", "Indonesian" to "Manual", "Turkish" to "Manuel", "Malay" to "Manual", "French" to "Manuel"),
+        "Notifications" to mapOf("English" to "Notifications", "Hindi" to "सूचनाएँ", "Urdu" to "اطلاعات", "Arabic" to "الإشعارات", "Bengali" to "বিজ্ঞপ্তি", "Indonesian" to "Notifikasi", "Turkish" to "Bildirimler", "Malay" to "Notifikasi", "French" to "Notifications"),
+        "Ishraq" to mapOf("English" to "Ishraq", "Hindi" to "इशराक", "Urdu" to "اشراق", "Arabic" to "الإشراق", "Bengali" to "ইশরাক", "Indonesian" to "Isyraq", "Turkish" to "İşrak", "Malay" to "Isyraq", "French" to "Ishraq"),
+        "Tahajjud" to mapOf("English" to "Tahajjud", "Hindi" to "तहज्जुद", "Urdu" to "تہجد", "Arabic" to "تهجد", "Bengali" to "তাহাজ্জুদ", "Indonesian" to "Tahajud", "Turkish" to "Teheccüd", "Malay" to "Tahajjud", "French" to "Tahajjud"),
+        "Assalamu Alaikum" to mapOf("English" to "Assalamu Alaikum", "Hindi" to "अस्सलामु अलैकुम", "Urdu" to "السلام علیکم", "Arabic" to "السلام عليكم", "Bengali" to "আসসালামু আলাইকুম", "Indonesian" to "Assalamu Alaikum", "Turkish" to "Selamün Aleyküm", "Malay" to "Assalamualaikum", "French" to "Assalamu Alaikum"),
+        "Language" to mapOf("English" to "Language", "Hindi" to "भाषा", "Urdu" to "زبان", "Arabic" to "اللغة", "Bengali" to "ভাষা", "Indonesian" to "Bahasa", "Turkish" to "Dil", "Malay" to "Bahasa", "French" to "Langue"),
+        "Calculation method" to mapOf("English" to "Calculation method", "Hindi" to "समय गणना विधि", "Urdu" to "حساب کا طریقہ", "Arabic" to "طريقة الحساب", "Bengali" to "গণনার পদ্ধতি", "Indonesian" to "Metode perhitungan", "Turkish" to "Hesaplama yöntemi", "Malay" to "Kaedah pengiraan", "French" to "Méthode de calcul"),
+        "Asr method" to mapOf("English" to "Asr method", "Hindi" to "असर विधि", "Urdu" to "عصر کا طریقہ", "Arabic" to "طريقة العصر", "Bengali" to "আসরের পদ্ধতি", "Indonesian" to "Metode Asar", "Turkish" to "İkindi yöntemi", "Malay" to "Kaedah Asar", "French" to "Méthode Asr"),
+        "Save" to mapOf("English" to "Save", "Hindi" to "सेव करें", "Urdu" to "محفوظ کریں", "Arabic" to "حفظ", "Bengali" to "সংরক্ষণ", "Indonesian" to "Simpan", "Turkish" to "Kaydet", "Malay" to "Simpan", "French" to "Enregistrer"),
 
-"Tahajjud" to mapOf(
-    "English" to "Tahajjud",
-    "Hindi" to "तहज्जुद",
-    "Urdu" to "تہجد",
-    "Arabic" to "تهجد",
-    "Bengali" to "তাহাজ্জুদ",
-    "Indonesian" to "Tahajud",
-    "Turkish" to "Teheccüd",
-    "Malay" to "Tahajjud",
-    "French" to "Tahajjud"
-),
-        "Location" to mapOf(
-            "English" to "Location", "Hindi" to "स्थान", "Urdu" to "مقام",
-            "Arabic" to "الموقع", "Bengali" to "অবস্থান", "Indonesian" to "Lokasi",
-            "Turkish" to "Konum", "Malay" to "Lokasi", "French" to "Lieu"
-        ),
-        "Next Prayer" to mapOf(
-            "English" to "Next Prayer", "Hindi" to "अगली नमाज़",
-            "Urdu" to "اگلی نماز", "Arabic" to "الصلاة القادمة",
-            "Bengali" to "পরবর্তী নামাজ", "Indonesian" to "Salat berikutnya",
-            "Turkish" to "Sonraki Namaz", "Malay" to "Solat Seterusnya",
-            "French" to "Prochaine prière"
-        ),
-        "Automatic" to mapOf(
-            "English" to "Automatic", "Hindi" to "ऑटोमैटिक",
-            "Urdu" to "خودکار", "Arabic" to "تلقائي",
-            "Bengali" to "স্বয়ংক্রিয়", "Indonesian" to "Otomatis",
-            "Turkish" to "Otomatik", "Malay" to "Automatik",
-            "French" to "Automatique"
-        ),
-        "Manual" to mapOf(
-            "English" to "Manual", "Hindi" to "मैनुअल",
-            "Urdu" to "دستی", "Arabic" to "يدوي",
-            "Bengali" to "ম্যানুয়াল", "Indonesian" to "Manual",
-            "Turkish" to "Manuel", "Malay" to "Manual",
-            "French" to "Manuel"
-        ),
-        "Save Location" to mapOf(
-            "English" to "Save Location", "Hindi" to "स्थान सेव करें",
-            "Urdu" to "مقام محفوظ کریں", "Arabic" to "حفظ الموقع",
-            "Bengali" to "অবস্থান সংরক্ষণ করুন", "Indonesian" to "Simpan lokasi",
-            "Turkish" to "Konumu kaydet", "Malay" to "Simpan lokasi",
-            "French" to "Enregistrer la position"
-        ),
-        "Notifications" to mapOf(
-            "English" to "Notifications", "Hindi" to "सूचनाएँ",
-            "Urdu" to "اطلاعات", "Arabic" to "الإشعارات",
-            "Bengali" to "বিজ্ঞপ্তি", "Indonesian" to "Notifikasi",
-            "Turkish" to "Bildirimler", "Malay" to "Notifikasi",
-            "French" to "Notifications"
-        ),
-        "Notification ON" to mapOf(
-    "English" to "Notifications ON - Alerts enabled",
-    "Hindi" to "सूचनाएँ चालू - अलर्ट मिलेंगे",
-    "Urdu" to "اطلاعات آن - الرٹ ملیں گے",
-    "Arabic" to "الإشعارات مفعلة",
-    "Bengali" to "বিজ্ঞপ্তি চালু",
-    "Indonesian" to "Notifikasi aktif",
-    "Turkish" to "Bildirimler açık",
-    "Malay" to "Notifikasi aktif",
-    "French" to "Notifications activées"
-),
-
-"Notification OFF" to mapOf(
-    "English" to "Notifications OFF - Alerts disabled",
-    "Hindi" to "सूचनाएँ बंद - अलर्ट नहीं मिलेंगे",
-    "Urdu" to "اطلاعات بند - الرٹ نہیں ملیں گے",
-    "Arabic" to "الإشعارات متوقفة",
-    "Bengali" to "বিজ্ঞপ্তি বন্ধ",
-    "Indonesian" to "Notifikasi nonaktif",
-    "Turkish" to "Bildirimler kapalı",
-    "Malay" to "Notifikasi dimatikan",
-    "French" to "Notifications désactivées"
-),
-        "फ़ज्र" to mapOf(
-            "English" to "Fajr", "Hindi" to "फ़ज्र", "Urdu" to "فجر",
-            "Arabic" to "الفجر", "Bengali" to "ফজর", "Indonesian" to "Subuh",
-            "Turkish" to "İmsak", "Malay" to "Subuh", "French" to "Fajr"
-        ),
-        "ज़ुहर" to mapOf(
-            "English" to "Dhuhr", "Hindi" to "ज़ुहर", "Urdu" to "ظہر",
-            "Arabic" to "الظهر", "Bengali" to "যোহর", "Indonesian" to "Zuhur",
-            "Turkish" to "Öğle", "Malay" to "Zohor", "French" to "Dhuhr"
-        ),
-        "अस्र" to mapOf(
-            "English" to "Asr", "Hindi" to "अस्र", "Urdu" to "عصر",
-            "Arabic" to "العصر", "Bengali" to "আসর", "Indonesian" to "Asar",
-            "Turkish" to "İkindi", "Malay" to "Asar", "French" to "Asr"
-        ),
-        "मग़रिब" to mapOf(
-            "English" to "Maghrib", "Hindi" to "मग़रिब", "Urdu" to "مغرب",
-            "Arabic" to "المغرب", "Bengali" to "মাগরিব", "Indonesian" to "Maghrib",
-            "Turkish" to "Akşam", "Malay" to "Maghrib", "French" to "Maghrib"
-        ),
-        "ईशा" to mapOf(
-            "English" to "Isha", "Hindi" to "ईशा", "Urdu" to "عشاء",
-            "Arabic" to "العشاء", "Bengali" to "ইশা", "Indonesian" to "Isya",
-            "Turkish" to "Yatsı", "Malay" to "Isyak", "French" to "Isha"
-        ),
-        "सूर्योदय" to mapOf(
-            "English" to "Sunrise", "Hindi" to "सूर्योदय", "Urdu" to "طلوع آفتاب",
-            "Arabic" to "الشروق", "Bengali" to "সূর্যোদয়",
-            "Indonesian" to "Matahari terbit", "Turkish" to "Güneş doğuşu",
-            "Malay" to "Matahari terbit", "French" to "Lever du soleil"
-        )
+        // --- NAYE WALE - Ab ye sab bhi 9 bhasha me honge ---
+        "Jamaat Time" to mapOf("English" to "Jamaat Time", "Hindi" to "जमात का समय", "Urdu" to "جماعت کا وقت", "Arabic" to "وقت الجماعة", "Bengali" to "জামাতের সময়", "Indonesian" to "Waktu Jamaah", "Turkish" to "Cemaat Vakti", "Malay" to "Waktu Jemaah", "French" to "Heure de Jamaat"),
+        "Ramadan" to mapOf("English" to "Ramadan", "Hindi" to "रमज़ान", "Urdu" to "رمضان", "Arabic" to "رمضان", "Bengali" to "রমজান", "Indonesian" to "Ramadan", "Turkish" to "Ramazan", "Malay" to "Ramadan", "French" to "Ramadan"),
+        "Sehri" to mapOf("English" to "Sehri", "Hindi" to "सेहरी", "Urdu" to "سحری", "Arabic" to "السحور", "Bengali" to "সেহরি", "Indonesian" to "Sahur", "Turkish" to "Sahur", "Malay" to "Sahur", "French" to "Suhur"),
+        "Iftar" to mapOf("English" to "Iftar", "Hindi" to "इफ्तार", "Urdu" to "افطار", "Arabic" to "الإفطار", "Bengali" to "ইফতার", "Indonesian" to "Buka Puasa", "Turkish" to "İftar", "Malay" to "Berbuka", "French" to "Iftar"),
+        "Digital Tasbih" to mapOf("English" to "Digital Tasbih", "Hindi" to "डिजिटल तस्बीह", "Urdu" to "ڈیجیٹل تسبیح", "Arabic" to "التسبيح الرقمي", "Bengali" to "ডিজিটাল তাসবিহ", "Indonesian" to "Tasbih Digital", "Turkish" to "Dijital Tesbih", "Malay" to "Tasbih Digital", "French" to "Tasbih Numérique"),
+        "Count Tasbih" to mapOf("English" to "Count Tasbih", "Hindi" to "तस्बीह गिनें", "Urdu" to "تسبیح گنیں", "Arabic" to "عد التسبيح", "Bengali" to "তাসবিহ গুনুন", "Indonesian" to "Hitung Tasbih", "Turkish" to "Tesbih Say", "Malay" to "Kira Tasbih", "French" to "Compter Tasbih"),
+        "Reset" to mapOf("English" to "Reset", "Hindi" to "रीसेट", "Urdu" to "ری سیٹ", "Arabic" to "إعادة", "Bengali" to "রিসেট", "Indonesian" to "Atur Ulang", "Turkish" to "Sıfırla", "Malay" to "Set Semula", "French" to "Réinitialiser"),
+        "Goal" to mapOf("English" to "Goal", "Hindi" to "लक्ष्य", "Urdu" to "ہدف", "Arabic" to "الهدف", "Bengali" to "লক্ষ্য", "Indonesian" to "Target", "Turkish" to "Hedef", "Malay" to "Sasaran", "French" to "Objectif"),
+        "Qibla Direction" to mapOf("English" to "Qibla Direction", "Hindi" to "क़िबला दिशा", "Urdu" to "قبلہ سمت", "Arabic" to "اتجاه القبلة", "Bengali" to "কিবলা দিক", "Indonesian" to "Arah Kiblat", "Turkish" to "Kıble Yönü", "Malay" to "Arah Kiblat", "French" to "Direction Qibla"),
+        "Search City" to mapOf("English" to "Search City", "Hindi" to "शहर खोजें", "Urdu" to "شہر تلاش کریں", "Arabic" to "ابحث عن مدينة", "Bengali" to "শহর খুঁজুন", "Indonesian" to "Cari Kota", "Turkish" to "Şehir Ara", "Malay" to "Cari Bandar", "French" to "Chercher Ville"),
+        "Save Location" to mapOf("English" to "Save Location", "Hindi" to "स्थान सेव करें", "Urdu" to "مقام محفوظ کریں", "Arabic" to "حفظ الموقع", "Bengali" to "অবস্থান সংরক্ষণ করুন", "Indonesian" to "Simpan Lokasi", "Turkish" to "Konumu Kaydet", "Malay" to "Simpan Lokasi", "French" to "Enregistrer Lieu"),
+        "Auto Location" to mapOf("English" to "Auto Detect Location", "Hindi" to "ऑटो लोकेशन पहचानें", "Urdu" to "خودکار مقام", "Arabic" to "كشف الموقع تلقائيا", "Bengali" to "অটো লোকেশন", "Indonesian" to "Deteksi Lokasi Otomatis", "Turkish" to "Otomatik Konum", "Malay" to "Kesan Lokasi Auto", "French" to "Détection Auto"),
+        "Turn On Prayer Notification" to mapOf("English" to "Turn On Prayer Notification", "Hindi" to "नमाज़ Notification चालू करें", "Urdu" to "نماز نوٹیفکیشن آن کریں", "Arabic" to "تشغيل إشعار الصلاة", "Bengali" to "নামাজ নোটিফিকেশন চালু করুন", "Indonesian" to "Nyalakan Notifikasi Salat", "Turkish" to "Namaz Bildirimini Aç", "Malay" to "Hidupkan Notifikasi Solat", "French" to "Activer Notif. Prière"),
+        "Send Test Notification" to mapOf("English" to "Send Test Notification", "Hindi" to "Test Notification भेजें", "Urdu" to "ٹیسٹ نوٹیفکیشن بھیجیں", "Arabic" to "إرسال إشعار تجريبي", "Bengali" to "টেস্ট নোটিফিকেশন পাঠান", "Indonesian" to "Kirim Notifikasi Uji", "Turkish" to "Test Bildirimi Gönder", "Malay" to "Hantar Notifikasi Ujian", "French" to "Envoyer Notif. Test"),
+        "Hijri Calendar" to mapOf("English" to "Islamic Calendar", "Hindi" to "इस्लामी कैलेंडर", "Urdu" to "اسلامی کیلنڈر", "Arabic" to "التقويم الهجري", "Bengali" to "ইসলামিক ক্যালেন্ডার", "Indonesian" to "Kalender Hijriah", "Turkish" to "Hicri Takvim", "Malay" to "Kalendar Hijrah", "French" to "Calendrier Hijri"),
+        "More" to mapOf("English" to "More", "Hindi" to "और", "Urdu" to "مزید", "Arabic" to "المزيد", "Bengali" to "আরও", "Indonesian" to "Lainnya", "Turkish" to "Daha Fazla", "Malay" to "Lagi", "French" to "Plus"),
+        "Check Location" to mapOf("English" to "Check location in More", "Hindi" to "समय निकालने के लिए More में स्थान जाँचें।", "Urdu" to "مزید میں مقام چیک کریں", "Arabic" to "تحقق من الموقع", "Bengali" to "More এ অবস্থান দেখুন", "Indonesian" to "Cek lokasi di Lainnya", "Turkish" to "Konumu kontrol et", "Malay" to "Semak lokasi", "French" to "Vérifier lieu"),
+"Notification ON" to mapOf("English" to "Notifications ON", "Hindi" to "सूचनाएँ चालू", "Urdu" to "اطلاعات آن", "Arabic" to "الإشعارات مفعلة", "Bengali" to "বিজ্ঞপ্তি চালু", "Indonesian" to "Notifikasi aktif", "Turkish" to "Bildirimler açık", "Malay" to "Notifikasi aktif", "French" to "Notifications activées"),
+"Notification OFF" to mapOf("English" to "Notifications OFF", "Hindi" to "सूचनाएँ बंद", "Urdu" to "اطلاعات بند", "Arabic" to "الإشعارات متوقفة", "Bengali" to "বিজ্ঞপ্তি বন্ধ", "Indonesian" to "Notifikasi nonaktif", "Turkish" to "Bildirimler kapalı", "Malay" to "Notifikasi dimatikan", "French" to "Notifications désactivées"),
+        "Set Time" to mapOf("English" to "Set", "Hindi" to "सेट करें", "Urdu" to "سیٹ کریں", "Arabic" to "ضبط", "Bengali" to "সেট করুন", "Indonesian" to "Atur", "Turkish" to "Ayarla", "Malay" to "Tetapkan", "French" to "Définir"),
+        "Choose Time" to mapOf("English" to "Choose Time", "Hindi" to "समय चुनें", "Urdu" to "وقت منتخب کریں", "Arabic" to "اختر الوقت", "Bengali" to "সময় বেছে নিন", "Indonesian" to "Pilih Waktu", "Turkish" to "Saat Seç", "Malay" to "Pilih Masa", "French" to "Choisir Heure"),
+        "Fajr" to mapOf("English" to "Fajr", "Hindi" to "फ़ज्र", "Urdu" to "فجر", "Arabic" to "الفجر", "Bengali" to "ফজর", "Indonesian" to "Subuh", "Turkish" to "İmsak", "Malay" to "Subuh", "French" to "Fajr"),
+        "Dhuhr" to mapOf("English" to "Dhuhr", "Hindi" to "ज़ुहर", "Urdu" to "ظہر", "Arabic" to "الظهر", "Bengali" to "যোহর", "Indonesian" to "Zuhur", "Turkish" to "Öğle", "Malay" to "Zohor", "French" to "Dhuhr"),
+        "Asr" to mapOf("English" to "Asr", "Hindi" to "अस्र", "Urdu" to "عصر", "Arabic" to "العصر", "Bengali" to "আসর", "Indonesian" to "Asar", "Turkish" to "İkindi", "Malay" to "Asar", "French" to "Asr"),
+        "Maghrib" to mapOf("English" to "Maghrib", "Hindi" to "मग़रिब", "Urdu" to "مغرب", "Arabic" to "المغرب", "Bengali" to "মাগরিব", "Indonesian" to "Maghrib", "Turkish" to "Akşam", "Malay" to "Maghrib", "French" to "Maghrib"),
+        "Isha" to mapOf("English" to "Isha", "Hindi" to "ईशा", "Urdu" to "عشاء", "Arabic" to "العشاء", "Bengali" to "ইশা", "Indonesian" to "Isya", "Turkish" to "Yatsı", "Malay" to "Isyak", "French" to "Isha"),
+        "Sunrise" to mapOf("English" to "Sunrise", "Hindi" to "सूर्योदय", "Urdu" to "طلوع آفتاب", "Arabic" to "الشروق", "Bengali" to "সূর্যোদয়", "Indonesian" to "Matahari Terbit", "Turkish" to "Güneş Doğuşu", "Malay" to "Matahari Terbit", "French" to "Lever du Soleil"),
+        "MashaAllah Goal Done" to mapOf("English" to "MashaAllah! Goal completed.", "Hindi" to "माशाअल्लाह! आपका लक्ष्य पूरा हुआ।", "Urdu" to "ماشاءاللہ! ہدف مکمل ہوا۔", "Arabic" to "ما شاء الله! تم الهدف.", "Bengali" to "মাশাআল্লাহ! লক্ষ্য পূরণ হয়েছে।", "Indonesian" to "MasyaAllah! Target tercapai.", "Turkish" to "Maşallah! Hedef tamamlandı.", "Malay" to "MasyaAllah! Sasaran tercapai.", "French" to "MachaAllah! Objectif atteint."),
+"Back" to mapOf("English" to "Back", "Hindi" to "वापस", "Urdu" to "واپس", "Arabic" to "رجوع", "Bengali" to "ফিরে যান", "Indonesian" to "Kembali", "Turkish" to "Geri", "Malay" to "Kembali", "French" to "Retour"),
+"Page Quran" to mapOf("English" to "Page Quran", "Hindi" to "पेज वाला कुरआन", "Urdu" to "صفحہ والا قرآن", "Arabic" to "قرآن الصفحات", "Bengali" to "পেজ কুরআন", "Indonesian" to "Al-Qur'an Halaman", "Turkish" to "Sayfa Kur'an", "Malay" to "Al-Quran Halaman", "French" to "Coran par Page"),
+"Text Quran" to mapOf("English" to "Text Quran", "Hindi" to "टेक्स्ट वाला कुरआन", "Urdu" to "ٹیکسٹ والا قرآن", "Arabic" to "قرآن النص", "Bengali" to "টেক্সট কুরআন", "Indonesian" to "Al-Qur'an Teks", "Turkish" to "Metin Kur'an", "Malay" to "Al-Quran Teks", "French" to "Coran Texte"),
+"Read Quran" to mapOf("English" to "Read Quran", "Hindi" to "कुरआन पढ़ें", "Urdu" to "قرآن پڑھیں", "Arabic" to "اقرأ القرآن", "Bengali" to "কুরআন পড়ুন", "Indonesian" to "Baca Al-Qur'an", "Turkish" to "Kur'an Oku", "Malay" to "Baca Al-Quran", "French" to "Lire Coran"),
+"Read Quran Info" to mapOf("English" to "Choose your method. Page mode or Surah wise.", "Hindi" to "अपनी पसंद का तरीका चुनें।", "Urdu" to "اپنا پسندیدہ طریقہ منتخب کریں۔", "Arabic" to "اختر طريقتك المفضلة.", "Bengali" to "আপনার পছন্দের পদ্ধতি বেছে নিন।", "Indonesian" to "Pilih cara favoritmu.", "Turkish" to "Tercih ettiğin yöntemi seç.", "Malay" to "Pilih cara kegemaran anda.", "French" to "Choisissez votre méthode."),
+"Sehri Iftar Info" to mapOf("English" to "Sehri ends before Fajr, Iftar at Maghrib. Confirm with local masjid.", "Hindi" to "सेहरी फ़ज्र से पहले, इफ्तार मग़रिब पर। मस्जिद से पुष्टि करें।", "Urdu" to "سحری فجر سے پہلے، افطار مغرب پر۔ مسجد سے تصدیق کریں۔", "Arabic" to "السحور قبل الفجر والإفطار عند المغرب.", "Bengali" to "সেহরি ফজরের আগে, ইফতার মাগরিবে।", "Indonesian" to "Sahur sebelum Subuh, Buka saat Maghrib.", "Turkish" to "Sahur imsaktan önce, iftar akşamda.", "Malay" to "Sahur sebelum Subuh, Berbuka waktu Maghrib.", "French" to "Suhur avant Fajr, Iftar au Maghrib."),
+"Niyyat" to mapOf("English" to "Niyyat of Roza", "Hindi" to "रोज़े की नीयत", "Urdu" to "روزے کی نیت", "Arabic" to "نية الصوم", "Bengali" to "রোজার নিয়ত", "Indonesian" to "Niat Puasa", "Turkish" to "Oruç Niyeti", "Malay" to "Niat Puasa", "French" to "Intention du Jeûne"),
+"Niyyat Info" to mapOf("English" to "Niyyat is intention of heart.", "Hindi" to "नीयत दिल के इरादे का नाम है।", "Urdu" to "نیت دل کے ارادے کا نام ہے۔", "Arabic" to "النية محلها القلب.", "Bengali" to "নিয়ত হল মনের ইচ্ছা।", "Indonesian" to "Niat adalah niat di hati.", "Turkish" to "Niyet kalbin niyetidir.", "Malay" to "Niat adalah niat di hati.", "French" to "L'intention est dans le cœur."),
+"Iftar Dua" to mapOf("English" to "Iftar Dua", "Hindi" to "इफ्तार की दुआ", "Urdu" to "افطار کی دعا", "Arabic" to "دعاء الإفطار", "Bengali" to "ইফতারের দোয়া", "Indonesian" to "Doa Buka Puasa", "Turkish" to "İftar Duası", "Malay" to "Doa Berbuka", "French" to "Dua d'Iftar"),
+"Choose City" to mapOf("English" to "Choose correct city below", "Hindi" to "नीचे से सही शहर चुनो", "Urdu" to "نیچے سے صحیح شہر چنیں", "Arabic" to "اختر المدينة الصحيحة", "Bengali" to "নিচে থেকে সঠিক শহর বেছে নিন", "Indonesian" to "Pilih kota yang benar di bawah", "Turkish" to "Aşağıdan doğru şehri seç", "Malay" to "Pilih bandar yang betul", "French" to "Choisir la bonne ville"),
+"City Not Found" to mapOf("English" to "City not found", "Hindi" to "शहर नहीं मिला", "Urdu" to "شہر نہیں ملا", "Arabic" to "المدينة غير موجودة", "Bengali" to "শহর পাওয়া যায়নি", "Indonesian" to "Kota tidak ditemukan", "Turkish" to "Şehir bulunamadı", "Malay" to "Bandar tidak ditemui", "French" to "Ville introuvable"),
+"Enter City Name" to mapOf("English" to "Enter city name first", "Hindi" to "पहले शहर का नाम लिखें", "Urdu" to "پہلے شہر کا نام لکھیں", "Arabic" to "أدخل اسم المدينة أولا", "Bengali" to "আগে শহরের নাম লিখুন", "Indonesian" to "Masukkan nama kota dulu", "Turkish" to "Önce şehir adını yaz", "Malay" to "Masukkan nama bandar dulu", "French" to "Entrez le nom de la ville"),
+"Enter Valid Lat Lon" to mapOf("English" to "Enter valid Latitude/Longitude", "Hindi" to "सही Latitude/Longitude दर्ज करें", "Urdu" to "درست عرض و طول درج کریں", "Arabic" to "أدخل خطوطا صحيحة", "Bengali" to "সঠিক অক্ষাংশ/দ্রাঘিমা দিন", "Indonesian" to "Masukkan Lat/Lon yang valid", "Turkish" to "Geçerli Enlem/Boylam gir", "Malay" to "Masukkan Lat/Lon yang sah", "French" to "Entrez Lat/Lon valide"),
+"City Search Error" to mapOf("English" to "Error in searching city", "Hindi" to "शहर खोजने में समस्या हुई", "Urdu" to "شہر تلاش میں مسئلہ ہوا", "Arabic" to "خطأ في البحث", "Bengali" to "শহর খুঁজতে সমস্যা হয়েছে", "Indonesian" to "Error mencari kota", "Turkish" to "Şehir aramada hata", "Malay" to "Ralat mencari bandar", "French" to "Erreur de recherche"),
     )
     return translations[key]?.get(language) ?: key
 }
-
 
 class MainActivity : ComponentActivity() {
      override fun onCreate(savedInstanceState: Bundle?) {
@@ -505,28 +394,27 @@ val qibla = if (validLocation) {
                 Image(painter = painterResource(currentBackground), contentDescription = "Islamic background", modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                 Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     when (page) {
-                       "Home" -> {
+            "Home" -> {
+    // 1. TOP WALA CARD - Assalamu Alaikum + Location
     Card(
         colors = CardDefaults.cardColors(containerColor = Color(0xCC0B3D2E), contentColor = Color.White),
         border = BorderStroke(1.dp, Color(0xFFD4AF37)),
         modifier = Modifier.fillMaxWidth()
     ) {
-      Column(Modifier.fillMaxWidth().padding(16.dp)) {
-    Text(
-        translateText("Assalamu Alaikum", selectedLanguage),
-        style = MaterialTheme.typography.headlineSmall,
-        fontWeight = FontWeight.Bold,
-        color = Color.White
-    )
-
-    Spacer(modifier = Modifier.height(4.dp))
-
-    Text(
-        "📍 ${translateText("Location", selectedLanguage)}: $city",
-        style = MaterialTheme.typography.titleMedium,
-        fontWeight = FontWeight.SemiBold,
-        color = Color(0xFFD4AF37)
-    )
+        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+            Text(
+                translateText("Assalamu Alaikum", selectedLanguage),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = Color.White
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+                "📍 ${translateText("Location", selectedLanguage)}: $city",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = Color(0xFFD4AF37)
+            )
             Text(
                 SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.getDefault()).format(Date()),
                 style = MaterialTheme.typography.bodyMedium,
@@ -534,343 +422,204 @@ val qibla = if (validLocation) {
             )
         }
     }
-                            Card(colors = CardDefaults.cardColors(containerColor = Color(0xCC0B3D2E), contentColor = Color.White), border = BorderStroke(1.dp, Color(0xFFD4AF37))) {
-                                Column(Modifier.fillMaxWidth().padding(16.dp)) {
-                                    Text("नमाज़ के समय", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                                    Text("स्थान: $city")
-                                    // FIX 2: Yahan daal diya - ab sahi jagah hai
-                                    Text(text = if (manual) "नमाज़ का समय: Manual" else "नमाज़ का समय: Automatic", color = if (manual) Color.Red else Color.Green)
-                                    if (prayerRows.isEmpty()) { Text("समय निकालने के लिए More में स्थान जाँचें।") } else { prayerRows.forEach { PrayerRow(it.first, it.second.ifBlank { "सेट करें" }, selectedLanguage) } }
-                                    Spacer(modifier = Modifier.height(8.dp))
-Text("🕌 Jamaat ka Time", fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
-if (jamaatManual) {
-    listOf("फ़ज्र" to jamaatFajr, "ज़ुहर" to jamaatDhuhr, "अस्र" to jamaatAsr, "मग़रिब" to jamaatMaghrib, "ईशा" to jamaatIsha).forEach { row ->
-        Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text("${row.first} Jamaat", color = Color.White)
-            Text(row.second.ifBlank { "सेट करें" }, fontWeight = FontWeight.Bold, color = Color.White)
-        }
-    }
-} else {
-    prayerRows.forEach { row ->
-        val gap = when(row.first) { "फ़ज्र" -> 20; "ज़ुहर" -> 15; "अस्र" -> 15; "मग़रिब" -> 5; "ईशा" -> 15; else -> 0 }
-        if (gap > 0 && row.second.isNotBlank()) {
-            Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("${row.first} Jamaat", color = Color.White)
-                Text(addMinutes(row.second, gap), fontWeight = FontWeight.Bold, color = Color.White)
+
+    // 2. PRAYER TIMES CARD
+    Card(colors = CardDefaults.cardColors(containerColor = Color(0xCC0B3D2E), contentColor = Color.White), border = BorderStroke(1.dp, Color(0xFFD4AF37))) {
+        Column(Modifier.fillMaxWidth().padding(16.dp)) {
+            Text(translateText("Prayer Times", selectedLanguage), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+            Text("${translateText("Location", selectedLanguage)}: $city")
+            Text(
+                text = if (manual) "${translateText("Prayer Times", selectedLanguage)}: ${translateText("Manual", selectedLanguage)}" else "${translateText("Prayer Times", selectedLanguage)}: ${translateText("Automatic", selectedLanguage)}",
+                color = if (manual) Color.Red else Color.Green
+            )
+
+            if (prayerRows.isEmpty()) {
+                Text(translateText("Check Location", selectedLanguage))
+            } else {
+                prayerRows.forEach { PrayerRow(it.first, it.second.ifBlank { translateText("Set Time", selectedLanguage) }, selectedLanguage) }
             }
-        }
-    }
-}
-// Ishraq Time
-Row(
-    Modifier.fillMaxWidth().padding(vertical = 4.dp),
-    horizontalArrangement = Arrangement.SpaceBetween
-) {
-    Text(
-        "🌅 ${translateText("Ishraq", selectedLanguage)}",
-        color = Color.White
-    )
-    Text(
-        ishraq,
-        fontWeight = FontWeight.Bold,
-        color = Color(0xFFD4AF37)
-    )
-}
 
-// Tahajjud Time
-Row(
-    Modifier.fillMaxWidth().padding(vertical = 4.dp),
-    horizontalArrangement = Arrangement.SpaceBetween
-) {
-    Text(
-        "🌙 ${translateText("Tahajjud", selectedLanguage)}",
-        color = Color.White
-    )
-    Text(
-        tahajjud,
-        fontWeight = FontWeight.Bold,
-        color = Color(0xFFD4AF37)
-    )
-}
+            Spacer(modifier = Modifier.height(8.dp))
 
-Button(onClick = {
-    jamaatManual = !jamaatManual
-    prefs.edit().putBoolean("jamaat_manual", jamaatManual).apply()
-}, modifier = Modifier.fillMaxWidth()) {
-    Text(if (jamaatManual) "Jamaat: Manual se Auto pe jao" else "Jamaat: Manual Time Likho")
-}
-if (jamaatManual) {
-    TimeField("Fajr Jamaat", jamaatFajr) { jamaatFajr = it }
-    TimeField("Zuhar Jamaat", jamaatDhuhr) { jamaatDhuhr = it }
-    TimeField("Asr Jamaat", jamaatAsr) { jamaatAsr = it }
-    TimeField("Maghrib Jamaat", jamaatMaghrib) { jamaatMaghrib = it }
-    TimeField("Isha Jamaat", jamaatIsha) { jamaatIsha = it }
-    Button(onClick = {
-        prefs.edit().putString("jamaat_fajr", jamaatFajr).putString("jamaat_dhuhr", jamaatDhuhr).putString("jamaat_asr", jamaatAsr).putString("jamaat_maghrib", jamaatMaghrib).putString("jamaat_isha", jamaatIsha).apply()
-        gpsMessage = "✅ Jamaat Time Save ho gaya"
-    }, modifier = Modifier.fillMaxWidth()) { Text("💾 Jamaat Time Save Karo") }
-}
-                               HorizontalDivider()
-
-Text(
-    "${translateText("Next Prayer", selectedLanguage)}: $nextPrayer",
-    fontWeight = FontWeight.Bold,
-    color = Color(0xFFD4AF37)
-)
-
-// FIX: Kal ki Fajr ke liye bhi countdown dikhega
-val nextRowForCountdown = when {
-    nextPrayer.contains("फ़ज्र") ->
-        prayerRows.firstOrNull { it.first == "फ़ज्र" }
-
-    nextPrayer.contains("ज़ुहर") ->
-        prayerRows.firstOrNull { it.first == "ज़ुहर" }
-
-    nextPrayer.contains("अस्र") ->
-        prayerRows.firstOrNull { it.first == "अस्र" }
-
-    nextPrayer.contains("मग़रिब") ->
-        prayerRows.firstOrNull { it.first == "मग़रिब" }
-
-    nextPrayer.contains("ईशा") ->
-        prayerRows.firstOrNull { it.first == "ईशा" }
-
-    else ->
-        prayerRows.firstOrNull { it.first == "फ़ज्र" }
-}
-
-if (nextRowForCountdown != null &&
-    nextRowForCountdown.second.isNotBlank()
-) {
-    Spacer(modifier = Modifier.height(8.dp))
-
-    PrayerCountdown(
-        prayerName = nextRowForCountdown.first,
-        prayerTime = nextRowForCountdown.second
-    )
-}
-
-Text(
-    if (manual)
-        "${translateText("Manual", selectedLanguage)} समय चालू है।"
-    else
-        "${translateText("Automatic", selectedLanguage)} समय",
-    color = Color.Gray
-)
-
-Text(
-    "• स्थानीय मस्जिद के कैलेंडर से मिलान करें।",
-    style = MaterialTheme.typography.bodySmall
-)
-                                }
-                            }
-                            Card(modifier = Modifier.fillMaxWidth()) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Column {
-           Text(
-    "🔔 ${translateText("Notifications", selectedLanguage)}",
-    fontWeight = FontWeight.Bold
-)
-
-Text(
-    if (notificationsEnabled)
-        translateText("Notification ON", selectedLanguage)
-    else
-        translateText("Notification OFF", selectedLanguage),
-    style = MaterialTheme.typography.bodySmall
-)
-        }
-        Switch(
-            checked = notificationsEnabled,
-            onCheckedChange = {
-                notificationsEnabled = it
-                prefs.edit().putBoolean("notifications_enabled", it).apply()
-                gpsMessage = if (it) "✅ Notification ON ho gaya" else "🔕 Notification OFF ho gaya"
-                if (!it) {
-                    listOf("फ़ज्र","ज़ुहर","अस्र","मग़रिब","ईशा").forEach { name -> PrayerReminderScheduler.cancel(context, name) }
+            // JAMAAT TIME - Ab 9 bhasha me
+            Text("🕌 ${translateText("Jamaat Time", selectedLanguage)}", fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
+            if (jamaatManual) {
+                listOf("फ़ज्र" to jamaatFajr, "ज़ुहर" to jamaatDhuhr, "अस्र" to jamaatAsr, "मग़रिब" to jamaatMaghrib, "ईशा" to jamaatIsha).forEach { row ->
+                    Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                        Text("${translateText(row.first, selectedLanguage)} ${translateText("Jamaat Time", selectedLanguage)}", color = Color.White)
+                        Text(row.second.ifBlank { translateText("Set Time", selectedLanguage) }, fontWeight = FontWeight.Bold, color = Color.White)
+                    }
                 }
-            }
-        )
-    }
-}
-                            Button(onClick = { if (android.os.Build.VERSION.SDK_INT >= 33) { notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) } else { gpsMessage = "Notification अनुमति की जरूरत नहीं" } }, modifier = Modifier.fillMaxWidth()) { Text("नमाज़ Notification चालू करें") }
-                            Button(onClick = { try { showPrayerNotification(context, "टेस्ट"); gpsMessage = "Test Notification भेज दिया गया ✅" } catch (e: SecurityException) { gpsMessage = "पहले Notification अनुमति चालू करें" } }, modifier = Modifier.fillMaxWidth()) { Text("Test Notification भेजें") }
-                            InfoCard("इशराक", "अनुमानित समय: $ishraq\nसूर्योदय के बाद मकरूह समय समाप्त होने पर पढ़ें। स्थानीय समय की पुष्टि करें।")
-                           InfoCard(
-    "तहज्जुद",
-    "तहज्जुद का समय: $tahajjud\nतहज्जुद ईशा के बाद से फ़ज्र से पहले तक पढ़ी जा सकती है।"
-)
-
-Button(
-    onClick = {
-        tahajjudManual = !tahajjudManual
-        prefs.edit()
-            .putBoolean("tahajjud_manual", tahajjudManual)
-            .apply()
-    },
-    modifier = Modifier.fillMaxWidth()
-) {
-    Text(
-        if (tahajjudManual)
-            "Automatic समय पर लौटें"
-        else
-            "Manual Tahajjud समय सेट करें"
-    )
-}
-
-if (tahajjudManual) {
-    TimeField(
-        "Manual Tahajjud समय",
-        manualTahajjud
-    ) {
-        manualTahajjud = it
-    }
-
-    Button(
-        onClick = {
-            prefs.edit()
-                .putString("manual_tahajjud", manualTahajjud)
-                .putBoolean("tahajjud_manual", true)
-                .apply()
-
-            gpsMessage = "Tahajjud समय सेव हो गया ✅"
-        },
-        modifier = Modifier.fillMaxWidth()
-    ) {
-        Text("Tahajjud समय सेव करें")
-    }
-}
-                            Button(onClick = { manual = !manual; onSaveManual(manual, listOf(manualFajr, manualDhuhr, manualAsr, manualMaghrib, manualIsha)) }, modifier = Modifier.fillMaxWidth()) { Text(if (manual) "ऑटोमैटिक गणना पर लौटें" else "मैनुअल नमाज़ समय दर्ज करें") }
-                            if (manual) {
-                                TimeField("फ़ज्र", manualFajr) { manualFajr = it }; TimeField("ज़ुहर", manualDhuhr) { manualDhuhr = it }; TimeField("अस्र", manualAsr) { manualAsr = it }; TimeField("मग़रिब", manualMaghrib) { manualMaghrib = it }; TimeField("ईशा", manualIsha) { manualIsha = it }
-                                Button(onClick = { onSaveManual(true, listOf(manualFajr, manualDhuhr, manualAsr, manualMaghrib, manualIsha)) }, modifier = Modifier.fillMaxWidth()) { Text("मैनुअल समय सेव करें") }
-                            }
+            } else {
+                prayerRows.forEach { row ->
+                    val gap = when(row.first) { "फ़ज्र" -> 20; "ज़ुहर" -> 15; "अस्र" -> 15; "मग़रिब" -> 5; "ईशा" -> 15; else -> 0 }
+                    if (gap > 0 && row.second.isNotBlank()) {
+                        Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                            Text("${translateText(row.first, selectedLanguage)} ${translateText("Jamaat Time", selectedLanguage)}", color = Color.White)
+                            Text(addMinutes(row.second, gap), fontWeight = FontWeight.Bold, color = Color.White)
                         }
-                     "Quran" -> {
-    QuranTwoModes()
-}
-
-"Tasbih" -> {
-    Text("डिजिटल तस्बीह", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    Card {
-        Column(
-            Modifier.fillMaxWidth().padding(20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Text("$count", style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Bold)
-            Text("लक्ष्य: $goal")
-
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf(33, 99, 100).forEach { n ->
-                    OutlinedButton(onClick = { goal = n }) {
-                        Text("$n")
                     }
                 }
             }
 
-            Button(
-                onClick = { count++; onSaveCount(count) },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("तस्बीह गिनें")
+            // ISHRAQ
+            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("🌅 ${translateText("Ishraq", selectedLanguage)}", color = Color.White)
+                Text(ishraq, fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
+            }
+            // TAHAJJUD
+            Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                Text("🌙 ${translateText("Tahajjud", selectedLanguage)}", color = Color.White)
+                Text(tahajjud, fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
             }
 
-            OutlinedButton(
-                onClick = { count = 0; onSaveCount(0) },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("रीसेट")
+            Button(onClick = {
+                jamaatManual = !jamaatManual
+                prefs.edit().putBoolean("jamaat_manual", jamaatManual).apply()
+            }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (jamaatManual) "${translateText("Jamaat Time", selectedLanguage)}: ${translateText("Automatic", selectedLanguage)}" else "${translateText("Jamaat Time", selectedLanguage)}: ${translateText("Manual", selectedLanguage)}")
+            }
+            if (jamaatManual) {
+                TimeField("${translateText("Fajr", selectedLanguage)} ${translateText("Jamaat Time", selectedLanguage)}", jamaatFajr) { jamaatFajr = it }
+                TimeField("${translateText("Dhuhr", selectedLanguage)} ${translateText("Jamaat Time", selectedLanguage)}", jamaatDhuhr) { jamaatDhuhr = it }
+                TimeField("${translateText("Asr", selectedLanguage)} ${translateText("Jamaat Time", selectedLanguage)}", jamaatAsr) { jamaatAsr = it }
+                TimeField("${translateText("Maghrib", selectedLanguage)} ${translateText("Jamaat Time", selectedLanguage)}", jamaatMaghrib) { jamaatMaghrib = it }
+                TimeField("${translateText("Isha", selectedLanguage)} ${translateText("Jamaat Time", selectedLanguage)}", jamaatIsha) { jamaatIsha = it }
+                Button(onClick = {
+                    prefs.edit().putString("jamaat_fajr", jamaatFajr).putString("jamaat_dhuhr", jamaatDhuhr).putString("jamaat_asr", jamaatAsr).putString("jamaat_maghrib", jamaatMaghrib).putString("jamaat_isha", jamaatIsha).apply()
+                    gpsMessage = "✅ ${translateText("Jamaat Time", selectedLanguage)} ${translateText("Save", selectedLanguage)}"
+                }, modifier = Modifier.fillMaxWidth()) { Text("💾 ${translateText("Jamaat Time", selectedLanguage)} ${translateText("Save", selectedLanguage)}") }
             }
 
-            if (count >= goal) {
-                Text(
-                    "माशाअल्लाह! आपका लक्ष्य पूरा हुआ।",
-                    color = Color(0xFF176B50),
-                    fontWeight = FontWeight.Bold
-                )
+            HorizontalDivider()
+            Text("${translateText("Next Prayer", selectedLanguage)}: ${translateText(nextPrayer, selectedLanguage)}", fontWeight = FontWeight.Bold, color = Color(0xFFD4AF37))
+
+            val nextRowForCountdown = when {
+                nextPrayer.contains("फ़ज्र") -> prayerRows.firstOrNull { it.first == "फ़ज्र" }
+                nextPrayer.contains("ज़ुहर") -> prayerRows.firstOrNull { it.first == "ज़ुहर" }
+                nextPrayer.contains("अस्र") -> prayerRows.firstOrNull { it.first == "अस्र" }
+                nextPrayer.contains("मग़रिब") -> prayerRows.firstOrNull { it.first == "मग़रिब" }
+                nextPrayer.contains("ईशा") -> prayerRows.firstOrNull { it.first == "ईशा" }
+                else -> prayerRows.firstOrNull { it.first == "फ़ज्र" }
             }
+            if (nextRowForCountdown != null && nextRowForCountdown.second.isNotBlank()) {
+                Spacer(modifier = Modifier.height(8.dp))
+                PrayerCountdown(prayerName = translateText(nextRowForCountdown.first, selectedLanguage), prayerTime = nextRowForCountdown.second)
+            }
+            Text(if (manual) translateText("Manual", selectedLanguage) else translateText("Automatic", selectedLanguage), color = Color.Gray)
+        }
+    }
+
+    // 3. NOTIFICATION CARD
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Column {
+                Text("🔔 ${translateText("Notifications", selectedLanguage)}", fontWeight = FontWeight.Bold)
+                Text(if (notificationsEnabled) translateText("Notification ON", selectedLanguage) else translateText("Notification OFF", selectedLanguage), style = MaterialTheme.typography.bodySmall)
+            }
+            Switch(checked = notificationsEnabled, onCheckedChange = {
+                notificationsEnabled = it
+                prefs.edit().putBoolean("notifications_enabled", it).apply()
+                if (!it) { listOf("फ़ज्र","ज़ुहर","अस्र","मग़रिब","ईशा").forEach { name -> PrayerReminderScheduler.cancel(context, name) } }
+            })
+        }
+    }
+    Button(onClick = { if (android.os.Build.VERSION.SDK_INT >= 33) { notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) } }, modifier = Modifier.fillMaxWidth()) { Text(translateText("Turn On Prayer Notification", selectedLanguage)) }
+    Button(onClick = { try { showPrayerNotification(context, "Test"); gpsMessage = "✅" } catch (e: SecurityException) { } }, modifier = Modifier.fillMaxWidth()) { Text(translateText("Send Test Notification", selectedLanguage)) }
+
+    InfoCard(translateText("Ishraq", selectedLanguage), ishraq)
+    InfoCard(translateText("Tahajjud", selectedLanguage), tahajjud)
+
+    Button(onClick = { tahajjudManual = !tahajjudManual; prefs.edit().putBoolean("tahajjud_manual", tahajjudManual).apply() }, modifier = Modifier.fillMaxWidth()) {
+        Text(if (tahajjudManual) "${translateText("Tahajjud", selectedLanguage)}: ${translateText("Automatic", selectedLanguage)}" else "${translateText("Tahajjud", selectedLanguage)}: ${translateText("Manual", selectedLanguage)}")
+    }
+    if (tahajjudManual) {
+        TimeField("${translateText("Tahajjud", selectedLanguage)}", manualTahajjud) { manualTahajjud = it }
+        Button(onClick = { prefs.edit().putString("manual_tahajjud", manualTahajjud).putBoolean("tahajjud_manual", true).apply() }, modifier = Modifier.fillMaxWidth()) { Text("${translateText("Tahajjud", selectedLanguage)} ${translateText("Save", selectedLanguage)}") }
+    }
+
+    Button(onClick = { manual = !manual; onSaveManual(manual, listOf(manualFajr, manualDhuhr, manualAsr, manualMaghrib, manualIsha)) }, modifier = Modifier.fillMaxWidth()) {
+        Text(if (manual) "${translateText("Prayer Times", selectedLanguage)}: ${translateText("Automatic", selectedLanguage)}" else "${translateText("Prayer Times", selectedLanguage)}: ${translateText("Manual", selectedLanguage)}")
+    }
+    if (manual) {
+        TimeField(translateText("Fajr", selectedLanguage), manualFajr) { manualFajr = it }
+        TimeField(translateText("Dhuhr", selectedLanguage), manualDhuhr) { manualDhuhr = it }
+        TimeField(translateText("Asr", selectedLanguage), manualAsr) { manualAsr = it }
+        TimeField(translateText("Maghrib", selectedLanguage), manualMaghrib) { manualMaghrib = it }
+        TimeField(translateText("Isha", selectedLanguage), manualIsha) { manualIsha = it }
+        Button(onClick = { onSaveManual(true, listOf(manualFajr, manualDhuhr, manualAsr, manualMaghrib, manualIsha)) }, modifier = Modifier.fillMaxWidth()) { Text("${translateText("Prayer Times", selectedLanguage)} ${translateText("Save", selectedLanguage)}") }
+    }
+}
+
+"Tasbih" -> {
+    Text(translateText("Digital Tasbih", selectedLanguage), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+    Card {
+        Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("$count", style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Bold)
+            Text("${translateText("Goal", selectedLanguage)}: $goal")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(33, 99, 100).forEach { n -> OutlinedButton(onClick = { goal = n }) { Text("$n") } }
+            }
+            Button(onClick = { count++; onSaveCount(count) }, modifier = Modifier.fillMaxWidth()) { Text(translateText("Count Tasbih", selectedLanguage)) }
+            OutlinedButton(onClick = { count = 0; onSaveCount(0) }, modifier = Modifier.fillMaxWidth()) { Text(translateText("Reset", selectedLanguage)) }
+            if (count >= goal) { Text(translateText("MashaAllah Goal Done", selectedLanguage), color = Color(0xFF176B50), fontWeight = FontWeight.Bold) }
         }
     }
 }
                        
                         "Ramadan" -> {
-                            Text("रमज़ान मुबारक", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                            RamadanTimeSettings()
-                            RamadanCountdown()
-                            RamadanTimetable()
-                            InfoCard("सेहरी और इफ्तार", "सेहरी का आख़िरी समय फ़ज्र से पहले और इफ्तार का समय मग़रिब पर होता है। स्थानीय मस्जिद के समय से पुष्टि करें।")
-                            InfoCard("रोज़े की नीयत", "नीयत दिल के इरादे का नाम है। अलग अरबी वाक्य पढ़ना अनिवार्य नहीं।")
-                            InfoCard("इफ्तार की दुआ", "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ")
-                        }
-                        else -> {
-                            Text("सेटिंग और अन्य सुविधाएँ", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                            OutlinedTextField(value = citySearchQuery, onValueChange = { citySearchQuery = it }, label = { Text("शहर खोजें — Search worldwide", color = Color.White) }, placeholder = { Text("Dubai, London, Makkah, Delhi...", color = Color.LightGray) }, modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedLabelColor = Color.White, unfocusedLabelColor = Color.White, focusedPlaceholderColor = Color.LightGray, unfocusedPlaceholderColor = Color.LightGray, focusedBorderColor = Color.White, unfocusedBorderColor = Color.LightGray, cursorColor = Color.White))
-                           Button(onClick = {
-    if (citySearchQuery.isNotBlank()) {
-        try {
-            val geocoder = Geocoder(context, Locale.getDefault())
-            val results = geocoder.getFromLocationName(citySearchQuery, 5)
-            if (!results.isNullOrEmpty()) {
-                cityResults = results
-                gpsMessage = "Neeche se sahi shehar chuno 👇"
-            } else { gpsMessage = "शहर नहीं मिला, नाम जाँचें" }
-        } catch (e: Exception) { gpsMessage = "शहर खोजने में समस्या हुई" }
-    } else { gpsMessage = "पहले शहर और देश का नाम लिखें" }
-}, modifier = Modifier.fillMaxWidth()) { Text("🌍 शहर खोजें") }
+    Text("${translateText("Ramadan", selectedLanguage)} Mubarak", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+    RamadanTimeSettings(selectedLanguage)
+    RamadanCountdown(selectedLanguage)
+    RamadanTimetable(selectedLanguage)
+    InfoCard("${translateText("Sehri", selectedLanguage)} & ${translateText("Iftar", selectedLanguage)}", translateText("Sehri Iftar Info", selectedLanguage))
+    InfoCard(translateText("Niyyat", selectedLanguage), translateText("Niyyat Info", selectedLanguage))
+    InfoCard(translateText("Iftar Dua", selectedLanguage), "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ")
+}
+                       else -> {
+    Text(translateText("Settings", selectedLanguage), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+    OutlinedTextField(value = citySearchQuery, onValueChange = { citySearchQuery = it }, label = { Text(translateText("Search City", selectedLanguage), color = Color.White) }, placeholder = { Text("Dubai, London, Makkah, Delhi...", color = Color.LightGray) }, modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedLabelColor = Color.White, unfocusedLabelColor = Color.White, focusedPlaceholderColor = Color.LightGray, unfocusedPlaceholderColor = Color.LightGray, focusedBorderColor = Color.White, unfocusedBorderColor = Color.LightGray, cursorColor = Color.White))
 
-// Neeche list aayegi - sahi wala chuno
-cityResults.forEach { result ->
-    val name = result.locality ?: result.subAdminArea ?: result.featureName ?: citySearchQuery
-    val state = result.adminArea ?: ""
-    val country = result.countryName ?: ""
-    val fullName = "$name, $state, $country"
     Button(onClick = {
-        latText = result.latitude.toString()
-        lonText = result.longitude.toString()
-        city = fullName
-        onSaveSettings(city, latText, lonText)
-        gpsMessage = "✅ स्थान मिला: $fullName"
-        cityResults = emptyList()
-    }, modifier = Modifier.fillMaxWidth()) {
-        Text(fullName)
-    }
-}
-                            Text("Calculation method", color = Color.White, fontWeight = FontWeight.Bold)
-                            DropdownChoice(method, listOf("MUSLIM_WORLD_LEAGUE", "EGYPTIAN", "KARACHI", "UMM_AL_QURA", "DUBAI", "QATAR", "KUWAIT", "SINGAPORE", "NORTH_AMERICA")) { method = it; prefs.edit().putString("calculation_method", it).apply() }
-                            Text("Asr method", color = Color.White, fontWeight = FontWeight.Bold)
-                            DropdownChoice(madhab, listOf("HANAFI", "SHAFI")) { madhab = it }
-                            Text("Language / भाषा", color = Color.White, fontWeight = FontWeight.Bold)
-                            DropdownChoice(selectedLanguage, supportedLanguages) { selectedLanguage = it; prefs.edit().putString("app_language", it).apply() }
-                            Button(onClick = {
-                                val fineGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                                val coarseGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                                if (fineGranted || coarseGranted) { getGpsLocation() } else { locationPermissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) }
-                            }, modifier = Modifier.fillMaxWidth()) { Text("📍 ऑटो लोकेशन पहचानें") }
-                            if (gpsMessage.isNotEmpty()) { Text(text = gpsMessage, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center) }
-                            Button(onClick = {
-                                val latitude = latText.toDoubleOrNull(); val longitude = lonText.toDoubleOrNull()
-                                if (city.isNotBlank() && latitude != null && longitude != null && latitude in -90.0..90.0 && longitude in -180.0..180.0) { updateLocation(city, latText, lonText); gpsMessage = "✅ स्थान सफलतापूर्वक सेव हुआ: $city" } else { gpsMessage = "❌ शहर और सही Latitude/Longitude दर्ज करें" }
-                            }, modifier = Modifier.fillMaxWidth()) { Text("💾 स्थान सेव करें") }
-                           InfoCard(
-    "क़िबला दिशा",
-    qibla?.let {
-        "काबा की दिशा: ${"%.1f".format(it)}° उत्तर से clockwise"
-    } ?: "सही coordinates दर्ज करें।"
-)
+        if (citySearchQuery.isNotBlank()) {
+            try {
+                val geocoder = Geocoder(context, Locale.getDefault())
+                val results = geocoder.getFromLocationName(citySearchQuery, 5)
+                if (!results.isNullOrEmpty()) { cityResults = results; gpsMessage = "👇 ${translateText("Choose City", selectedLanguage)}" } else { gpsMessage = translateText("City Not Found", selectedLanguage) }
+            } catch (e: Exception) { gpsMessage = translateText("City Search Error", selectedLanguage) }
+        } else { gpsMessage = translateText("Enter City Name", selectedLanguage) }
+    }, modifier = Modifier.fillMaxWidth()) { Text("🌍 ${translateText("Search City", selectedLanguage)}") }
 
-if (qibla != null) {
-    QiblaCompass(
-        qiblaBearing = qibla.toFloat()
-    )
-}
-        HijriCalendarCard()
-                            InfoCard("भाषा", "हिंदी • اردو • العربية • English — अन्य भाषाओं का पूरा अनुवाद अभी जोड़ना बाकी है।")
-                        }
-                    }
+    cityResults.forEach { result ->
+        val name = result.locality ?: result.subAdminArea ?: result.featureName ?: citySearchQuery
+        val fullName = "$name, ${result.adminArea ?: ""}, ${result.countryName ?: ""}"
+        Button(onClick = { latText = result.latitude.toString(); lonText = result.longitude.toString(); city = fullName; onSaveSettings(city, latText, lonText); gpsMessage = "✅ $fullName"; cityResults = emptyList() }, modifier = Modifier.fillMaxWidth()) { Text(fullName) }
+    }
+
+    Text(translateText("Calculation method", selectedLanguage), color = Color.White, fontWeight = FontWeight.Bold)
+    DropdownChoice(method, listOf("MUSLIM_WORLD_LEAGUE", "EGYPTIAN", "KARACHI", "UMM_AL_QURA", "DUBAI", "QATAR", "KUWAIT", "SINGAPORE", "NORTH_AMERICA")) { method = it; prefs.edit().putString("calculation_method", it).apply() }
+    Text(translateText("Asr method", selectedLanguage), color = Color.White, fontWeight = FontWeight.Bold)
+    DropdownChoice(madhab, listOf("HANAFI", "SHAFI")) { madhab = it; prefs.edit().putString("madhab", it).apply() }
+    Text(translateText("Language", selectedLanguage), color = Color.White, fontWeight = FontWeight.Bold)
+    DropdownChoice(selectedLanguage, supportedLanguages) { selectedLanguage = it; prefs.edit().putString("app_language", it).apply() }
+
+    Button(onClick = {
+        val fineGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        val coarseGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+        if (fineGranted || coarseGranted) { getGpsLocation() } else { locationPermissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) }
+    }, modifier = Modifier.fillMaxWidth()) { Text("📍 ${translateText("Auto Location", selectedLanguage)}") }
+
+    if (gpsMessage.isNotEmpty()) { Text(text = gpsMessage, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center) }
+
+    Button(onClick = {
+        val latitude = latText.toDoubleOrNull(); val longitude = lonText.toDoubleOrNull()
+        if (city.isNotBlank() && latitude != null && longitude != null && latitude in -90.0..90.0 && longitude in -180.0..180.0) { updateLocation(city, latText, lonText); gpsMessage = "✅ $city" } else { gpsMessage = "❌ ${translateText("Enter Valid Lat Lon", selectedLanguage)}" }
+    }, modifier = Modifier.fillMaxWidth()) { Text("💾 ${translateText("Save Location", selectedLanguage)}") }
+
+    InfoCard(translateText("Qibla Direction", selectedLanguage), qibla?.let { "${"%.1f".format(it)}°" } ?: translateText("Enter Valid Lat Lon", selectedLanguage))
+    if (qibla != null) { QiblaCompass(qiblaBearing = qibla.toFloat(), selectedLanguage = selectedLanguage) }
+    HijriCalendarCard(selectedLanguage)
+} 
                     Text("Muslim Life • प्रारंभिक संस्करण", style = MaterialTheme.typography.labelSmall)
                 }
             }
@@ -1636,69 +1385,22 @@ fun QuranPageViewer() {
     }
 }
 @Composable
-fun QuranTwoModes() {
-
-    var selectedMode by remember {
-        mutableStateOf("menu")
-    }
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(12.dp)
-    ) {
-
-        if (selectedMode != "menu") {
-            Button(
-                onClick = { selectedMode = "menu" }
-            ) {
-                Text("← वापस")
-            }
-        }
-
+fun QuranTwoModes(selectedLanguage: String = "Hindi") {
+    var selectedMode by remember { mutableStateOf("menu") }
+    Column(Modifier.fillMaxWidth().padding(12.dp)) {
+        if (selectedMode != "menu") { Button(onClick = { selectedMode = "menu" }) { Text("← ${translateText("Back", selectedLanguage)}") } }
         when (selectedMode) {
-
             "menu" -> {
-
-                Text(
-                    "📖 कुरआन शरीफ",
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold
-                )
-
+                Text("📖 ${translateText("Quran", selectedLanguage)}", fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 Spacer(modifier = Modifier.height(16.dp))
-
-                Button(
-                    onClick = { selectedMode = "page" },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("📕 पेज वाला कुरआन")
-                }
-
+                Button(onClick = { selectedMode = "page" }, modifier = Modifier.fillMaxWidth()) { Text("📕 ${translateText("Page Quran", selectedLanguage)}") }
                 Spacer(modifier = Modifier.height(12.dp))
-
-                Button(
-                    onClick = { selectedMode = "text" },
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("📝 टेक्स्ट वाला कुरआन")
-                }
-
+                Button(onClick = { selectedMode = "text" }, modifier = Modifier.fillMaxWidth()) { Text("📝 ${translateText("Text Quran", selectedLanguage)}") }
                 Spacer(modifier = Modifier.height(16.dp))
-
-                InfoCard(
-                    "कुरआन पढ़ें",
-                    "अपनी पसंद का तरीका चुनें। पेज मोड में पेज के अनुसार और टेक्स्ट मोड में सूरह व आयत के अनुसार पढ़ने की सुविधा होगी।"
-                )
+                InfoCard(translateText("Read Quran", selectedLanguage), translateText("Read Quran Info", selectedLanguage))
             }
-
-            "page" -> {
-                QuranPageViewer()
-            }
-
-            "text" -> {
-                QuranTextMode()
-            }
+            "page" -> { QuranPageViewer(selectedLanguage) }
+            "text" -> { QuranTextMode(selectedLanguage) }
         }
     }
 }
