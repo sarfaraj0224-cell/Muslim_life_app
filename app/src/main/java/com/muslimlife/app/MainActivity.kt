@@ -769,6 +769,7 @@ if (tahajjudManual) {
                             Text("रमज़ान मुबारक", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                             RamadanTimeSettings()
                             RamadanCountdown()
+                            RamadanTimetable()
                             InfoCard("सेहरी और इफ्तार", "सेहरी का आख़िरी समय फ़ज्र से पहले और इफ्तार का समय मग़रिब पर होता है। स्थानीय मस्जिद के समय से पुष्टि करें।")
                             InfoCard("रोज़े की नीयत", "नीयत दिल के इरादे का नाम है। अलग अरबी वाक्य पढ़ना अनिवार्य नहीं।")
                             InfoCard("इफ्तार की दुआ", "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ")
@@ -1389,3 +1390,79 @@ data class RamadanDay(
     val sehri: String,
     val iftar: String
 )
+@Composable
+fun RamadanTimetable() {
+
+    val context = androidx.compose.ui.platform.LocalContext.current
+
+    val prefs = remember {
+        context.getSharedPreferences("muslim_life", Context.MODE_PRIVATE)
+    }
+
+    val defaultSehri = prefs.getString("sehri_time", "04:30 AM") ?: "04:30 AM"
+    val defaultIftar = prefs.getString("iftar_time", "06:30 PM") ?: "06:30 PM"
+
+    val timetable = remember {
+        androidx.compose.runtime.mutableStateListOf<RamadanDay>().apply {
+            for (day in 1..30) {
+                add(
+                    RamadanDay(
+                        day = day,
+                        sehri = prefs.getString("ramadan_sehri_$day", defaultSehri) ?: defaultSehri,
+                        iftar = prefs.getString("ramadan_iftar_$day", defaultIftar) ?: defaultIftar
+                    )
+                )
+            }
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+    ) {
+        Text(
+            "📅 रमज़ान 30 दिन का टाइम टेबल",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        for (index in timetable.indices) {
+            val dayData = timetable[index]
+
+            Text(
+                "रोज़ा ${dayData.day}",
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+
+            TimeField("सेहरी", dayData.sehri) { newTime ->
+                timetable[index] = dayData.copy(sehri = newTime)
+            }
+
+            TimeField("इफ्तार", dayData.iftar) { newTime ->
+                timetable[index] = dayData.copy(iftar = newTime)
+            }
+
+            Divider()
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(
+            onClick = {
+                val editor = prefs.edit()
+                timetable.forEach { day ->
+                    editor.putString("ramadan_sehri_${day.day}", day.sehri)
+                    editor.putString("ramadan_iftar_${day.day}", day.iftar)
+                }
+                editor.apply()
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("💾 30 दिन का टाइम टेबल सेव करें")
+        }
+    }
+}
