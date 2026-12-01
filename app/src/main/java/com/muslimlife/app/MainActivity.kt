@@ -750,23 +750,8 @@ if (tahajjudManual) {
                                 Button(onClick = { onSaveManual(true, listOf(manualFajr, manualDhuhr, manualAsr, manualMaghrib, manualIsha)) }, modifier = Modifier.fillMaxWidth()) { Text("मैनुअल समय सेव करें") }
                             }
                         }
-                       "Quran" -> {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(12.dp)
-    ) {
-
-        Text(
-            "📖 कुरआन शरीफ",
-            style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        QuranPageViewer()
-    }
+                     "Quran" -> {
+    QuranTwoModes()
 }
 
 "Tasbih" -> {
@@ -1658,5 +1643,131 @@ fun QuranPageViewer() {
                 Text("अगला पेज ▶")
             }
         }
+    }
+}
+@Composable
+fun QuranTwoModes() {
+
+    var selectedMode by remember {
+        mutableStateOf("menu")
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+    ) {
+
+        if (selectedMode != "menu") {
+            Button(
+                onClick = { selectedMode = "menu" }
+            ) {
+                Text("← वापस")
+            }
+        }
+
+        when (selectedMode) {
+
+            "menu" -> {
+
+                Text(
+                    "📖 कुरआन शरीफ",
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Button(
+                    onClick = { selectedMode = "page" },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("📕 पेज वाला कुरआन")
+                }
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Button(
+                    onClick = { selectedMode = "text" },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("📝 टेक्स्ट वाला कुरआन")
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                InfoCard(
+                    "कुरआन पढ़ें",
+                    "अपनी पसंद का तरीका चुनें। पेज मोड में पेज के अनुसार और टेक्स्ट मोड में सूरह व आयत के अनुसार पढ़ने की सुविधा होगी।"
+                )
+            }
+
+            "page" -> {
+                QuranPageViewer()
+            }
+
+            "text" -> {
+                QuranTextMode()
+            }
+        }
+    }
+}
+@Composable
+fun QuranTextMode() {
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+    ) {
+
+        Text(
+            "📝 कुरआन टेक्स्ट मोड",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Text(
+            "सूरह और आयत के अनुसार कुरआन पढ़ें।",
+            fontSize = 18.sp
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        Card(
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp)
+            ) {
+
+                Text(
+                    "سورة الفاتحة",
+                    fontSize = 26.sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF176B50)
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Text("सूरह अल-फ़ातिहा")
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Text(
+                    "प्रमाणित अरबी कुरआन, आयतें और हिन्दी / उर्दू / अंग्रेज़ी अनुवाद अगले चरण में जोड़े जाएँगे।",
+                    fontSize = 16.sp
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        InfoCard(
+            "कुरआन लाइब्रेरी",
+            "114 सूरह, अरबी आयतें, अनुवाद, बुकमार्क और आखिरी पढ़ी जगह सेव करने की सुविधा जोड़ी जाएगी।"
+        )
     }
 }
