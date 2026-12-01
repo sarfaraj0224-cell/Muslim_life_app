@@ -533,7 +533,6 @@ val qibla = if (validLocation) {
                PrayerCountdown(prayerName = translateText(nextRowForCountdown.first, selectedLanguage), prayerTime = nextRowForCountdown.second, selectedLanguage = selectedLanguage)
             Text(if (manual) translateText("Manual", selectedLanguage) else translateText("Automatic", selectedLanguage), color = Color.Gray)
         }
-    }
 
     // 3. NOTIFICATION CARD
     Card(modifier = Modifier.fillMaxWidth()) {
