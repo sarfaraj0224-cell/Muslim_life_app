@@ -1194,3 +1194,77 @@ fun HijriCalendarCard() {
         "आज की हिजरी तारीख़:\n$hijriDate"
     )
 }
+@Composable
+fun RamadanTimeSettings() {
+
+    val context = androidx.compose.ui.platform.LocalContext.current
+
+    val prefs = remember {
+        context.getSharedPreferences(
+            "muslim_life",
+            Context.MODE_PRIVATE
+        )
+    }
+
+    var sehriTime by remember {
+        mutableStateOf(
+            prefs.getString("sehri_time", "04:30 AM") ?: "04:30 AM"
+        )
+    }
+
+    var iftarTime by remember {
+        mutableStateOf(
+            prefs.getString("iftar_time", "06:30 PM") ?: "06:30 PM"
+        )
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+    ) {
+
+        Text(
+            "🌙 रमज़ान सेटिंग",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        TimeField(
+            "सेहरी का समय",
+            sehriTime
+        ) {
+            sehriTime = it
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        TimeField(
+            "इफ्तार का समय",
+            iftarTime
+        ) {
+            iftarTime = it
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(
+            onClick = {
+                prefs.edit()
+                    .putString("sehri_time", sehriTime)
+                    .putString("iftar_time", iftarTime)
+                    .apply()
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("💾 रमज़ान समय सेव करें")
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text("सेहरी: $sehriTime")
+        Text("इफ्तार: $iftarTime")
+    }
+}
