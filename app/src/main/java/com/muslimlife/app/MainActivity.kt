@@ -153,6 +153,29 @@ fun translateText(key: String, language: String): String {
             "Turkish" to "Bildirimler", "Malay" to "Notifikasi",
             "French" to "Notifications"
         ),
+        "Notification ON" to mapOf(
+    "English" to "Notifications ON - Alerts enabled",
+    "Hindi" to "सूचनाएँ चालू - अलर्ट मिलेंगे",
+    "Urdu" to "اطلاعات آن - الرٹ ملیں گے",
+    "Arabic" to "الإشعارات مفعلة",
+    "Bengali" to "বিজ্ঞপ্তি চালু",
+    "Indonesian" to "Notifikasi aktif",
+    "Turkish" to "Bildirimler açık",
+    "Malay" to "Notifikasi aktif",
+    "French" to "Notifications activées"
+),
+
+"Notification OFF" to mapOf(
+    "English" to "Notifications OFF - Alerts disabled",
+    "Hindi" to "सूचनाएँ बंद - अलर्ट नहीं मिलेंगे",
+    "Urdu" to "اطلاعات بند - الرٹ نہیں ملیں گے",
+    "Arabic" to "الإشعارات متوقفة",
+    "Bengali" to "বিজ্ঞপ্তি বন্ধ",
+    "Indonesian" to "Notifikasi nonaktif",
+    "Turkish" to "Bildirimler kapalı",
+    "Malay" to "Notifikasi dimatikan",
+    "French" to "Notifications désactivées"
+),
         "फ़ज्र" to mapOf(
             "English" to "Fajr", "Hindi" to "फ़ज्र", "Urdu" to "فجر",
             "Arabic" to "الفجر", "Bengali" to "ফজর", "Indonesian" to "Subuh",
