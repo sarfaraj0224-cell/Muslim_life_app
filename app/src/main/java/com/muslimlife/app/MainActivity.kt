@@ -1384,3 +1384,8 @@ fun RamadanCountdown() {
         Text("सेहरी: $sehriText     इफ्तार: $iftarText")
     }
 }
+data class RamadanDay(
+    val day: Int,
+    val sehri: String,
+    val iftar: String
+)
