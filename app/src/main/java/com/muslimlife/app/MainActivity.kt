@@ -750,10 +750,67 @@ if (tahajjudManual) {
                                 Button(onClick = { onSaveManual(true, listOf(manualFajr, manualDhuhr, manualAsr, manualMaghrib, manualIsha)) }, modifier = Modifier.fillMaxWidth()) { Text("मैनुअल समय सेव करें") }
                             }
                         }
-                        "Quran" -> {
-                            Text("कुरआन शरीफ", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                            InfoCard("कुरआन लाइब्रेरी", "पूरा कुरआन और हिंदी/उर्दू अनुवाद अभी इस ऐप में शामिल नहीं हैं। प्रमाणित पाठ और अनुमति-प्राप्त अनुवाद जोड़ना बाकी है।")
-                        }
+                       "Quran" -> {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+    ) {
+
+        Text(
+            "📖 कुरआन शरीफ",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        QuranPageViewer()
+    }
+}
+
+"Tasbih" -> {
+    Text("डिजिटल तस्बीह", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+    Card {
+        Column(
+            Modifier.fillMaxWidth().padding(20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Text("$count", style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Bold)
+            Text("लक्ष्य: $goal")
+
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(33, 99, 100).forEach { n ->
+                    OutlinedButton(onClick = { goal = n }) {
+                        Text("$n")
+                    }
+                }
+            }
+
+            Button(
+                onClick = { count++; onSaveCount(count) },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("तस्बीह गिनें")
+            }
+
+            OutlinedButton(
+                onClick = { count = 0; onSaveCount(0) },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("रीसेट")
+            }
+
+            if (count >= goal) {
+                Text(
+                    "माशाअल्लाह! आपका लक्ष्य पूरा हुआ।",
+                    color = Color(0xFF176B50),
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+    }
+}
                         "Tasbih" -> {
                             Text("डिजिटल तस्बीह", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                             Card { Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1463,6 +1520,143 @@ fun RamadanTimetable() {
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("💾 30 दिन का टाइम टेबल सेव करें")
+        }
+    }
+}
+@Composable
+fun QuranPageViewer() {
+
+    var pageNumber by remember { mutableStateOf(1) }
+    var zoomLevel by remember { mutableStateOf(1f) }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+    ) {
+
+        Text(
+            "📖 कुरआन शरीफ – पेज मोड",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Quran Page Display
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(480.dp)
+                .background(
+                    color = Color(0xFFFFF8E7),
+                    shape = RoundedCornerShape(12.dp)
+                )
+                .border(
+                    width = 2.dp,
+                    color = Color(0xFF176B50),
+                    shape = RoundedCornerShape(12.dp)
+                )
+                .padding(12.dp),
+            contentAlignment = Alignment.Center
+        ) {
+
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+
+                Text(
+                    "القرآن الكريم",
+                    fontSize = (24 * zoomLevel).sp,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF176B50)
+                )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Text(
+                    "कुरआन का पेज $pageNumber",
+                    fontSize = (22 * zoomLevel).sp,
+                    fontWeight = FontWeight.Bold
+                )
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Text(
+                    "यहाँ प्रमाणित कुरआन पेज की तस्वीर दिखाई जाएगी।",
+                    fontSize = (18 * zoomLevel).sp,
+                    textAlign = TextAlign.Center
+                )
+
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Text(
+                    "असली कुरआन पेज जोड़ने का अगला चरण बाकी है।",
+                    fontSize = (15 * zoomLevel).sp,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Zoom Buttons
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center
+        ) {
+
+            Button(
+                onClick = {
+                    if (zoomLevel > 0.8f) zoomLevel -= 0.2f
+                }
+            ) {
+                Text("− Zoom")
+            }
+
+            Spacer(modifier = Modifier.width(12.dp))
+
+            Button(
+                onClick = {
+                    if (zoomLevel < 2f) zoomLevel += 0.2f
+                }
+            ) {
+                Text("+ Zoom")
+            }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Page Navigation
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+
+            Button(
+                onClick = {
+                    if (pageNumber > 1) pageNumber--
+                },
+                enabled = pageNumber > 1
+            ) {
+                Text("◀ पिछला पेज")
+            }
+
+            Text(
+                "$pageNumber / 604",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(top = 12.dp)
+            )
+
+            Button(
+                onClick = {
+                    if (pageNumber < 604) pageNumber++
+                },
+                enabled = pageNumber < 604
+            ) {
+                Text("अगला पेज ▶")
+            }
         }
     }
 }
