@@ -796,17 +796,7 @@ if (tahajjudManual) {
         }
     }
 }
-                        "Tasbih" -> {
-                            Text("डिजिटल तस्बीह", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-                            Card { Column(Modifier.fillMaxWidth().padding(20.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text("$count", style = MaterialTheme.typography.displayLarge, fontWeight = FontWeight.Bold); Text("लक्ष्य: $goal")
-                                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { listOf(33, 99, 100).forEach { n -> OutlinedButton(onClick = { goal = n }) { Text("$n") } } }
-                                Button(onClick = { count++; onSaveCount(count) }, modifier = Modifier.fillMaxWidth()) { Text("तस्बीह गिनें") }
-                                OutlinedButton(onClick = { count = 0; onSaveCount(0) }, modifier = Modifier.fillMaxWidth()) { Text("रीसेट") }
-                                if (count >= goal) { Text("माशाअल्लाह! आपका लक्ष्य पूरा हुआ।", color = Color(0xFF176B50), fontWeight = FontWeight.Bold) }
-                            } }
-                            InfoCard("ज़िक्र", "سُبْحَانَ اللّٰهِ — सुब्हानअल्लाह\nالْحَمْدُ لِلّٰهِ — अल्हम्दुलिल्लाह\nاللّٰهُ أَكْبَرُ — अल्लाहु अकबर")
-                        }
+                       
                         "Ramadan" -> {
                             Text("रमज़ान मुबारक", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
                             RamadanTimeSettings()
