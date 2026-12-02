@@ -1,6 +1,7 @@
 package com.muslimlife.app
 import android.Manifest
 import androidx.compose.foundation.background
+import androidx.compose.ui.platform.LocalContext
 import android.location.Geocoder
 import android.location.Location
 import android.location.LocationListener
@@ -1436,6 +1437,26 @@ fun QuranPageViewer() {
             Button(onClick = { if (pageNumber > 1) pageNumber-- }, enabled = pageNumber > 1) { Text("◀ पिछला पेज") }
             Text("$pageNumber / 604", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp))
             Button(onClick = { if (pageNumber < 604) pageNumber++ }, enabled = pageNumber < 604) { Text("अगला पेज ▶") }
+        }
+    }
+}
+@Composable
+fun QuranTwoModes(selectedLanguage: String = "Hindi") {
+    var selectedMode by remember { mutableStateOf("menu") }
+    Column(Modifier.fillMaxWidth().padding(12.dp)) {
+        if (selectedMode != "menu") {
+            Button(onClick = { selectedMode = "menu" }) { Text("← Back") }
+        }
+        when (selectedMode) {
+            "menu" -> {
+                Text("📖 Quran", fontSize = 24.sp, fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.height(16.dp))
+                Button(onClick = { selectedMode = "page" }, modifier = Modifier.fillMaxWidth()) { Text("📕 Page Quran") }
+                Spacer(modifier = Modifier.height(12.dp))
+                Button(onClick = { selectedMode = "text" }, modifier = Modifier.fillMaxWidth()) { Text("📝 Text Quran") }
+            }
+            "page" -> { QuranPageViewer() }
+            "text" -> { QuranTextMode() }
         }
     }
 }
