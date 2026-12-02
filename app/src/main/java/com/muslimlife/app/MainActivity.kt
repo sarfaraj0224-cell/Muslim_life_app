@@ -135,7 +135,28 @@ fun translateText(key: String, language: String): String {
 "अस्र" to mapOf("English" to "Asr", "Hindi" to "अस्र", "Urdu" to "عصر", "Arabic" to "العصر", "Bengali" to "আসর", "Indonesian" to "Asar", "Turkish" to "İkindi", "Malay" to "Asar", "French" to "Asr"),
 "मग़रिब" to mapOf("English" to "Maghrib", "Hindi" to "मग़रिब", "Urdu" to "مغرب", "Arabic" to "المغرب", "Bengali" to "মাগরিব", "Indonesian" to "Maghrib", "Turkish" to "Akşam", "Malay" to "Maghrib", "French" to "Maghrib"),
 "ईशा" to mapOf("English" to "Isha", "Hindi" to "ईशा", "Urdu" to "عشاء", "Arabic" to "العشاء", "Bengali" to "ইশা", "Indonesian" to "Isya", "Turkish" to "Yatsı", "Malay" to "Isyak", "French" to "Isha"),
-"सूर्योदय" to mapOf("English" to "Sunrise", "Hindi" to "सूर्योदय", "Urdu" to "طلوع آفتاب", "Arabic" to "الشروق", "Bengali" to "সূর্যোদয়", "Indonesian" to "Matahari Terbit", "Turkish" to "Güneş Doğuşu", "Malay" to "Matahari Terbit", "French" to "Lever du Soleil") 
+"सूर्योदय" to mapOf("English" to "Sunrise", "Hindi" to "सूर्योदय", "Urdu" to "طلوع آفتاب", "Arabic" to "الشروق", "Bengali" to "সূর্যোদয়", "Indonesian" to "Matahari Terbit", "Turkish" to "Güneş Doğuşu", "Malay" to "Matahari Terbit", "French" to "Lever du Soleil"),
+        "MUSLIM_WORLD_LEAGUE" -> when (lang) {
+    "Hindi" -> "मुस्लिम वर्ल्ड लीग"
+    "Urdu" -> "مسلم ورلڈ لیگ"
+    "Arabic" -> "رابطة العالم الإسلامي"
+    "Bengali" -> "মুসলিম ওয়ার্ল্ড লীগ"
+    else -> "Muslim World League"
+}
+"HANAFI" -> when (lang) {
+    "Hindi" -> "हनफ़ी"
+    "Urdu" -> "حنفی"
+    "Arabic" -> "حنفي"
+    else -> "Hanafi"
+}
+"SHAFI" -> when (lang) {
+    "Hindi" -> "शाफ़ी"
+    "Urdu" -> "شافعی"
+    else -> "Shafi"
+}
+"EGYPTIAN" -> when (lang) { "Hindi" -> "मिस्री"; "Urdu" -> "مصری"; else -> "Egyptian" }
+"KARACHI" -> when (lang) { "Hindi" -> "कराची"; "Urdu" -> "کراچی"; else -> "Karachi" }
+"UMM_AL_QURA" -> when (lang) { "Hindi" -> "उम्म अल-कुरा"; "Urdu" -> "ام القریٰ"; else -> "Umm Al-Qura" }
     )
     return translations[key]?.get(language) ?: key
 }
@@ -627,12 +648,25 @@ InfoCard(translateText("Tahajjud", selectedLanguage), localizeNumbers(tahajjud, 
     }
 
     Text(translateText("Calculation method", selectedLanguage), color = Color.White, fontWeight = FontWeight.Bold)
-    DropdownChoice(method, listOf("MUSLIM_WORLD_LEAGUE", "EGYPTIAN", "KARACHI", "UMM_AL_QURA", "DUBAI", "QATAR", "KUWAIT", "SINGAPORE", "NORTH_AMERICA")) { method = it; prefs.edit().putString("calculation_method", it).apply() }
-    Text(translateText("Asr method", selectedLanguage), color = Color.White, fontWeight = FontWeight.Bold)
-    DropdownChoice(madhab, listOf("HANAFI", "SHAFI")) { madhab = it; prefs.edit().putString("madhab", it).apply() }
-    Text(translateText("Language", selectedLanguage), color = Color.White, fontWeight = FontWeight.Bold)
-    DropdownChoice(selectedLanguage, supportedLanguages) { selectedLanguage = it; prefs.edit().putString("app_language", it).apply() }
+DropdownChoice(
+    displayValue = translateText(method, selectedLanguage),
+    options = listOf("MUSLIM_WORLD_LEAGUE", "EGYPTIAN", "KARACHI", "UMM_AL_QURA", "DUBAI", "QATAR", "KUWAIT", "SINGAPORE", "NORTH_AMERICA"),
+    displayNames = { translateText(it, selectedLanguage) }
+) { method = it; prefs.edit().putString("calculation_method", it).apply() }
 
+Text(translateText("Asr method", selectedLanguage), color = Color.White, fontWeight = FontWeight.Bold)
+DropdownChoice(
+    displayValue = translateText(madhab, selectedLanguage),
+    options = listOf("HANAFI", "SHAFI"),
+    displayNames = { translateText(it, selectedLanguage) }
+) { madhab = it; prefs.edit().putString("madhab", it).apply() }
+
+Text(translateText("Language", selectedLanguage), color = Color.White, fontWeight = FontWeight.Bold)
+DropdownChoice(
+    displayValue = selectedLanguage,
+    options = supportedLanguages,
+    displayNames = { it }
+) { selectedLanguage = it; prefs.edit().putString("app_language", it).apply() }
     Button(onClick = {
         val fineGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
         val coarseGranted = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
@@ -706,10 +740,27 @@ fun qiblaBearing(latitude: Double, longitude: Double): Double {
     val kaabaLat = Math.toRadians(21.4225); val kaabaLon = Math.toRadians(39.8262); val lat = Math.toRadians(latitude); val lon = Math.toRadians(longitude); val dLon = kaabaLon - lon; val y = sin(dLon); val x = cos(lat) * kotlin.math.tan(kaabaLat) - sin(lat) * cos(dLon); return (Math.toDegrees(atan2(y, x)) + 360.0) % 360.0
 }
 @Composable
-fun DropdownChoice(value: String, choices: List<String>, onChange: (String) -> Unit) {
+fun DropdownChoice(
+    displayValue: String,
+    options: List<String>,
+    displayNames: (String) -> String,
+    onSelect: (String) -> Unit
+) {
     var expanded by remember { mutableStateOf(false) }
-    Box { OutlinedButton(onClick = { expanded = true }, modifier = Modifier.fillMaxWidth()) { Text(value.replace('_', ' '), color = Color.White, fontWeight = FontWeight.Bold) }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, modifier = Modifier.background(Color(0xFF123B32))) { choices.forEach { choice -> DropdownMenuItem(text = { Text(choice.replace('_', ' '), color = Color.White) }, onClick = { onChange(choice); expanded = false }) } } }
+    Box {
+        OutlinedButton(onClick = { expanded = true }) {
+            Text(displayValue, color = Color.White)
+            Icon(Icons.Default.ArrowDropDown, null, tint = Color.White)
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            options.forEach { opt ->
+                DropdownMenuItem(
+                    text = { Text(displayNames(opt)) },
+                    onClick = { expanded = false; onSelect(opt) }
+                )
+            }
+        }
+    }
 }
 @Composable
 fun PrayerRow(name: String, time: String, language: String = "Hindi", isUpcoming: Boolean = false) {
