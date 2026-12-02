@@ -1461,6 +1461,77 @@ fun QuranTwoModes(selectedLanguage: String = "Hindi") {
     }
 }
 @Composable
+fun QuranTextMode() {
+    val context = LocalContext.current
+    var selectedSurah by remember { mutableStateOf(1) }
+    var quranType by remember { mutableStateOf("Uthmani") }
+    var tarjumaLang by remember { mutableStateOf("Hindi") }
+    var ayahs by remember { mutableStateOf<List<Ayah>>(emptyList()) }
+    var tarjumaList by remember { mutableStateOf<List<String>>(emptyList()) }
+
+    LaunchedEffect(selectedSurah, quranType, tarjumaLang) {
+        val all = QuranReader.loadQuran(context, quranType)
+        ayahs = QuranReader.getSurah(all, selectedSurah)
+        tarjumaList = QuranReader.loadTranslation(context, tarjumaLang, selectedSurah)
+    }
+
+    Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+        Text("📝 कुरआन टेक्स्ट मोड", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Surah Chunne ke liye
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Button(onClick = { if (selectedSurah > 1) selectedSurah-- }, enabled = selectedSurah > 1) { Text("◀") }
+            Text("Surah $selectedSurah / 114", fontSize = 18.sp, fontWeight = FontWeight.Bold)
+            Button(onClick = { if (selectedSurah < 114) selectedSurah++ }, enabled = selectedSurah < 114) { Text("▶") }
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // Arbi vs IndoPak
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+            Button(
+                onClick = { quranType = "Uthmani" },
+                colors = ButtonDefaults.buttonColors(containerColor = if (quranType == "Uthmani") Color(0xFF1A6B54) else Color.LightGray)
+            ) { Text("عربي - Uthmani") }
+            Spacer(modifier = Modifier.width(8.dp))
+            Button(
+                onClick = { quranType = "IndoPak" },
+                colors = ButtonDefaults.buttonColors(containerColor = if (quranType == "IndoPak") Color(0xFF1A6B54) else Color.LightGray)
+            ) { Text("IndoPak") }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        // Tarjuma Language
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+            Button(onClick = { tarjumaLang = "Hindi" }, colors = ButtonDefaults.buttonColors(containerColor = if (tarjumaLang == "Hindi") Color(0xFF1A6B54) else Color.LightGray)) { Text("हिन्दी") }
+            Spacer(modifier = Modifier.width(8.dp))
+            Button(onClick = { tarjumaLang = "Urdu" }, colors = ButtonDefaults.buttonColors(containerColor = if (tarjumaLang == "Urdu") Color(0xFF1A6B54) else Color.LightGray)) { Text("اردو") }
+            Spacer(modifier = Modifier.width(8.dp))
+            Button(onClick = { tarjumaLang = "English" }, colors = ButtonDefaults.buttonColors(containerColor = if (tarjumaLang == "English") Color(0xFF1A6B54) else Color.LightGray)) { Text("English") }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        if (ayahs.isNotEmpty()) {
+            LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f)) {
+                itemsIndexed(ayahs) { index, ayah ->
+                    Column(modifier = Modifier.padding(bottom = 20.dp)) {
+                        Text(text = ayah.text, fontSize = 22.sp, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth())
+                        if (tarjumaList.size > index) {
+                            Text(text = tarjumaList[index], fontSize = 15.sp, color = Color(0xFF666666), modifier = Modifier.padding(top = 8.dp).fillMaxWidth())
+                        }
+                        Divider(modifier = Modifier.padding(top = 12.dp))
+                    }
+                }
+            }
+        } else {
+            Text("Quran load ho raha hai... Surah $selectedSurah", fontSize = 18.sp, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+        }
+    }
+}
+@Composable
 fun AppContent() {
     QuranTwoModes(selectedLanguage = "Hindi")
 }
