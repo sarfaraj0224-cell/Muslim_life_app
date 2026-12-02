@@ -176,7 +176,7 @@ class MainActivity : ComponentActivity() {
      override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val prefs = getSharedPreferences("muslim_life", MODE_PRIVATE)
-
+     }
 @Composable 
 fun AppContent() {
     QuranScreen(surahNumber = 1)
