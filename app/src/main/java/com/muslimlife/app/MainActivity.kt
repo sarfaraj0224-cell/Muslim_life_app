@@ -1355,237 +1355,91 @@ fun RamadanTimetable() {
 }
 @Composable
 fun QuranPageViewer() {
-
+    val context = LocalContext.current
     var pageNumber by remember { mutableStateOf(1) }
     var zoomLevel by remember { mutableStateOf(1f) }
+    var quranType by remember { mutableStateOf("Uthmani") } // Arbi vs IndoPak
+    var ayahs by remember { mutableStateOf<List<Ayah>>(emptyList()) }
+    var tarjumaList by remember { mutableStateOf<List<String>>(emptyList()) }
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(12.dp)
-    ) {
+    // Page Number se Surah nikalna - abhi ke liye Surah 1 se shuru
+    LaunchedEffect(pageNumber, quranType) {
+        val all = QuranReader.loadQuran(context, quranType)
+        // 604 page wala hisaab baad me, abhi Surah 1 dikhayenge
+        ayahs = QuranReader.getSurah(all, 1)
+        tarjumaList = QuranReader.loadTranslation(context, "Hindi", 1)
+    }
 
-        Text(
-            "📖 कुरआन शरीफ – पेज मोड",
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold
-        )
+    Column(modifier = Modifier.fillMaxWidth().padding(12.dp)) {
+        Text("📖 कुरआन शरीफ – पेज मोड", fontSize = 22.sp, fontWeight = FontWeight.Bold)
+        Spacer(modifier = Modifier.height(12.dp))
+
+        // 1. ARBI vs INDO-PAK BUTTON - YE NAYA HAI
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+            Button(
+                onClick = { quranType = "Uthmani" },
+                colors = ButtonDefaults.buttonColors(containerColor = if (quranType == "Uthmani") Color(0xFF1A6B54) else Color.LightGray)
+            ) { Text("عربي - Uthmani") }
+            Spacer(modifier = Modifier.width(8.dp))
+            Button(
+                onClick = { quranType = "IndoPak" },
+                colors = ButtonDefaults.buttonColors(containerColor = if (quranType == "IndoPak") Color(0xFF1A6B54) else Color.LightGray)
+            ) { Text("IndoPak - پاکستانی") }
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
         // Quran Page Display
         Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(480.dp)
-                .background(
-                    color = Color(0xFFFFF8E7),
-                    shape = RoundedCornerShape(12.dp)
-                )
-                .border(
-                    width = 2.dp,
-                    color = Color(0xFF176B50),
-                    shape = RoundedCornerShape(12.dp)
-                )
+            modifier = Modifier.fillMaxWidth().height(480.dp)
+                .background(color = Color(0xFFFFF8E7), shape = RoundedCornerShape(12.dp))
+                .border(width = 2.dp, color = Color(0xFF176B50), shape = RoundedCornerShape(12.dp))
                 .padding(12.dp),
             contentAlignment = Alignment.Center
         ) {
-
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-
-                Text(
-                    "القرآن الكريم",
-                    fontSize = (24 * zoomLevel).sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF176B50)
-                )
-
-                Spacer(modifier = Modifier.height(20.dp))
-
-                Text(
-                    "कुरआन का पेज $pageNumber",
-                    fontSize = (22 * zoomLevel).sp,
-                    fontWeight = FontWeight.Bold
-                )
-
-                Spacer(modifier = Modifier.height(20.dp))
-
-                               if (ayahs.isNotEmpty()) {
-                    LazyColumn(modifier = Modifier.fillMaxSize()) {
-                        itemsIndexed(ayahs) { index, ayah ->
-                            Column(modifier = Modifier.padding(bottom = 20.dp)) {
-                                Text(
-                                    text = ayah.text,
-                                    fontSize = (22 * zoomLevel).sp,
-                                    textAlign = TextAlign.Right,
-                                    modifier = Modifier.fillMaxWidth()
-                                )
-                                if (tarjumaList.size > index) {
-                                    Text(
-                                        text = tarjumaList[index],
-                                        fontSize = (15 * zoomLevel).sp,
-                                        color = Color(0xFF666666),
-                                        modifier = Modifier.padding(top = 8.dp).fillMaxWidth()
-                                    )
-                                }
-                                Divider(modifier = Modifier.padding(top = 12.dp))
+            if (ayahs.isNotEmpty()) {
+                LazyColumn(modifier = Modifier.fillMaxSize()) {
+                    itemsIndexed(ayahs) { index, ayah ->
+                        Column(modifier = Modifier.padding(bottom = 20.dp)) {
+                            Text(text = ayah.text, fontSize = (22 * zoomLevel).sp, textAlign = TextAlign.Right, modifier = Modifier.fillMaxWidth())
+                            if (tarjumaList.size > index) {
+                                Text(text = tarjumaList[index], fontSize = (15 * zoomLevel).sp, color = Color(0xFF666666), modifier = Modifier.padding(top = 8.dp).fillMaxWidth())
                             }
+                            Divider(modifier = Modifier.padding(top = 12.dp))
                         }
                     }
-                } else {
-                    Text(
-                        "Quran load ho raha hai...",
-                        fontSize = (18 * zoomLevel).sp,
-                        textAlign = TextAlign.Center
-                    )
+                }
+            } else {
+                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                    Text("القرآن الكريم", fontSize = (24 * zoomLevel).sp, fontWeight = FontWeight.Bold, color = Color(0xFF176B50))
+                    Spacer(modifier = Modifier.height(20.dp))
+                    Text("कुरआन का पेज $pageNumber", fontSize = (22 * zoomLevel).sp, fontWeight = FontWeight.Bold)
+                    Spacer(modifier = Modifier.height(20.dp))
+                    Text("Quran load ho raha hai...", fontSize = (18 * zoomLevel).sp, textAlign = TextAlign.Center)
                 }
             }
         }
+
         Spacer(modifier = Modifier.height(12.dp))
 
         // Zoom Buttons
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.Center
-        ) {
-
-            Button(
-                onClick = {
-                    if (zoomLevel > 0.8f) zoomLevel -= 0.2f
-                }
-            ) {
-                Text("− Zoom")
-            }
-
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+            Button(onClick = { if (zoomLevel > 0.8f) zoomLevel -= 0.2f }) { Text("− Zoom") }
             Spacer(modifier = Modifier.width(12.dp))
-
-            Button(
-                onClick = {
-                    if (zoomLevel < 2f) zoomLevel += 0.2f
-                }
-            ) {
-                Text("+ Zoom")
-            }
+            Button(onClick = { if (zoomLevel < 2f) zoomLevel += 0.2f }) { Text("+ Zoom") }
         }
 
         Spacer(modifier = Modifier.height(12.dp))
 
         // Page Navigation
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-
-            Button(
-                onClick = {
-                    if (pageNumber > 1) pageNumber--
-                },
-                enabled = pageNumber > 1
-            ) {
-                Text("◀ पिछला पेज")
-            }
-
-            Text(
-                "$pageNumber / 604",
-                fontSize = 18.sp,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(top = 12.dp)
-            )
-
-            Button(
-                onClick = {
-                    if (pageNumber < 604) pageNumber++
-                },
-                enabled = pageNumber < 604
-            ) {
-                Text("अगला पेज ▶")
-            }
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Button(onClick = { if (pageNumber > 1) pageNumber-- }, enabled = pageNumber > 1) { Text("◀ पिछला पेज") }
+            Text("$pageNumber / 604", fontSize = 18.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(top = 12.dp))
+            Button(onClick = { if (pageNumber < 604) pageNumber++ }, enabled = pageNumber < 604) { Text("अगला पेज ▶") }
         }
     }
 }
-@Composable
-fun QuranTwoModes(selectedLanguage: String = "Hindi") {
-    var selectedMode by remember { mutableStateOf("menu") }
-    Column(Modifier.fillMaxWidth().padding(12.dp)) {
-        if (selectedMode != "menu") { Button(onClick = { selectedMode = "menu" }) { Text("← ${translateText("Back", selectedLanguage)}") } }
-        when (selectedMode) {
-            "menu" -> {
-                Text("📖 ${translateText("Quran", selectedLanguage)}", fontSize = 24.sp, fontWeight = FontWeight.Bold)
-                Spacer(modifier = Modifier.height(16.dp))
-                Button(onClick = { selectedMode = "page" }, modifier = Modifier.fillMaxWidth()) { Text("📕 ${translateText("Page Quran", selectedLanguage)}") }
-                Spacer(modifier = Modifier.height(12.dp))
-                Button(onClick = { selectedMode = "text" }, modifier = Modifier.fillMaxWidth()) { Text("📝 ${translateText("Text Quran", selectedLanguage)}") }
-                Spacer(modifier = Modifier.height(16.dp))
-                InfoCard(translateText("Read Quran", selectedLanguage), translateText("Read Quran Info", selectedLanguage))
-            }
-            "page" -> { QuranPageViewer() }
-            "text" -> { QuranTextMode() }
-        }
-    }
-}
-@Composable
-fun QuranTextMode() {
-
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(12.dp)
-    ) {
-
-        Text(
-            "📝 कुरआन टेक्स्ट मोड",
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        Text(
-            "सूरह और आयत के अनुसार कुरआन पढ़ें।",
-            fontSize = 18.sp
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Card(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(
-                modifier = Modifier.padding(16.dp)
-            ) {
-
-                Text(
-                    "سورة الفاتحة",
-                    fontSize = 26.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFF176B50)
-                )
-
-                Spacer(modifier = Modifier.height(8.dp))
-
-                Text("सूरह अल-फ़ातिहा")
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                Text(
-                    "प्रमाणित अरबी कुरआन, आयतें और हिन्दी / उर्दू / अंग्रेज़ी अनुवाद अगले चरण में जोड़े जाएँगे।",
-                    fontSize = 16.sp
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        InfoCard(
-            "कुरआन लाइब्रेरी",
-            "114 सूरह, अरबी आयतें, अनुवाद, बुकमार्क और आखिरी पढ़ी जगह सेव करने की सुविधा जोड़ी जाएगी।"
-        )
-    }
-}
-
 @Composable
 fun AppContent() {
-    QuranScreen(surahNumber = 1)
+    QuranTwoModes(selectedLanguage = "Hindi")
 }
