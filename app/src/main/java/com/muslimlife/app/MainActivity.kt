@@ -87,7 +87,34 @@ fun translateText(key: String, language: String): String {
         "Asr method" to mapOf("English" to "Asr method", "Hindi" to "असर विधि", "Urdu" to "عصر کا طریقہ", "Arabic" to "طريقة العصر", "Bengali" to "আসরের পদ্ধতি", "Indonesian" to "Metode Asar", "Turkish" to "İkindi yöntemi", "Malay" to "Kaedah Asar", "French" to "Méthode Asr"),
         "Save" to mapOf("English" to "Save", "Hindi" to "सेव करें", "Urdu" to "محفوظ کریں", "Arabic" to "حفظ", "Bengali" to "সংরক্ষণ", "Indonesian" to "Simpan", "Turkish" to "Kaydet", "Malay" to "Simpan", "French" to "Enregistrer"),
 
-        // --- NAYE WALE - Ab ye sab bhi 9 bhasha me honge ---
+"Remaining Time" to mapOf(
+    "English" to "Remaining Time", "Hindi" to "शेष समय", "Urdu" to "باقی وقت", "Arabic" to "الوقت المتبقي",
+    "Bengali" to "অবশিষ্ট সময়", "Indonesian" to "Sisa Waktu", "Turkish" to "Kalan Süre", "Malay" to "Masa Berbaki", "French" to "Temps Restant"
+),
+"for" to mapOf(
+    "English" to "for", "Hindi" to "के लिए", "Urdu" to "کے لیے", "Arabic" to "ل",
+    "Bengali" to "জন্য", "Indonesian" to "untuk", "Turkish" to "için", "Malay" to "untuk", "French" to "pour"
+),
+
+// --- RAMZAN WALA JO HINDI DIKH RAHA HAI, ISKO REPLACE KARO ---
+"Ramadan Settings" to mapOf(
+    "English" to "Ramadan Settings", "Hindi" to "रमज़ान सेटिंग", "Urdu" to "رمضان سیٹنگ", "Arabic" to "إعدادات رمضان",
+    "Bengali" to "রমজান সেটিংস", "Indonesian" to "Pengaturan Ramadhan", "Turkish" to "Ramazan Ayarları", "Malay" to "Tetapan Ramadhan", "French" to "Paramètres Ramadan"
+),
+"Sehri Time" to mapOf(
+    "English" to "Sehri Time", "Hindi" to "सेहरी का समय", "Urdu" to "سحری کا وقت", "Arabic" to "وقت السحور",
+    "Bengali" to "সেহরির সময়", "Indonesian" to "Waktu Sahur", "Turkish" to "Sahur Vakti", "Malay" to "Waktu Sahur", "French" to "Heure Sehri"
+),
+"Iftar Time" to mapOf(
+    "English" to "Iftar Time", "Hindi" to "इफ्तार का समय", "Urdu" to "افطار کا وقت", "Arabic" to "وقت الإفطار",
+    "Bengali" to "ইফতারের সময়", "Indonesian" to "Waktu Iftar", "Turkish" to "İftar Vakti", "Malay" to "Waktu Iftar", "French" to "Heure Iftar"
+),
+    "Save Ramadan Times" to mapOf(
+    "English" to "Save Ramadan Times", "Hindi" to "रमज़ान समय सेव करें", "Urdu" to "رمضان کا وقت محفوظ کریں", "Arabic" to "حفظ أوقات رمضان",
+    "Bengali" to "রমজানের সময় সংরক্ষণ করুন", "Indonesian" to "Simpan Waktu Ramadhan", "Turkish" to "Ramazan Vakitlerini Kaydet", "Malay" to "Simpan Waktu Ramadhan", "French" to "Enregistrer les horaires Ramadan"
+),
+        "AM" to mapOf("English" to "AM", "Hindi" to "सुबह", "Urdu" to "صبح", "Arabic" to "صباحا", "Bengali" to "সকাল", "Indonesian" to "Pagi", "Turkish" to "ÖÖ", "Malay" to "PG", "French" to "AM"),
+        "PM" to mapOf("English" to "PM", "Hindi" to "शाम", "Urdu" to "شام", "Arabic" to "مساء", "Bengali" to "বিকাল", "Indonesian" to "Sore", "Turkish" to "ÖS", "Malay" to "PTG", "French" to "PM"),
         "Jamaat Time" to mapOf("English" to "Jamaat Time", "Hindi" to "जमात का समय", "Urdu" to "جماعت کا وقت", "Arabic" to "وقت الجماعة", "Bengali" to "জামাতের সময়", "Indonesian" to "Waktu Jamaah", "Turkish" to "Cemaat Vakti", "Malay" to "Waktu Jemaah", "French" to "Heure de Jamaat"),
         "Ramadan" to mapOf("English" to "Ramadan", "Hindi" to "रमज़ान", "Urdu" to "رمضان", "Arabic" to "رمضان", "Bengali" to "রমজান", "Indonesian" to "Ramadan", "Turkish" to "Ramazan", "Malay" to "Ramadan", "French" to "Ramadan"),
         "Sehri" to mapOf("English" to "Sehri", "Hindi" to "सेहरी", "Urdu" to "سحری", "Arabic" to "السحور", "Bengali" to "সেহরি", "Indonesian" to "Sahur", "Turkish" to "Sahur", "Malay" to "Sahur", "French" to "Suhur"),
