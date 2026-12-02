@@ -177,6 +177,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         val prefs = getSharedPreferences("muslim_life", MODE_PRIVATE)
         setContent {
+    QuranScreen(surahNumber = 1)
+}
         MuslimLifeApp(
                 savedCount = prefs.getInt("tasbih_count", 0),
                 savedLat = prefs.getString("latitude", "25.86") ?: "25.86",
