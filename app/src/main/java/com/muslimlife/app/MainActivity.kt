@@ -180,38 +180,30 @@ class MainActivity : ComponentActivity() {
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    AppContent()
+                    // AppContent() ko yahan se hata do
+                    MuslimLifeApp(
+                        savedCount = prefs.getInt("tasbih_count", 0),
+                        savedLat = prefs.getString("latitude", "25.86") ?: "25.86",
+                        savedLon = prefs.getString("longitude", "85.78") ?: "85.78",
+                        savedCity = prefs.getString("city", "समस्तीपुर, बिहार") ?: "समस्तीपुर, बिहार",
+                        savedManual = prefs.getBoolean("manual_mode", false),
+                        savedManualTimes = listOf(
+                            prefs.getString("manual_fajr", "") ?: "",
+                            prefs.getString("manual_dhuhr", "") ?: "",
+                            prefs.getString("manual_asr", "") ?: "",
+                            prefs.getString("manual_maghrib", "") ?: "",
+                            prefs.getString("manual_isha", "") ?: ""
+                        ),
+                        onSaveCount = { prefs.edit().putInt("tasbih_count", it).apply() },
+                        onSaveSettings = { newCity, newLat, newLon ->
+                            prefs.edit().putString("city", newCity).putString("latitude", newLat).putString("longitude", newLon).apply()
+                        },
+                        onSaveManual = { enabled, times ->
+                            prefs.edit().putBoolean("manual_mode", enabled).putString("manual_fajr", times[0]).putString("manual_dhuhr", times[1]).putString("manual_asr", times[2]).putString("manual_maghrib", times[3]).putString("manual_isha", times[4]).apply()
+                        }
+                    )
                 }
             }
-        }
-    } 
-} 
-
-@Composable
-fun AppContent() {
-    QuranScreen(surahNumber = 1)
-}
-        MuslimLifeApp(
-                savedCount = prefs.getInt("tasbih_count", 0),
-                savedLat = prefs.getString("latitude", "25.86") ?: "25.86",
-                savedLon = prefs.getString("longitude", "85.78") ?: "85.78",
-                savedCity = prefs.getString("city", "समस्तीपुर, बिहार") ?: "समस्तीपुर, बिहार",
-                savedManual = prefs.getBoolean("manual_mode", false),
-                savedManualTimes = listOf(
-                    prefs.getString("manual_fajr", "") ?: "",
-                    prefs.getString("manual_dhuhr", "") ?: "",
-                    prefs.getString("manual_asr", "") ?: "",
-                    prefs.getString("manual_maghrib", "") ?: "",
-                    prefs.getString("manual_isha", "") ?: ""
-                ),
-                onSaveCount = { prefs.edit().putInt("tasbih_count", it).apply() },
-                onSaveSettings = { newCity, newLat, newLon ->
-                    prefs.edit().putString("city", newCity).putString("latitude", newLat).putString("longitude", newLon).apply()
-                },
-                onSaveManual = { enabled, times ->
-                    prefs.edit().putBoolean("manual_mode", enabled).putString("manual_fajr", times[0]).putString("manual_dhuhr", times[1]).putString("manual_asr", times[2]).putString("manual_maghrib", times[3]).putString("manual_isha", times[4]).apply()
-                }
-            )
         }
     }
 }
@@ -1547,4 +1539,9 @@ fun QuranTextMode() {
             "114 सूरह, अरबी आयतें, अनुवाद, बुकमार्क और आखिरी पढ़ी जगह सेव करने की सुविधा जोड़ी जाएगी।"
         )
     }
+}
+
+@Composable
+fun AppContent() {
+    QuranScreen(surahNumber = 1)
 }
