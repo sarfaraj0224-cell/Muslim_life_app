@@ -1410,22 +1410,37 @@ fun QuranPageViewer() {
 
                 Spacer(modifier = Modifier.height(20.dp))
 
-                Text(
-                    "यहाँ प्रमाणित कुरआन पेज की तस्वीर दिखाई जाएगी।",
-                    fontSize = (18 * zoomLevel).sp,
-                    textAlign = TextAlign.Center
-                )
-
-                Spacer(modifier = Modifier.height(12.dp))
-
-                Text(
-                    "असली कुरआन पेज जोड़ने का अगला चरण बाकी है।",
-                    fontSize = (15 * zoomLevel).sp,
-                    textAlign = TextAlign.Center
-                )
+                               if (ayahs.isNotEmpty()) {
+                    LazyColumn(modifier = Modifier.fillMaxSize()) {
+                        itemsIndexed(ayahs) { index, ayah ->
+                            Column(modifier = Modifier.padding(bottom = 20.dp)) {
+                                Text(
+                                    text = ayah.text,
+                                    fontSize = (22 * zoomLevel).sp,
+                                    textAlign = TextAlign.Right,
+                                    modifier = Modifier.fillMaxWidth()
+                                )
+                                if (tarjumaList.size > index) {
+                                    Text(
+                                        text = tarjumaList[index],
+                                        fontSize = (15 * zoomLevel).sp,
+                                        color = Color(0xFF666666),
+                                        modifier = Modifier.padding(top = 8.dp).fillMaxWidth()
+                                    )
+                                }
+                                Divider(modifier = Modifier.padding(top = 12.dp))
+                            }
+                        }
+                    }
+                } else {
+                    Text(
+                        "Quran load ho raha hai...",
+                        fontSize = (18 * zoomLevel).sp,
+                        textAlign = TextAlign.Center
+                    )
+                }
             }
         }
-
         Spacer(modifier = Modifier.height(12.dp))
 
         // Zoom Buttons
