@@ -136,27 +136,17 @@ fun translateText(key: String, language: String): String {
 "मग़रिब" to mapOf("English" to "Maghrib", "Hindi" to "मग़रिब", "Urdu" to "مغرب", "Arabic" to "المغرب", "Bengali" to "মাগরিব", "Indonesian" to "Maghrib", "Turkish" to "Akşam", "Malay" to "Maghrib", "French" to "Maghrib"),
 "ईशा" to mapOf("English" to "Isha", "Hindi" to "ईशा", "Urdu" to "عشاء", "Arabic" to "العشاء", "Bengali" to "ইশা", "Indonesian" to "Isya", "Turkish" to "Yatsı", "Malay" to "Isyak", "French" to "Isha"),
 "सूर्योदय" to mapOf("English" to "Sunrise", "Hindi" to "सूर्योदय", "Urdu" to "طلوع آفتاب", "Arabic" to "الشروق", "Bengali" to "সূর্যোদয়", "Indonesian" to "Matahari Terbit", "Turkish" to "Güneş Doğuşu", "Malay" to "Matahari Terbit", "French" to "Lever du Soleil"),
-        "MUSLIM_WORLD_LEAGUE" -> when (lang) {
-    "Hindi" -> "मुस्लिम वर्ल्ड लीग"
-    "Urdu" -> "مسلم ورلڈ لیگ"
-    "Arabic" -> "رابطة العالم الإسلامي"
-    "Bengali" -> "মুসলিম ওয়ার্ল্ড লীগ"
-    else -> "Muslim World League"
-}
-"HANAFI" -> when (lang) {
-    "Hindi" -> "हनफ़ी"
-    "Urdu" -> "حنفی"
-    "Arabic" -> "حنفي"
-    else -> "Hanafi"
-}
-"SHAFI" -> when (lang) {
-    "Hindi" -> "शाफ़ी"
-    "Urdu" -> "شافعی"
-    else -> "Shafi"
-}
-"EGYPTIAN" -> when (lang) { "Hindi" -> "मिस्री"; "Urdu" -> "مصری"; else -> "Egyptian" }
-"KARACHI" -> when (lang) { "Hindi" -> "कराची"; "Urdu" -> "کراچی"; else -> "Karachi" }
-"UMM_AL_QURA" -> when (lang) { "Hindi" -> "उम्म अल-कुरा"; "Urdu" -> "ام القریٰ"; else -> "Umm Al-Qura" }
+           "MUSLIM_WORLD_LEAGUE" to mapOf("English" to "Muslim World League", "Hindi" to "मुस्लिम वर्ल्ड लीग", "Urdu" to "مسلم ورلڈ لیگ", "Arabic" to "رابطة العالم الإسلامي", "Bengali" to "মুসলিম ওয়ার্ল্ড লীগ", "Indonesian" to "Muslim World League", "Turkish" to "Müslüman Dünya Ligi", "Malay" to "Liga Dunia Muslim", "French" to "Ligue Islamique Mondiale"),
+        "HANAFI" to mapOf("English" to "Hanafi", "Hindi" to "हनफ़ी", "Urdu" to "حنفی", "Arabic" to "حنفي", "Bengali" to "হানাফি", "Indonesian" to "Hanafi", "Turkish" to "Hanefi", "Malay" to "Hanafi", "French" to "Hanafi"),
+        "SHAFI" to mapOf("English" to "Shafi", "Hindi" to "शाफ़ी", "Urdu" to "شافعی", "Arabic" to "شافعي", "Bengali" to "শাফি", "Indonesian" to "Syafi'i", "Turkish" to "Şafii", "Malay" to "Syafie", "French" to "Shafi"),
+        "EGYPTIAN" to mapOf("English" to "Egyptian", "Hindi" to "मिस्री", "Urdu" to "مصری", "Arabic" to "مصري", "Bengali" to "মিশরীয়", "Indonesian" to "Mesir", "Turkish" to "Mısır", "Malay" to "Mesir", "French" to "Égyptien"),
+        "KARACHI" to mapOf("English" to "Karachi", "Hindi" to "कराची", "Urdu" to "کراچی", "Arabic" to "كراتشي", "Bengali" to "করাচি", "Indonesian" to "Karachi", "Turkish" to "Karaçi", "Malay" to "Karachi", "French" to "Karachi"),
+        "UMM_AL_QURA" to mapOf("English" to "Umm Al-Qura", "Hindi" to "उम्म अल-कुरा", "Urdu" to "ام القریٰ", "Arabic" to "أم القرى", "Bengali" to "উম্ম আল-কুরা", "Indonesian" to "Umm Al-Qura", "Turkish" to "Ümmü'l-Kura", "Malay" to "Umm Al-Qura", "French" to "Oumm Al-Qura"),
+        "DUBAI" to mapOf("English" to "Dubai", "Hindi" to "दुबई", "Urdu" to "دبئی", "Arabic" to "دبي", "Bengali" to "দুবাই", "Indonesian" to "Dubai", "Turkish" to "Dubai", "Malay" to "Dubai", "French" to "Dubaï"),
+        "QATAR" to mapOf("English" to "Qatar", "Hindi" to "क़तर", "Urdu" to "قطر", "Arabic" to "قطر", "Bengali" to "কাতার", "Indonesian" to "Qatar", "Turkish" to "Katar", "Malay" to "Qatar", "French" to "Qatar"),
+        "KUWAIT" to mapOf("English" to "Kuwait", "Hindi" to "कुवैत", "Urdu" to "کویت", "Arabic" to "الكويت", "Bengali" to "কুয়েত", "Indonesian" to "Kuwait", "Turkish" to "Kuveyt", "Malay" to "Kuwait", "French" to "Koweït"),
+        "SINGAPORE" to mapOf("English" to "Singapore", "Hindi" to "सिंगापुर", "Urdu" to "سنگاپور", "Arabic" to "سنغافورة", "Bengali" to "সিঙ্গাপুর", "Indonesian" to "Singapura", "Turkish" to "Singapur", "Malay" to "Singapura", "French" to "Singapour"),
+        "NORTH_AMERICA" to mapOf("English" to "North America", "Hindi" to "उत्तरी अमेरिका", "Urdu" to "شمالی امریکہ", "Arabic" to "أمريكا الشمالية", "Bengali" to "উত্তর আমেরিকা", "Indonesian" to "Amerika Utara", "Turkish" to "Kuzey Amerika", "Malay" to "Amerika Utara", "French" to "Amérique du Nord"),
     )
     return translations[key]?.get(language) ?: key
 }
