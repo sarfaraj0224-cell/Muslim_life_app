@@ -173,11 +173,21 @@ fun localizeNumbers(text: String, language: String): String {
 }
 
 class MainActivity : ComponentActivity() {
-     override fun onCreate(savedInstanceState: Bundle?) {
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val prefs = getSharedPreferences("muslim_life", MODE_PRIVATE)
-     }
-@Composable 
+
+        setContent {
+            MaterialTheme {
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    AppContent()
+                }
+            }
+        }
+    } 
+} 
+
+@Composable
 fun AppContent() {
     QuranScreen(surahNumber = 1)
 }
