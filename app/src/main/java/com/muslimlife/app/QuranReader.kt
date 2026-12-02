@@ -9,6 +9,7 @@ data class Ayah(
 )
 
 object QuranReader {
+
     fun loadQuran(context: Context, type: String = "Uthmani"): List<Ayah> {
         val fileName = if (type == "IndoPak") "quran-indopak.txt" else "quran-uthmani.txt"
         val list = mutableListOf<Ayah>()
@@ -23,7 +24,9 @@ object QuranReader {
                     list.add(Ayah(s, a, parts[2]))
                 }
             }
-        } catch (e: Exception) { e.printStackTrace() }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
         return list
     }
 
@@ -35,7 +38,7 @@ object QuranReader {
         val fileName = when (lang.lowercase()) {
             "hindi" -> "translation-hindi.txt"
             "urdu" -> "translation-urdu.txt"
-            "english", "eng" -> "translation-english.txt"
+            "english" -> "translation-english.txt"
             else -> "translation-hindi.txt"
         }
         val list = mutableListOf<String>()
@@ -51,7 +54,9 @@ object QuranReader {
                     list.add(line)
                 }
             }
-        } catch (e: Exception) { e.printStackTrace() }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
         return list
     }
 }
