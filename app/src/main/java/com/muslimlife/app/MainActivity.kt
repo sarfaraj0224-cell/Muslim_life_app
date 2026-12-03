@@ -249,17 +249,16 @@ fun MuslimLifeApp(
     onSaveManual: (Boolean, List<String>) -> Unit
 ) {
     var page by remember { mutableStateOf("Home") }
-   val backgroundImages = listOf(R.drawable.ic_launcher_foreground)
-       var currentIndex by remember { mutableIntStateOf(0) }
-    var currentBackground by remember { mutableIntStateOf(backgroundImages.first()) }
+   val backgroundColors = listOf(Color(0xFF0D3B2E), Color(0xFF1A237E), Color(0xFF4A148C), Color(0xFF00695C), Color(0xFF263238))
+     var currentIndex by remember { mutableIntStateOf(0) }
+var currentBackground by remember { mutableStateOf(backgroundColors.first()) }
 
     // ✅ Baar-baar badlega - LOOP wala
     LaunchedEffect(Unit) {
         while (true) {
             delay(4000) // 4 second me badlega
             currentIndex = (currentIndex + 1) % backgroundImages.size
-            currentBackground = backgroundImages[currentIndex]
-        }
+            currentBackground = backgroundColors[currentIndex]
     }
     var count by remember { mutableIntStateOf(savedCount) }
     var goal by remember { mutableIntStateOf(33) }
@@ -477,12 +476,7 @@ val qibla = if (validLocation) {
         ) { padding ->
             Box(Modifier.fillMaxSize()) {
                 Crossfade(targetState = currentBackground, label = "bg") { bgRes ->
-    Image(
-        painter = painterResource(id = bgRes),
-        contentDescription = null,
-        modifier = Modifier.fillMaxSize(),
-        contentScale = ContentScale.Crop
-    )
+  Box(modifier = Modifier.fillMaxSize().background(currentBackground)) 
 }
                 Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     when (page) {
