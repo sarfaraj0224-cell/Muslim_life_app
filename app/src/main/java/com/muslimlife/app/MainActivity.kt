@@ -644,14 +644,8 @@ InfoCard(translateText("Tahajjud", selectedLanguage), localizeNumbers(tahajjud, 
     }
 }
                        
-                        "Ramadan" -> {
-    Text("${translateText("Ramadan", selectedLanguage)} Mubarak", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    RamadanTimeSettings()
-    RamadanCountdown()
-    RamadanTimetable()
-    InfoCard("${translateText("Sehri", selectedLanguage)} & ${translateText("Iftar", selectedLanguage)}", translateText("Sehri Iftar Info", selectedLanguage))
-    InfoCard(translateText("Niyyat", selectedLanguage), translateText("Niyyat Info", selectedLanguage))
-    InfoCard(translateText("Iftar Dua", selectedLanguage), "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ")
+             "Ramadan" -> {
+    RamadanModernScreen(selectedLanguage)
 }
                        else -> {
     Text(translateText("Settings", selectedLanguage), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
