@@ -248,8 +248,17 @@ fun MuslimLifeApp(
 ) {
     var page by remember { mutableStateOf("Home") }
     val backgroundImages = listOf(R.drawable.bg_makkah, R.drawable.bg_madinah, R.drawable.bg_crescent, R.drawable.bg_sunset_mosque, R.drawable.bg_moonlit_mosque, R.drawable.bg_green_mountains, R.drawable.bg_golden_mosque, R.drawable.bg_mountain_mosque, R.drawable.bg_lantern_pattern, R.drawable.bg_rainy_mosque)
+       var currentIndex by remember { mutableIntStateOf(0) }
     var currentBackground by remember { mutableIntStateOf(backgroundImages.first()) }
-    LaunchedEffect(Unit) { currentBackground = backgroundImages.random() }
+
+    // ✅ Baar-baar badlega - LOOP wala
+    LaunchedEffect(Unit) {
+        while (true) {
+            delay(4000) // 4 second me badlega
+            currentIndex = (currentIndex + 1) % backgroundImages.size
+            currentBackground = backgroundImages[currentIndex]
+        }
+    }
     var count by remember { mutableIntStateOf(savedCount) }
     var goal by remember { mutableIntStateOf(33) }
     var city by remember { mutableStateOf(savedCity) }
@@ -465,7 +474,14 @@ val qibla = if (validLocation) {
             }
         ) { padding ->
             Box(Modifier.fillMaxSize()) {
-                Image(painter = painterResource(currentBackground), contentDescription = "Islamic background", modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                Crossfade(targetState = currentBackground, label = "bg") { bgRes ->
+    Image(
+        painter = painterResource(id = bgRes),
+        contentDescription = null,
+        modifier = Modifier.fillMaxSize(),
+        contentScale = ContentScale.Crop
+    )
+}
                 Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     when (page) {
             "Home" -> {
