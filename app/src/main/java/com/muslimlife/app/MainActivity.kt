@@ -6,6 +6,7 @@ import android.location.Geocoder
 import android.location.Location
 import android.location.LocationListener
 import android.os.Looper
+import androidx.compose.ui.draw.clip
 import android.location.LocationManager
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -642,7 +643,14 @@ InfoCard(translateText("Tahajjud", selectedLanguage), localizeNumbers(tahajjud, 
             if (count >= goal) { Text(translateText("MashaAllah Goal Done", selectedLanguage), color = Color(0xFF176B50), fontWeight = FontWeight.Bold) }
         }
     }
-}
+}data class RamadanDay(
+    val day: Int,
+    val sehri: String,
+    val iftar: String
+)
+
+@Composable
+fun RamadanModernScreen(selectedLanguage: String = "Hindi") {
                        
                      "Ramadan" -> {
     RamadanModernScreen(selectedLanguage)
@@ -1219,7 +1227,15 @@ fun RamadanTimetableNew() {
     val prefs = remember { context.getSharedPreferences("muslim_life", Context.MODE_PRIVATE) }
     val defaultSehri = prefs.getString("sehri_time", "04:30 AM") ?: "04:30 AM"
     val defaultIftar = prefs.getString("iftar_time", "06:30 PM") ?: "06:30 PM"
-    val timetable = remember { mutableStateListOf<RamadanDay>().apply { for (d in 1..30) add(RamadanDay(d, prefs.getString("ramadan_sehri_$d", defaultSehri) ?: defaultSehri, prefs.getString("ramadan_iftar_$d", defaultIftar) ?: defaultIftar)) } }
+   val timetable = remember {
+    mutableStateListOf<RamadanDay>().apply {
+        for (d in 1..30) {
+            val s = prefs.getString("ramadan_sehri_$d", defaultSehri) ?: defaultSehri
+            val i = prefs.getString("ramadan_iftar_$d", defaultIftar) ?: defaultIftar
+            add(RamadanDay(day = d, sehri = s, iftar = i))
+        }
+    }
+}
     Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White)) {
         Column(Modifier.padding(14.dp)) {
             timetable.forEachIndexed { index, dayData ->
