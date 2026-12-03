@@ -623,11 +623,9 @@ InfoCard(translateText("Tahajjud", selectedLanguage), localizeNumbers(tahajjud, 
         Button(onClick = { onSaveManual(true, listOf(manualFajr, manualDhuhr, manualAsr, manualMaghrib, manualIsha)) }, modifier = Modifier.fillMaxWidth()) { Text("${translateText("Prayer Times", selectedLanguage)} ${translateText("Save", selectedLanguage)}") }
     }
 }
-            "Quran" -> {
-    Text(translateText("Quran", selectedLanguage), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    QuranPageViewer()
+    "Quran" -> {
+    QuranModernScreen(selectedLanguage)
 }
-
 "Tasbih" -> {
     Text(translateText("Digital Tasbih", selectedLanguage), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
     Card {
