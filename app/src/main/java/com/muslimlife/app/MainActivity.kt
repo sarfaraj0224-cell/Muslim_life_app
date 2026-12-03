@@ -6,7 +6,6 @@ import android.location.Geocoder
 import android.location.Location
 import android.location.LocationListener
 import android.os.Looper
-import androidx.compose.ui.draw.clip
 import android.location.LocationManager
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -643,19 +642,17 @@ InfoCard(translateText("Tahajjud", selectedLanguage), localizeNumbers(tahajjud, 
             if (count >= goal) { Text(translateText("MashaAllah Goal Done", selectedLanguage), color = Color(0xFF176B50), fontWeight = FontWeight.Bold) }
         }
     }
-}data class RamadanDay(
-    val day: Int,
-    val sehri: String,
-    val iftar: String
-)
-
-@Composable
-fun RamadanModernScreen(selectedLanguage: String = "Hindi") {
-                       
-                     "Ramadan" -> {
-    RamadanModernScreen(selectedLanguage)
 }
-
+                       
+                        "Ramadan" -> {
+    Text("${translateText("Ramadan", selectedLanguage)} Mubarak", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+    RamadanTimeSettings()
+    RamadanCountdown()
+    RamadanTimetable()
+    InfoCard("${translateText("Sehri", selectedLanguage)} & ${translateText("Iftar", selectedLanguage)}", translateText("Sehri Iftar Info", selectedLanguage))
+    InfoCard(translateText("Niyyat", selectedLanguage), translateText("Niyyat Info", selectedLanguage))
+    InfoCard(translateText("Iftar Dua", selectedLanguage), "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ")
+}
                        else -> {
     Text(translateText("Settings", selectedLanguage), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
     OutlinedTextField(value = citySearchQuery, onValueChange = { citySearchQuery = it }, label = { Text(translateText("Search City", selectedLanguage), color = Color.White) }, placeholder = { Text("Dubai, London, Makkah, Delhi...", color = Color.LightGray) }, modifier = Modifier.fillMaxWidth(), colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedLabelColor = Color.White, unfocusedLabelColor = Color.White, focusedPlaceholderColor = Color.LightGray, unfocusedPlaceholderColor = Color.LightGray, focusedBorderColor = Color.White, unfocusedBorderColor = Color.LightGray, cursorColor = Color.White))
@@ -1089,162 +1086,271 @@ fun HijriCalendarCard() {
     )
 }
 @Composable
-fun RamadanModernScreen(selectedLanguage: String = "Hindi") {
-    val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("muslim_life", Context.MODE_PRIVATE) }
+fun RamadanTimeSettings() {
 
-    var sehriTime by remember { mutableStateOf(prefs.getString("sehri_time", "04:30 AM") ?: "04:30 AM") }
-    var iftarTime by remember { mutableStateOf(prefs.getString("iftar_time", "06:30 PM") ?: "06:30 PM") }
-    var showSettings by remember { mutableStateOf(false) }
-    var showTimetable by remember { mutableStateOf(false) }
-    var currentTime by remember { mutableStateOf(System.currentTimeMillis()) }
+    val context = androidx.compose.ui.platform.LocalContext.current
+
+    val prefs = remember {
+        context.getSharedPreferences(
+            "muslim_life",
+            Context.MODE_PRIVATE
+        )
+    }
+
+    var sehriTime by remember {
+        mutableStateOf(
+            prefs.getString("sehri_time", "04:30 AM") ?: "04:30 AM"
+        )
+    }
+
+    var iftarTime by remember {
+        mutableStateOf(
+            prefs.getString("iftar_time", "06:30 PM") ?: "06:30 PM"
+        )
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+    ) {
+
+        Text(
+            "🌙 रमज़ान सेटिंग",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        TimeField(
+            "सेहरी का समय",
+            sehriTime
+        ) {
+            sehriTime = it
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        TimeField(
+            "इफ्तार का समय",
+            iftarTime
+        ) {
+            iftarTime = it
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(
+            onClick = {
+                prefs.edit()
+                    .putString("sehri_time", sehriTime)
+                    .putString("iftar_time", iftarTime)
+                    .apply()
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("💾 रमज़ान समय सेव करें")
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Text("सेहरी: $sehriTime")
+        Text("इफ्तार: $iftarTime")
+    }
+}
+@Composable
+fun RamadanCountdown() {
+
+    val context = androidx.compose.ui.platform.LocalContext.current
+
+    val prefs = remember {
+        context.getSharedPreferences(
+            "muslim_life",
+            Context.MODE_PRIVATE
+        )
+    }
+
+    var currentTime by remember {
+        mutableStateOf(System.currentTimeMillis())
+    }
 
     LaunchedEffect(Unit) {
-        while (true) { currentTime = System.currentTimeMillis(); kotlinx.coroutines.delay(1000) }
+        while (true) {
+            currentTime = System.currentTimeMillis()
+            kotlinx.coroutines.delay(1000)
+        }
     }
 
-    // Countdown Logic - Tumhara purana logic hi hai
-    fun parseCal(timeText: String): Calendar {
-        val fmt = SimpleDateFormat("hh:mm a", Locale.US)
-        val parsed = try { fmt.parse(timeText) } catch(e: Exception){ null }
-        return Calendar.getInstance().apply {
-            timeInMillis = currentTime
-            if(parsed != null){
-                val c = Calendar.getInstance(); c.time = parsed
-                set(Calendar.HOUR_OF_DAY, c.get(Calendar.HOUR_OF_DAY))
-                set(Calendar.MINUTE, c.get(Calendar.MINUTE))
-                set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+    val sehriText = prefs.getString("sehri_time", "04:30 AM") ?: "04:30 AM"
+    val iftarText = prefs.getString("iftar_time", "06:30 PM") ?: "06:30 PM"
+
+    val now = java.util.Calendar.getInstance().apply {
+        timeInMillis = currentTime
+    }
+
+    fun parseTime(timeText: String): java.util.Calendar {
+        val formatter = java.text.SimpleDateFormat(
+            "hh:mm a",
+            java.util.Locale.US
+        )
+
+        val parsed = formatter.parse(timeText)
+
+        return java.util.Calendar.getInstance().apply {
+            time = now.time
+            if (parsed != null) {
+                val parsedCalendar = java.util.Calendar.getInstance()
+                parsedCalendar.time = parsed
+
+                set(
+                    java.util.Calendar.HOUR_OF_DAY,
+                    parsedCalendar.get(java.util.Calendar.HOUR_OF_DAY)
+                )
+                set(
+                    java.util.Calendar.MINUTE,
+                    parsedCalendar.get(java.util.Calendar.MINUTE)
+                )
+                set(java.util.Calendar.SECOND, 0)
+                set(java.util.Calendar.MILLISECOND, 0)
             }
         }
     }
-    val now = Calendar.getInstance().apply { timeInMillis = currentTime }
-    val sehriCal = parseCal(sehriTime)
-    val iftarCal = parseCal(iftarTime)
-    val target: Calendar
+
+    val sehriToday = parseTime(sehriText)
+    val iftarToday = parseTime(iftarText)
+
+    val target: java.util.Calendar
     val targetName: String
-    val progress: Float
-    if (now.before(sehriCal)) { target = sehriCal; targetName = translateText("Sehri", selectedLanguage); progress = 0.1f }
-    else if (now.before(iftarCal)) { target = iftarCal; targetName = translateText("Iftar", selectedLanguage)
-        val total = (iftarCal.timeInMillis - sehriCal.timeInMillis).toFloat()
-        val done = (now.timeInMillis - sehriCal.timeInMillis).toFloat()
-        progress = (done / total).coerceIn(0f, 1f)
-    } else { target = sehriCal.clone() as Calendar; target.add(Calendar.DAY_OF_MONTH, 1); targetName = translateText("Sehri", selectedLanguage); progress = 1f }
 
-    val diff = ((target.timeInMillis - now.timeInMillis).coerceAtLeast(0) / 1000)
-    val countdownText = String.format(Locale.US, "%02d:%02d:%02d", diff/3600, (diff%3600)/60, diff%60)
+    if (now.before(sehriToday)) {
+        target = sehriToday
+        targetName = "सेहरी"
+    } else if (now.before(iftarToday)) {
+        target = iftarToday
+        targetName = "इफ्तार"
+    } else {
+        target = sehriToday.clone() as java.util.Calendar
+        target.add(java.util.Calendar.DAY_OF_MONTH, 1)
+        targetName = "सेहरी"
+    }
 
-    Column(modifier = Modifier.fillMaxWidth()) {
-        // === HEADER - Dark Green ===
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = Color(0xFF0D4D3D))
-        ) {
-            Column(Modifier.padding(20.dp)) {
-                Text("🌙 14 ${translateText("Ramadan", selectedLanguage)} 1447", color = Color(0xFFFFE8A0), fontSize = 20.sp, fontWeight = FontWeight.Bold)
-                Text(SimpleDateFormat("EEEE, dd MMMM yyyy", Locale.getDefault()).format(Date()), color = Color.White, fontSize = 14.sp)
-            }
-        }
+    val remainingMillis = (target.timeInMillis - now.timeInMillis)
+        .coerceAtLeast(0L)
 
-        Spacer(Modifier.height(12.dp))
+    val totalSeconds = remainingMillis / 1000
+    val hours = totalSeconds / 3600
+    val minutes = (totalSeconds % 3600) / 60
+    val seconds = totalSeconds % 60
 
-        // === LIVE COUNTDOWN CARD - Dusri Photo Jaisa ===
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(20.dp),
-            colors = CardDefaults.cardColors(containerColor = Color.White),
-            elevation = CardDefaults.cardElevation(6.dp)
-        ) {
-            Column(Modifier.padding(20.dp)) {
-                Text("LIVE COUNTDOWN", fontSize = 11.sp, letterSpacing = 3.sp, color = Color(0xFF0D4D3D), fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(6.dp))
-                Text(countdownText, fontSize = 40.sp, fontWeight = FontWeight.ExtraBold, color = Color(0xFF0D4D3D))
-                Text("${translateText("Remaining Time", selectedLanguage)} ${translateText("for", selectedLanguage)} $targetName", fontSize = 14.sp, color = Color.Gray)
-                Spacer(Modifier.height(16.dp))
-                LinearProgressIndicator(progress = { progress }, modifier = Modifier.fillMaxWidth().height(10.dp).clip(RoundedCornerShape(10.dp)), color = Color(0xFF0D4D3D), trackColor = Color(0xFFE8D5A3))
-                Spacer(Modifier.height(6.dp))
-                Text("Fasting Progress ${(progress*100).toInt()}%", fontSize = 13.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0D4D3D))
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text(
+            "⏳ अगला समय: $targetName",
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold
+        )
 
-                Spacer(Modifier.height(18.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Card(Modifier.weight(1f), shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, Color(0xFFE8D5A3)), colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF8F0))) {
-                        Column(Modifier.padding(14.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("☀️", fontSize = 22.sp); Text(translateText("Sehri", selectedLanguage), fontSize = 13.sp); Text(localizeNumbers(sehriTime, selectedLanguage), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0D4D3D))
-                        }
-                    }
-                    Card(Modifier.weight(1f), shape = RoundedCornerShape(14.dp), border = BorderStroke(1.dp, Color(0xFFE8D5A3)), colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF8F0))) {
-                        Column(Modifier.padding(14.dp).fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Text("🌅", fontSize = 22.sp); Text(translateText("Iftar", selectedLanguage), fontSize = 13.sp); Text(localizeNumbers(iftarTime, selectedLanguage), fontSize = 19.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0D4D3D))
-                        }
-                    }
-                }
+        Spacer(modifier = Modifier.height(8.dp))
 
-                Spacer(Modifier.height(18.dp))
-                Text("Today's Reminders", fontSize = 17.sp, fontWeight = FontWeight.Bold, color = Color(0xFF0D4D3D))
-                Spacer(Modifier.height(10.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(36.dp).background(Color(0xFFE8D5A3), CircleShape), contentAlignment = Alignment.Center){ Text("✓", fontWeight = FontWeight.Bold, color = Color(0xFF0D4D3D)) }
-                    Spacer(Modifier.width(10.dp)); Column{ Text(translateText("Read Quran", selectedLanguage), fontWeight = FontWeight.Bold); Text("Juz 14 • 2 pages left", fontSize = 12.sp, color = Color.Gray) }
-                }
-                Spacer(Modifier.height(10.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(36.dp).background(Color(0xFFFFF8F0), CircleShape), contentAlignment = Alignment.Center){ Text("📿", fontSize = 18.sp) }
-                    Spacer(Modifier.width(10.dp)); Column{ Text("Evening Dhikr", fontWeight = FontWeight.Bold); Text("After Asr", fontSize = 12.sp, color = Color.Gray) }
-                }
-            }
-        }
+        Text(
+            String.format(
+                java.util.Locale.US,
+                "%02d:%02d:%02d",
+                hours,
+                minutes,
+                seconds
+            ),
+            fontSize = 32.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color(0xFF176B50)
+        )
 
-        Spacer(Modifier.height(12.dp))
-
-        // === SETTING BUTTON - Purana wala ab chhota ho gaya ===
-        Button(onClick = { showSettings = !showSettings }, modifier = Modifier.fillMaxWidth(), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF0D4D3D))) { Text("⚙️ ${translateText("Ramadan Settings", selectedLanguage)}") }
-        if (showSettings) {
-            Card(Modifier.fillMaxWidth().padding(top = 8.dp), colors = CardDefaults.cardColors(containerColor = Color.White)) {
-                Column(Modifier.padding(14.dp)) {
-                    TimeField(translateText("Sehri Time", selectedLanguage), sehriTime, selectedLanguage) { sehriTime = it }
-                    Spacer(Modifier.height(8.dp))
-                    TimeField(translateText("Iftar Time", selectedLanguage), iftarTime, selectedLanguage) { iftarTime = it }
-                    Spacer(Modifier.height(10.dp))
-                    Button(onClick = { prefs.edit().putString("sehri_time", sehriTime).putString("iftar_time", iftarTime).apply() }, modifier = Modifier.fillMaxWidth()) { Text("💾 ${translateText("Save Ramadan Times", selectedLanguage)}") }
-                }
-            }
-        }
-
-        Spacer(Modifier.height(8.dp))
-        OutlinedButton(onClick = { showTimetable = !showTimetable }, modifier = Modifier.fillMaxWidth()) { Text("📅 30 Din Ka Timetable") }
-        if (showTimetable) { RamadanTimetableNew() }
-
-        Spacer(Modifier.height(12.dp))
-        InfoCard("${translateText("Sehri", selectedLanguage)} & ${translateText("Iftar", selectedLanguage)}", translateText("Sehri Iftar Info", selectedLanguage))
-        InfoCard(translateText("Niyyat", selectedLanguage), translateText("Niyyat Info", selectedLanguage))
-        InfoCard(translateText("Iftar Dua", selectedLanguage), "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللّٰهُ")
+        Text("सेहरी: $sehriText     इफ्तार: $iftarText")
     }
 }
-
+data class RamadanDay(
+    val day: Int,
+    val sehri: String,
+    val iftar: String
+)
 @Composable
-fun RamadanTimetableNew() {
-    val context = LocalContext.current
-    val prefs = remember { context.getSharedPreferences("muslim_life", Context.MODE_PRIVATE) }
+fun RamadanTimetable() {
+
+    val context = androidx.compose.ui.platform.LocalContext.current
+
+    val prefs = remember {
+        context.getSharedPreferences("muslim_life", Context.MODE_PRIVATE)
+    }
+
     val defaultSehri = prefs.getString("sehri_time", "04:30 AM") ?: "04:30 AM"
     val defaultIftar = prefs.getString("iftar_time", "06:30 PM") ?: "06:30 PM"
-   val timetable = remember {
-    mutableStateListOf<RamadanDay>().apply {
-        for (d in 1..30) {
-            val s = prefs.getString("ramadan_sehri_$d", defaultSehri) ?: defaultSehri
-            val i = prefs.getString("ramadan_iftar_$d", defaultIftar) ?: defaultIftar
-            add(RamadanDay(day = d, sehri = s, iftar = i))
+
+    val timetable = remember {
+        androidx.compose.runtime.mutableStateListOf<RamadanDay>().apply {
+            for (day in 1..30) {
+                add(
+                    RamadanDay(
+                        day = day,
+                        sehri = prefs.getString("ramadan_sehri_$day", defaultSehri) ?: defaultSehri,
+                        iftar = prefs.getString("ramadan_iftar_$day", defaultIftar) ?: defaultIftar
+                    )
+                )
+            }
         }
     }
-}
-    Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = Color.White)) {
-        Column(Modifier.padding(14.dp)) {
-            timetable.forEachIndexed { index, dayData ->
-                Text("रोज़ा ${dayData.day}", fontWeight = FontWeight.Bold)
-                TimeField("सेहरी", dayData.sehri) { timetable[index] = dayData.copy(sehri = it) }
-                TimeField("इफ्तार", dayData.iftar) { timetable[index] = dayData.copy(iftar = it) }
-                Divider(Modifier.padding(vertical = 6.dp))
+
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(12.dp)
+    ) {
+        Text(
+            "📅 रमज़ान 30 दिन का टाइम टेबल",
+            fontSize = 20.sp,
+            fontWeight = FontWeight.Bold
+        )
+
+        Spacer(modifier = Modifier.height(8.dp))
+
+        for (index in timetable.indices) {
+            val dayData = timetable[index]
+
+            Text(
+                "रोज़ा ${dayData.day}",
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(top = 8.dp)
+            )
+
+            TimeField("सेहरी", dayData.sehri) { newTime ->
+                timetable[index] = dayData.copy(sehri = newTime)
             }
-            Button(onClick = { val e = prefs.edit(); timetable.forEach { e.putString("ramadan_sehri_${it.day}", it.sehri); e.putString("ramadan_iftar_${it.day}", it.iftar) }; e.apply() }, modifier = Modifier.fillMaxWidth()) { Text("💾 30 दिन का टाइम टेबल सेव करें") }
+
+            TimeField("इफ्तार", dayData.iftar) { newTime ->
+                timetable[index] = dayData.copy(iftar = newTime)
+            }
+
+            Divider()
+        }
+
+        Spacer(modifier = Modifier.height(12.dp))
+
+        Button(
+            onClick = {
+                val editor = prefs.edit()
+                timetable.forEach { day ->
+                    editor.putString("ramadan_sehri_${day.day}", day.sehri)
+                    editor.putString("ramadan_iftar_${day.day}", day.iftar)
+                }
+                editor.apply()
+            },
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text("💾 30 दिन का टाइम टेबल सेव करें")
         }
     }
 }
