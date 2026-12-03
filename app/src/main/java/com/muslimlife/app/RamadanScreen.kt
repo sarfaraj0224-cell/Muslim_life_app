@@ -1,5 +1,6 @@
 package com.muslimlife.app
 
+import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
