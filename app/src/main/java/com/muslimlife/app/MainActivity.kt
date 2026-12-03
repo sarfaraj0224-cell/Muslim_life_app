@@ -253,13 +253,14 @@ fun MuslimLifeApp(
      var currentIndex by remember { mutableIntStateOf(0) }
 var currentBackground by remember { mutableStateOf(backgroundColors.first()) }
 
-    // ✅ Baar-baar badlega - LOOP wala
+      // ✅ Baar-baar badlega - LOOP wala
     LaunchedEffect(Unit) {
         while (true) {
             delay(4000) // 4 second me badlega
-            currentIndex = (currentIndex + 1) % backgroundImages.size
+            currentIndex = (currentIndex + 1) % backgroundColors.size
             currentBackground = backgroundColors[currentIndex]
-    }
+        }
+    } 
     var count by remember { mutableIntStateOf(savedCount) }
     var goal by remember { mutableIntStateOf(33) }
     var city by remember { mutableStateOf(savedCity) }
